@@ -17,6 +17,16 @@ clean() { grep -v -E 'Oregon State|Unauthorized|Consent to|Expectation of|^=+$|b
 MINE=$(git rev-parse --short HEAD)
 THEIRS=$("${SSH[@]}" "cd $R && git pull -q --ff-only origin auto/campaign >/dev/null 2>&1; git rev-parse --short HEAD" 2>/dev/null | clean | tail -1)
 echo "{\"mine\": \"$MINE\", \"second\": \"$THEIRS\", \"checked\": \"$(date '+%F %T')\"}" > campaign/reports/code_sync.json
+# The problem data lives in each account's pddlgym copy, outside git.
+D1=$(bash campaign/pddl_checksums.sh /nfs/hpc/share/mangannr/PLOI_full_repos/pddlgym | md5sum | cut -c1-12)
+D2=$("${SSH[@]}" "bash -s ${SECOND_PDDLGYM:-/nfs/hpc/share/dugarp/rajesh/gadar/p2/pddlgym}" \
+      < campaign/pddl_checksums.sh 2>/dev/null | clean | md5sum | cut -c1-12)
+python - "$D1" "$D2" <<'PY'
+import json, sys
+p = "campaign/reports/code_sync.json"; d = json.load(open(p))
+d.update(data_mine=sys.argv[1], data_second=sys.argv[2]); json.dump(d, open(p, "w"))
+PY
+[ "$D1" = "$D2" ] || echo "sync_second: DATA MISMATCH - problem folders differ between accounts"
 [ "$MINE" = "$THEIRS" ] || echo "sync_second: CODE MISMATCH - this account $MINE, second account ${THEIRS:-unreachable} (push first?)"
 "${SSH[@]}" "cd $R && CAMPAIGN_MANIFEST=campaign/manifest_second.yaml $PY campaign/worker.py status --all --json" \
     2>/dev/null > campaign/reports/second_status.json.tmp \

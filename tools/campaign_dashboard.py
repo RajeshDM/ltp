@@ -230,10 +230,12 @@ def snapshot():
     cpath = os.path.join(ROOT, "campaign", "reports", "code_sync.json")    # campaign/sync_second.sh
     if os.path.exists(cpath):
         c = json.load(open(cpath))
-        same = c.get("mine") and c.get("mine") == c.get("second")
+        same = (c.get("mine") and c.get("mine") == c.get("second")
+                and c.get("data_mine", "") == c.get("data_second", ""))
         gates.append(dict(id="gate_p2_code_sync", state="done" if same else "dead",
-                          detail=(f"both accounts at {c['mine']}" if same else
-                                  f"MISMATCH: here {c.get('mine')}, second {c.get('second') or 'unreachable'}")
+                          detail=(f"both accounts at {c['mine']}, problem data identical" if same else
+                                  f"MISMATCH: code {c.get('mine')} vs {c.get('second') or 'unreachable'}, "
+                                  f"data {c.get('data_mine')} vs {c.get('data_second')}")
                                  + f" (checked {c.get('checked', '?')})"))
     notes_path = os.path.join(ROOT, "campaign", "reports", "dashboard_notes.json")
     notes = json.load(open(notes_path)) if os.path.exists(notes_path) else []

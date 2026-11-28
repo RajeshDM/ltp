@@ -76,7 +76,13 @@ Pending at handoff:
    CONDA_SH=/nfs/hpc/share/dugarp/miniconda3/etc/profile.d/conda.sh
    PYTHONPATH=/nfs/hpc/share/dugarp/rajesh/gadar/p2/pddlgym
    bash campaign/submit.sh gpu-dgx2 3` (and gpu-gpu 3, gpu-dgxh 1, gpu-share 1).
-3. `campaign/sync_second.sh` before every dashboard refresh.
+3. `campaign/sync_second.sh` before every dashboard refresh (it is step 1 of
+   `campaign/refresh_dashboard.sh`). Both accounts must run the SAME code and
+   data: it fast-forwards the second clone to our branch head and compares
+   per-folder checksums of the problem data (`campaign/pddl_checksums.sh`);
+   the dashboard's "code_sync" row turns red on any mismatch. Data changes
+   (e.g. a replaced problem) must be copied to the second account's pddlgym
+   copy by hand - the check only detects them.
 
 Background tasks a resumed session must restart: `campaign/watch_changes.sh`
 (the wake-up), a waiter on the parity job, and the ArtifactComments watch
