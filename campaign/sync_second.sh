@@ -11,6 +11,13 @@ R=${SECOND_REPO:-/nfs/hpc/share/dugarp/rajesh/gadar/2_full_repo/ltp}
 PY=${SECOND_PY:-/nfs/hpc/share/dugarp/miniconda3/envs/ltp_3/bin/python}
 SSH=(ssh -o BatchMode=yes -o ConnectTimeout=20 "$H")
 clean() { grep -v -E 'Oregon State|Unauthorized|Consent to|Expectation of|^=+$|bind: warning|^$'; }
+# Same code on both accounts, always: fast-forward the second clone to our
+# branch head (git replaces files by new inode, so a job reading a script
+# mid-run keeps the old one), then record both heads for the dashboard.
+MINE=$(git rev-parse --short HEAD)
+THEIRS=$("${SSH[@]}" "cd $R && git pull -q --ff-only origin auto/campaign >/dev/null 2>&1; git rev-parse --short HEAD" 2>/dev/null | clean | tail -1)
+echo "{\"mine\": \"$MINE\", \"second\": \"$THEIRS\", \"checked\": \"$(date '+%F %T')\"}" > campaign/reports/code_sync.json
+[ "$MINE" = "$THEIRS" ] || echo "sync_second: CODE MISMATCH - this account $MINE, second account ${THEIRS:-unreachable} (push first?)"
 "${SSH[@]}" "cd $R && CAMPAIGN_MANIFEST=campaign/manifest_second.yaml $PY campaign/worker.py status --all --json" \
     2>/dev/null > campaign/reports/second_status.json.tmp \
   && python -c "import json; json.load(open('campaign/reports/second_status.json.tmp'))" 2>/dev/null \

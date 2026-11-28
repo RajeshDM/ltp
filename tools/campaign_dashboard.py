@@ -227,6 +227,14 @@ def snapshot():
         if r["cfg"] in ver:
             r["verify"] = ver[r["cfg"]]
     gates = [dict(id=k, state=v["state"], detail=v["detail"]) for k, v in st.items() if k.startswith("gate_p2")]
+    cpath = os.path.join(ROOT, "campaign", "reports", "code_sync.json")    # campaign/sync_second.sh
+    if os.path.exists(cpath):
+        c = json.load(open(cpath))
+        same = c.get("mine") and c.get("mine") == c.get("second")
+        gates.append(dict(id="gate_p2_code_sync", state="done" if same else "dead",
+                          detail=(f"both accounts at {c['mine']}" if same else
+                                  f"MISMATCH: here {c.get('mine')}, second {c.get('second') or 'unreachable'}")
+                                 + f" (checked {c.get('checked', '?')})"))
     notes_path = os.path.join(ROOT, "campaign", "reports", "dashboard_notes.json")
     notes = json.load(open(notes_path)) if os.path.exists(notes_path) else []
     jobs = load_manifest_jobs()
