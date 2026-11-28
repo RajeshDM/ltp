@@ -50,12 +50,39 @@ NO_LAMA_NEEDED = {("spanner", "easy"), ("spanner", "medium"), ("spanner", "hard"
 TYPED = {"grid": "grid_ipcc", "logistics": "logistics_ipcc"}
 
 
+def object_counts(path):
+    """{type: number of objects} from a typed problem's :objects block."""
+    t = open(path).read().lower()
+    i = t.index("(:objects")
+    toks = t[i + len("(:objects"):t.index(")", i)].split()
+    counts, pending, k = collections.Counter(), [], 0
+    while k < len(toks):
+        if toks[k] == "-":
+            counts[toks[k + 1]] += len(pending)
+            pending, k = [], k + 2
+        else:
+            pending.append(toks[k])
+            k += 1
+    return counts
+
+
+def spanner_solvable(path):
+    c = object_counts(path)
+    return c["spanner"] >= c["nut"] > 0
+
+
 def select(domain, split, cand_dir, count):
     files = sorted(f for f in os.listdir(cand_dir) if f.endswith(".pddl") and not f.startswith("."))
     res_path = os.path.join(cand_dir, "solve_results.json")
     res = json.load(open(res_path)) if os.path.exists(res_path) else {}
     if (domain, split) not in NO_LAMA_NEEDED:
         files = [f for f in files if res.get(f, {}).get("solved")]
+    else:
+        # Not LAMA-checked (it times out there), so check solvability directly:
+        # a Spanner problem needs a spanner per nut (each tightens one nut).
+        # The original GABAR Spanner test set has 8 problems with 13 spanners
+        # for 14 nuts, unsolvable by any policy (found 2026-11-28).
+        files = [f for f in files if spanner_solvable(os.path.join(cand_dir, f))]
     sized = [(size_of(domain, os.path.join(cand_dir, f)), f) for f in files]
     existing = {sf for sf in sized if not sf[1].startswith("pool_") and sf[1] in _existing_names(domain)}
     # Round-robin over sizes so the band is covered evenly; within a size,

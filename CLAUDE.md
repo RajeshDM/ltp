@@ -846,6 +846,11 @@ same `run_tests` machinery.
    must be a multiple of the 10-epoch save cadence (25 silently becomes 50).
    `--mode collect` runs the data section only and exits - use it to fill
    shared caches once (logs/protocol/collect.sh) instead of in every job.
+14. **Spanner test problems are not LAMA-checked** (LAMA times out on them),
+   so tools/install_splits.py checks solvability directly: a spanner per nut.
+   The ORIGINAL GABAR Spanner test set contains 8 unsolvable problems
+   (pfile_l-13_n-14_s_*: 13 spanners, 14 nuts); they were in our medium band
+   until 2026-11-28 and capped every model at 84% there.
 9. **Expert-planner failures on hard instances are normal**
    (`Planning failed for problem N`): satisficing `fd-lama-first` vs optimal
    `fd-opt-lmcut` differ in reach; failed problems are skipped — watch the

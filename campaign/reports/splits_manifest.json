@@ -13802,73 +13802,73 @@
     "lama_seconds": null
    },
    {
-    "file": "pfile_l-13_n-14_s_10.pddl",
-    "size": 14,
-    "source": "existing test",
-    "lama_solved": null,
-    "lama_plan_length": null,
-    "lama_seconds": null
-   },
-   {
-    "file": "pfile_l-13_n-14_s_15.pddl",
-    "size": 14,
-    "source": "existing test",
-    "lama_solved": null,
-    "lama_plan_length": null,
-    "lama_seconds": null
-   },
-   {
-    "file": "pfile_l-13_n-14_s_20.pddl",
-    "size": 14,
-    "source": "existing test",
-    "lama_solved": null,
-    "lama_plan_length": null,
-    "lama_seconds": null
-   },
-   {
-    "file": "pfile_l-13_n-14_s_25.pddl",
-    "size": 14,
-    "source": "existing test",
-    "lama_solved": null,
-    "lama_plan_length": null,
-    "lama_seconds": null
-   },
-   {
-    "file": "pfile_l-13_n-14_s_30.pddl",
-    "size": 14,
-    "source": "existing test",
-    "lama_solved": null,
-    "lama_plan_length": null,
-    "lama_seconds": null
-   },
-   {
-    "file": "pfile_l-13_n-14_s_35.pddl",
-    "size": 14,
-    "source": "existing test",
-    "lama_solved": null,
-    "lama_plan_length": null,
-    "lama_seconds": null
-   },
-   {
-    "file": "pfile_l-13_n-14_s_40.pddl",
-    "size": 14,
-    "source": "existing test",
-    "lama_solved": null,
-    "lama_plan_length": null,
-    "lama_seconds": null
-   },
-   {
-    "file": "pfile_l-13_n-14_s_5.pddl",
-    "size": 14,
-    "source": "existing test",
-    "lama_solved": null,
-    "lama_plan_length": null,
-    "lama_seconds": null
-   },
-   {
     "file": "pfile_l-14_n-14_s_25_r183276.pddl",
     "size": 14,
     "source": "generated",
+    "lama_solved": null,
+    "lama_plan_length": null,
+    "lama_seconds": null
+   },
+   {
+    "file": "pfile_l-14_n-14_s_25_r308640.pddl",
+    "size": 14,
+    "source": "generated (replaced an unsolvable original)",
+    "lama_solved": null,
+    "lama_plan_length": null,
+    "lama_seconds": null
+   },
+   {
+    "file": "pfile_l-14_n-14_s_25_r350281.pddl",
+    "size": 14,
+    "source": "generated (replaced an unsolvable original)",
+    "lama_solved": null,
+    "lama_plan_length": null,
+    "lama_seconds": null
+   },
+   {
+    "file": "pfile_l-14_n-14_s_25_r404322.pddl",
+    "size": 14,
+    "source": "generated (replaced an unsolvable original)",
+    "lama_solved": null,
+    "lama_plan_length": null,
+    "lama_seconds": null
+   },
+   {
+    "file": "pfile_l-14_n-14_s_25_r606066.pddl",
+    "size": 14,
+    "source": "generated (replaced an unsolvable original)",
+    "lama_solved": null,
+    "lama_plan_length": null,
+    "lama_seconds": null
+   },
+   {
+    "file": "pfile_l-14_n-14_s_25_r954430.pddl",
+    "size": 14,
+    "source": "generated (replaced an unsolvable original)",
+    "lama_solved": null,
+    "lama_plan_length": null,
+    "lama_seconds": null
+   },
+   {
+    "file": "pfile_l-14_n-14_s_25_r964904.pddl",
+    "size": 14,
+    "source": "generated (replaced an unsolvable original)",
+    "lama_solved": null,
+    "lama_plan_length": null,
+    "lama_seconds": null
+   },
+   {
+    "file": "pfile_l-14_n-14_s_5_r162890.pddl",
+    "size": 14,
+    "source": "generated (replaced an unsolvable original)",
+    "lama_solved": null,
+    "lama_plan_length": null,
+    "lama_seconds": null
+   },
+   {
+    "file": "pfile_l-14_n-14_s_5_r564975.pddl",
+    "size": 14,
+    "source": "generated (replaced an unsolvable original)",
     "lama_solved": null,
     "lama_plan_length": null,
     "lama_seconds": null
@@ -14403,6 +14403,16 @@
     "lama_plan_length": null,
     "lama_seconds": null
    }
+  ],
+  "medium_removed_unsolvable": [
+   "pfile_l-13_n-14_s_10.pddl",
+   "pfile_l-13_n-14_s_15.pddl",
+   "pfile_l-13_n-14_s_20.pddl",
+   "pfile_l-13_n-14_s_25.pddl",
+   "pfile_l-13_n-14_s_30.pddl",
+   "pfile_l-13_n-14_s_35.pddl",
+   "pfile_l-13_n-14_s_40.pddl",
+   "pfile_l-13_n-14_s_5.pddl"
   ]
  },
  "rovers": {
