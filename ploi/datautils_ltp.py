@@ -1625,7 +1625,10 @@ def collect_training_data(train_env_name, planner, num_train_problems, args=None
                         str_plan = True
                 else:
                     planner.reset_statistics()
-                    plan = planner(env.domain, state, timeout=900)
+                    # GABAR_PLAN_TIMEOUT: a shorter LAMA budget for domains
+                    # where unsolved problems would each burn 900 s
+                    # (campaign/jobs/p3_collect.sh); unset = 900, as before.
+                    plan = planner(env.domain, state, timeout=int(os.environ.get("GABAR_PLAN_TIMEOUT", 900)))
             except (PlanningTimeout, PlanningFailure):
                 logger.warning(f"Planning failed for problem {problem_idx}")
                 continue

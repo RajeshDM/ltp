@@ -7,6 +7,10 @@ source /nfs/hpc/share/mangannr/anaconda3/etc/profile.d/conda.sh && conda activat
 [ -n "${SLURM_JOB_ID:-}" ] || { echo "refusing outside SLURM"; exit 1; }
 grep -q "release 9" /etc/redhat-release || { echo "refusing on $(hostname): not el9 (FD does not run)"; exit 1; }
 mkdir -p logs/protocol
+# LAMA fails SLOWLY on the hard childsnack/floortile instances (each burns the
+# whole budget), so the extra domains get 120 s; unsolved problems are skipped.
+export GABAR_PLAN_TIMEOUT=${GABAR_PLAN_TIMEOUT:-120}
+for f in logs/protocol/collect_p3_*.log; do [ -f "$f" ] && mv "$f" "${f%.log}.$(date +%Y%m%d_%H%M%S).log"; done
 pids=()
 for e in childsnack ferry floortile satellite sokoban transport; do
     python main.py --config configs/p3_collect_$e.yaml --mode collect --device cpu > logs/protocol/collect_p3_$e.log 2>&1 &
