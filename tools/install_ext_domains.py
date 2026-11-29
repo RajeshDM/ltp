@@ -19,6 +19,7 @@ Rewrites (semantics-preserving):
   - transport's type hierarchy (vehicle, package - locatable) is kept: every
     action parameter has a leaf type, so only predicate declarations mention
     `locatable` (audit_featurizer WARNs on it; it changes no edge);
+  - sokoban's direction constants (in no schema) move to the problems' objects;
   - childsnack's constant `kitchen` (constants are outside the representation)
     becomes a parameter ?k - place with a static precondition (is_kitchen ?k);
     each problem declares `kitchen - place` and adds (is_kitchen kitchen).
@@ -51,6 +52,12 @@ def rewrite_domain(name, text):
         text = text.replace(":parameters (?s - sandwich ?t - tray)", ":parameters (?s - sandwich ?t - tray ?k - place)")
         text = text.replace("(at ?t kitchen))", "(at ?t ?k)\n        (is_kitchen ?k))")
         assert "kitchen)" not in text.replace("is_kitchen", ""), "childsnack: a constant use was not compiled"
+    if name == "sokoban":
+        # no schema mentions the four direction constants; they move to the
+        # problems' objects (pddlgym re-serializes the task for FD and lists
+        # them as objects, which FD rejects next to the domain's :constants)
+        text = re.sub(r"\(:constants[^)]*\)\s*", "", text)
+        assert "constants" not in text
     return text
 
 
@@ -58,6 +65,8 @@ def rewrite_problem(name, text):
     if name == "childsnack":
         text = text.replace("(:objects", "(:objects\n    kitchen - place", 1)
         text = text.replace("(:init", "(:init\n    (is_kitchen kitchen)", 1)
+    if name == "sokoban":
+        text = text.replace("(:objects", "(:objects\n    down up left right - direction", 1)
     return text
 
 
@@ -76,9 +85,11 @@ def main():
     ap.add_argument("--src", required=True)
     ap.add_argument("--pddl-dir", default="/nfs/hpc/share/mangannr/PLOI_full_repos/pddlgym/pddlgym/pddl")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--domains", default=",".join(DOMS), help="comma list (default: all six)")
     args = ap.parse_args()
-    manifest = {}
-    for d in DOMS:
+    old = os.path.join(ROOT, "campaign", "reports", "ext_splits_manifest.json")
+    manifest = json.load(open(old)) if os.path.exists(old) else {}
+    for d in args.domains.split(","):
         name = f"{d}_ipc23"
         train = sorted(os.listdir(os.path.join(args.src, d, "training", "easy")), key=lambda f: int(re.sub(r"\D", "", f) or 0))
         val_id = train[2::5][:N_VAL]
