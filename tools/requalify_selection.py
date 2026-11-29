@@ -42,7 +42,8 @@ def main():
     st = subprocess.run([sys.executable, "campaign/worker.py", "status", "--all", "--json"], cwd=ROOT,
                         capture_output=True, text=True, timeout=600).stdout
     state = {r["id"]: r["state"] for r in json.loads(st)}
-    for path in sorted(glob.glob(os.path.join(ROOT, "configs", "p2_*.yaml"))):
+    for path in sorted(glob.glob(os.path.join(ROOT, "configs", "p2_*.yaml"))
+                       + glob.glob(os.path.join(ROOT, "configs", "p3_loo_*.yaml"))):
         cfg = os.path.basename(path)[:-5]
         have = tested_epoch(cfg)
         if have is None:

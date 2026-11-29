@@ -116,7 +116,8 @@ def main():
             if state.get(r["id"]) in (None, "held"):
                 state[r["id"]] = r["state"]
     out, bad = {}, 0
-    for path in sorted(glob.glob(os.path.join(ROOT, "configs", "p2_*.yaml"))):
+    for path in sorted(glob.glob(os.path.join(ROOT, "configs", "p2_*.yaml"))
+                       + glob.glob(os.path.join(ROOT, "configs", "p3_loo_*.yaml"))):
         name = os.path.basename(path)[:-5]
         trained = state.get(f"p2train_{name}") == "done"
         evaluated = state.get(f"p2eval_{name}") == "done"

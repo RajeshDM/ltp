@@ -10,6 +10,9 @@ One seed, every run evaluated with constrained decoding on the new splits
   p2_all8_jc                    1       Table 2 col 3; Table 1 Organic Synthesis
   p2_loo_{jc,union}_no_<d>      8 + 8   Table 1              (zero-shot)
   p2_lad_<rung>_no_<d>          7 x 3   Table 3              (ablation ladder)
+  p3_loo_jcx_no_<d>             8       Table 1 GADAR+ext    (zero-shot, 13
+                                        training domains: the 7 + EXT_DOMAINS)
+  p3_collect_<e>                6       plan/cache fill only for EXT_DOMAINS
 Ladder folds (held out) are Blocks, Logistics, Visitall; their configs (and the
 jc/union LOO runs of the same folds) also test the 7 training domains' hard
 band for Table 3's in-domain column.
@@ -21,6 +24,10 @@ CFG = os.path.join(ROOT, "configs")
 DOMAINS = ["manyblocks_ipcc_big", "gripper_ipcc", "miconic_ipcc", "visitall_ipcc",
            "grid_ipcc", "logistics_ipcc", "spanner_ipcc", "rovers_ipcc"]
 SHORT = {d: d.split("_")[0] for d in DOMAINS}
+# IPC-2023 learning-track domains, extra TRAINING domains only
+# (tools/install_ext_domains.py); never tested.
+EXT_DOMAINS = ["childsnack_ipc23", "ferry_ipc23", "floortile_ipc23", "satellite_ipc23",
+               "sokoban_ipc23", "transport_ipc23"]
 LADDER_FOLDS = ["manyblocks_ipcc_big", "logistics_ipcc", "visitall_ipcc"]
 LADDER = ["structural", "joint_lite", "joint", "jc_no_bind", "jc_no_chain", "jc_no_eff", "jc_no_goal"]
 LIFTED_OR_STRUCT = set(LADDER) | {"joint_chain"}
@@ -88,6 +95,14 @@ def main():
             extra = {"max_action_arity": 6} if fold == "rovers_ipcc" and feat in LIFTED_OR_STRUCT else None
             out.append(write(f"{prefix}_{short}_no_{SHORT[fold]}", f"{feat}, {SHORT[fold]} held out",
                              train, feat, tests, extra))
+    for fold in DOMAINS:
+        train = [d for d in DOMAINS if d != fold] + EXT_DOMAINS
+        extra = {"max_action_arity": 6} if fold == "rovers_ipcc" else None
+        out.append(write(f"p3_loo_jcx_no_{SHORT[fold]}", f"joint_chain, {SHORT[fold]} held out, + 6 IPC-2023 training domains",
+                         train, "joint_chain", bands(fold), extra))
+    for e in EXT_DOMAINS:
+        out.append(write(f"p3_collect_{e.split('_')[0]}", f"plan/cache fill for {e} (no training)", [e], "per_domain",
+                         [f"{e}@val_ood"]))
     print(f"wrote configs/_protocol.yaml and {len(out)} configs")
 
 

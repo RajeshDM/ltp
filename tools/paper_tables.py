@@ -3,7 +3,7 @@
 
     python tools/paper_tables.py [--band hard] [--out ICAPS27/tables]
 
-Writes zeroshot.tex, indomain.tex, ladder.tex (tabular bodies, \\input by
+Writes zeroshot.tex (+ zeroshot_ext.tex: a GADAR+ext column), indomain.tex, ladder.tex (tabular bodies, \\input by
 ICAPS27/gadar.tex) from cache/results/<cfg>_final/ - the same dumps the
 dashboard reads, after tools/verify_runs.py. A cell whose run is not
 evaluated, or failed verification, is \\todonum{} (red in the PDF), so a
@@ -94,6 +94,16 @@ def main():
         zs.append([name, cell(ra), cell(ru), cell(u), cell(g)])
     zs.append([r"\midrule Mean"] + [cell(mean(cols[k])) for k in ("random", "rule", "union", "jc")])
     write(os.path.join(args.out, "zeroshot.tex"), zs)
+    # Table 1 with a fifth system column: GADAR trained on the 7 + the 6
+    # IPC-2023 learning-track domains (p3_loo_jcx_no_<d>). Same held-out bands;
+    # for a {lccccc} tabular (gadar.tex keeps zeroshot.tex until it switches).
+    zx, xs = [], []
+    for (d, name), row in zip(DOMS, zs):
+        x = results(f"p3_loo_jcx_no_{d}", ok).get((d, b))
+        xs.append(x)
+        zx.append(row + [cell(x)])
+    zx.append(zs[-1] + [cell(mean(xs))])
+    write(os.path.join(args.out, "zeroshot_ext.tex"), zx)
     # Table 2: in-domain.
     ind, c2 = [], {"gabar": [], "jc": [], "all8": []}
     all8 = results("p2_all8_jc", ok)

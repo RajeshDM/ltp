@@ -329,11 +329,30 @@ tools/install_splits.py            the 2026-11 evaluation protocol's splits:
                                    campaign/reports/splits_manifest.json.
                                    main.py reads a split as `<dom>@<split>`
                                    (ploi.test_utils.split_env_suffix)
+tools/install_ext_domains.py       the six IPC-2023 learning-track domains we
+                                   lack (childsnack, ferry, floortile,
+                                   satellite, sokoban, transport) as EXTRA
+                                   TRAINING domains <d>_ipc23 in the pddlgym
+                                   fork (_EXT_DOMAINS in its __init__.py):
+                                   training/easy minus every 5th (= Val-ID),
+                                   Val-OOD = the 20 smallest testing/easy;
+                                   testing/medium+hard never read. Rewrites
+                                   only what pddlgym/the representation
+                                   cannot read: grouped typed lists expanded,
+                                   childsnack's constant `kitchen` compiled
+                                   to a parameter + static (is_kitchen ?k).
+                                   All six pass audit_featurizer. Files in
+                                   campaign/reports/ext_splits_manifest.json.
+                                   Feeds configs/p3_loo_jcx_no_<d> (Table 1
+                                   GADAR+ext, tables/zeroshot_ext.tex);
+                                   campaign/jobs/p3_{collect,smoke,second}.sh
+                                   plan, size, and copy them to account 2
 tools/make_protocol_configs.py     writes configs/_protocol.yaml (the delta:
                                    --val-protocol split, snapshot every 50,
-                                   max_periodic 10, metric periodic) and the 58
+                                   max_periodic 10, metric periodic), the 58
                                    configs/p2_*.yaml, each naming the paper
-                                   table it feeds
+                                   table it feeds, and the 8 p3_loo_jcx_*
+                                   (13 training domains) + 6 p3_collect_*
 tools/select_checkpoint.py         the protocol's checkpoint rule (since
                                    2026-11-27 evening): the snapshot with the
                                    lowest mean over the TRAINING domains of

@@ -4,7 +4,7 @@
 defaults:
   max_attempts: 2
 budget:
-  gpu_hours: 450
+  gpu_hours: 700
 jobs:
 - id: gate_p2_smoke
   cmd: 'true'
@@ -18,6 +18,12 @@ jobs:
   est_hours: 0.1
   hold: released by campaign/reports/p2_collect.txt (logs/protocol/collect.sh)
   done: python tools/campaign_checks.py file campaign/reports/p2_collect.txt --since 20261127
+- id: gate_p3_collect
+  cmd: 'true'
+  priority: 0
+  est_hours: 0.1
+  hold: released by campaign/reports/p3_collect.txt (campaign/jobs/p3_collect.sh)
+  done: python tools/campaign_checks.py file campaign/reports/p3_collect.txt --since 20261129
 - id: p2train_p2_lad_structural_no_manyblocks
   cmd: ./train_test_scripts/train_queue.sh cuda:0 configs/p2_lad_structural_no_manyblocks.yaml
   kind: gpu
@@ -396,3 +402,79 @@ jobs:
   needs:
   - p2train_p2_lad_jc_no_goal_no_visitall
   done: python tools/campaign_checks.py evaluated p2_lad_jc_no_goal_no_visitall --suffix _final --since 20261127 --metrics periodic --min-keys 3
+- id: p2train_p3_loo_jcx_no_manyblocks
+  cmd: ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_manyblocks.yaml
+  kind: gpu
+  priority: 0.45
+  est_hours: 40
+  needs:
+  - gate_p2_smoke
+  - gate_p2_collect
+  - gate_p3_collect
+  done: python tools/campaign_checks.py trained p3_loo_jcx_no_manyblocks --since 20261127
+  min_mem_gb: 90
+- id: p2eval_p3_loo_jcx_no_manyblocks
+  cmd: campaign/jobs/protocol_eval.sh configs/p3_loo_jcx_no_manyblocks.yaml
+  kind: gpu
+  priority: 0.2
+  est_hours: 3
+  needs:
+  - p2train_p3_loo_jcx_no_manyblocks
+  done: python tools/campaign_checks.py evaluated p3_loo_jcx_no_manyblocks --suffix _final --since 20261127 --metrics periodic --min-keys 3
+- id: p2train_p3_loo_jcx_no_visitall
+  cmd: ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_visitall.yaml
+  kind: gpu
+  priority: 0.45
+  est_hours: 40
+  needs:
+  - gate_p2_smoke
+  - gate_p2_collect
+  - gate_p3_collect
+  done: python tools/campaign_checks.py trained p3_loo_jcx_no_visitall --since 20261127
+  min_mem_gb: 90
+- id: p2eval_p3_loo_jcx_no_visitall
+  cmd: campaign/jobs/protocol_eval.sh configs/p3_loo_jcx_no_visitall.yaml
+  kind: gpu
+  priority: 0.2
+  est_hours: 3
+  needs:
+  - p2train_p3_loo_jcx_no_visitall
+  done: python tools/campaign_checks.py evaluated p3_loo_jcx_no_visitall --suffix _final --since 20261127 --metrics periodic --min-keys 3
+- id: p2train_p3_loo_jcx_no_grid
+  cmd: ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_grid.yaml
+  kind: gpu
+  priority: 0.45
+  est_hours: 40
+  needs:
+  - gate_p2_smoke
+  - gate_p2_collect
+  - gate_p3_collect
+  done: python tools/campaign_checks.py trained p3_loo_jcx_no_grid --since 20261127
+  min_mem_gb: 90
+- id: p2eval_p3_loo_jcx_no_grid
+  cmd: campaign/jobs/protocol_eval.sh configs/p3_loo_jcx_no_grid.yaml
+  kind: gpu
+  priority: 0.2
+  est_hours: 3
+  needs:
+  - p2train_p3_loo_jcx_no_grid
+  done: python tools/campaign_checks.py evaluated p3_loo_jcx_no_grid --suffix _final --since 20261127 --metrics periodic --min-keys 3
+- id: p2train_p3_loo_jcx_no_logistics
+  cmd: ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_logistics.yaml
+  kind: gpu
+  priority: 0.45
+  est_hours: 40
+  needs:
+  - gate_p2_smoke
+  - gate_p2_collect
+  - gate_p3_collect
+  done: python tools/campaign_checks.py trained p3_loo_jcx_no_logistics --since 20261127
+  min_mem_gb: 90
+- id: p2eval_p3_loo_jcx_no_logistics
+  cmd: campaign/jobs/protocol_eval.sh configs/p3_loo_jcx_no_logistics.yaml
+  kind: gpu
+  priority: 0.2
+  est_hours: 3
+  needs:
+  - p2train_p3_loo_jcx_no_logistics
+  done: python tools/campaign_checks.py evaluated p3_loo_jcx_no_logistics --suffix _final --since 20261127 --metrics periodic --min-keys 3

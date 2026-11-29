@@ -44,6 +44,9 @@ def classify_cfg(name):
     m = re.match(r"p2_loo_(jc|union)_no_(\w+)$", name)
     if m:
         return "T1", f"Zero-shot: {RUNG[m[1]]}", f"{RUNG[m[1]]} · {NICE[m[2]]} held out"
+    m = re.match(r"p3_loo_jcx_no_(\w+)$", name)
+    if m:
+        return "T1x", "Zero-shot: GADAR, 13 training domains", f"GADAR+ext · {NICE[m[1]]} held out"
     m = re.match(r"p2_lad_(\w+)_no_(\w+)$", name)
     if m:
         return "T3", "Ablation ladder", f"{RUNG[m[1]]} · {NICE[m[2]]} held out"
@@ -118,7 +121,7 @@ def slurm_jobs():
 
 
 def run_kind(cfg):
-    m = re.match(r"p2_(sd_jc|sd_gabar|typed_jc|typed_gabar|all8_jc|loo_jc|loo_union|lad)", cfg)
+    m = re.match(r"p[23]_(sd_jc|sd_gabar|typed_jc|typed_gabar|all8_jc|loo_jcx|loo_jc|loo_union|lad)", cfg)
     return m.group(1) if m else "other"
 
 
@@ -158,7 +161,7 @@ def estimate(runs, jobs, st, n_workers, collect_eta_h):
         cfg = r["cfg"]
         tj, ej = jobs.get(f"p2train_{cfg}", {}), jobs.get(f"p2eval_{cfg}", {})
         acct = 2 if tj.get("account") == 2 else 1
-        multi = run_kind(cfg) in ("all8_jc", "loo_jc", "loo_union", "lad")
+        multi = run_kind(cfg) in ("all8_jc", "loo_jc", "loo_jcx", "loo_union", "lad")
         ev = 1.0 if multi else 0.3
         tr = med.get(run_kind(cfg), float(tj.get("est_hours", 2)))
         r["est_h"] = round(tr + ev, 1)                       # full duration, for reference
@@ -177,7 +180,7 @@ def estimate(runs, jobs, st, n_workers, collect_eta_h):
         if ts == "done":
             queued.append((0.1, cfg, ev, False, acct, r))     # only the eval is left
         else:
-            needs = "gate_p2_collect" in (tj.get("needs") or [])
+            needs = bool({"gate_p2_collect", "gate_p3_collect"} & set(tj.get("needs") or []))
             queued.append((float(tj.get("priority", 1)), cfg, tr + ev, needs, acct, r))
     for prio, cfg, dur, needs, acct, r in sorted(queued, key=lambda q: (q[0], q[1])):
         free = heapq.heappop(pools[acct])
@@ -206,7 +209,8 @@ def snapshot():
             if mine is None or mine["state"] == "held":
                 st[r["id"]] = dict(r, detail=("acct 2 · " + r.get("detail", "")).strip(" ·"))
     runs = []
-    for path in sorted(glob.glob(os.path.join(ROOT, "configs", "p2_*.yaml"))):
+    for path in sorted(glob.glob(os.path.join(ROOT, "configs", "p2_*.yaml"))
+                       + glob.glob(os.path.join(ROOT, "configs", "p3_loo_*.yaml"))):
         cfg = os.path.basename(path)[:-5]
         table, group, label = classify_cfg(cfg)
         tr, ev = st.get(f"p2train_{cfg}", {}), st.get(f"p2eval_{cfg}", {})
@@ -226,7 +230,7 @@ def snapshot():
     for r in runs:
         if r["cfg"] in ver:
             r["verify"] = ver[r["cfg"]]
-    gates = [dict(id=k, state=v["state"], detail=v["detail"]) for k, v in st.items() if k.startswith("gate_p2")]
+    gates = [dict(id=k, state=v["state"], detail=v["detail"]) for k, v in st.items() if k.startswith(("gate_p2", "gate_p3"))]
     cpath = os.path.join(ROOT, "campaign", "reports", "code_sync.json")    # campaign/sync_second.sh
     if os.path.exists(cpath):
         c = json.load(open(cpath))
@@ -244,7 +248,8 @@ def snapshot():
     n1 = sum(1 for j in slurm if j["name"].startswith("camp-") and j["state"] == "RUNNING")
     n2 = 8   # the second account's planned workers (campaign/start_second.sh)
     gate = st.get("gate_p2_collect", {}).get("state")
-    eta = estimate(runs, jobs, st, {1: n1, 2: n2}, 0.0 if gate == "done" else 1.5)
+    gate3 = st.get("gate_p3_collect", {}).get("state")
+    eta = estimate(runs, jobs, st, {1: n1, 2: n2}, 0.0 if gate == "done" and gate3 in ("done", None) else 6.0)
     return dict(updated=time.strftime("%Y-%m-%d %H:%M %Z"), updated_epoch=int(time.time()), eta=eta,
                 runs=runs, gates=gates, slurm=slurm, notes=notes)
 

@@ -11,3 +11,11 @@ for b in manyblocks_ipcc_big gripper_ipcc miconic_ipcc visitall_ipcc grid_ipcc l
     echo "$d $(ls $d | grep -c '\.pddl$') $(cd $d && ls | grep '\.pddl$' | sort | xargs cat | md5sum | cut -c1-12)"
   done
 done
+# IPC-2023 extra training domains (tools/install_ext_domains.py): no test bands.
+for b in childsnack_ipc23 ferry_ipc23 floortile_ipc23 satellite_ipc23 sokoban_ipc23 transport_ipc23; do
+  [ -f $b.pddl ] && echo "$b.pddl $(md5sum < $b.pddl | cut -c1-12)"
+  for s in "" _val_id _val_ood; do
+    d=$b$s; [ -d $d ] || { echo "$d MISSING"; continue; }
+    echo "$d $(ls $d | grep -c '\.pddl$') $(cd $d && ls | grep '\.pddl$' | sort | xargs cat | md5sum | cut -c1-12)"
+  done
+done

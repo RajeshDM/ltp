@@ -69,6 +69,15 @@ P2_LADDER_FOLDS = ["manyblocks", "logistics", "visitall"]
 # are held, so no worker of this account takes them.
 SECOND_SHARE = {f"p2_lad_{r}_no_{d}" for d in P2_LADDER_FOLDS for r in P2_LADDER}
 HOLD_SECOND = "runs on the second account (campaign/manifest_second.yaml)"
+# 2026-11-29 (user): the 8 leave-one-out GADAR folds again with the 6 IPC-2023
+# learning-track domains added to TRAINING (configs/p3_loo_jcx_no_<d>, Table 1
+# GADAR+ext). Half on each account; priority above the ladder. EXT_HOURS and
+# EXT_MEM_GB are sized from the smoke run (campaign/reports/p3_smoke.txt).
+EXT_FOLDS_MAIN = ["spanner", "miconic", "rovers", "gripper"]
+EXT_FOLDS_SECOND = ["manyblocks", "visitall", "grid", "logistics"]
+EXT_HOURS = 40
+EXT_MEM_GB = 90
+SECOND_SHARE |= {f"p3_loo_jcx_no_{d}" for d in EXT_FOLDS_SECOND}
 
 
 def protocol_jobs(share="main"):
@@ -84,7 +93,10 @@ def protocol_jobs(share="main"):
                 done="python tools/campaign_checks.py file campaign/reports/p2_smoke.txt --since " + P2_SINCE),
             job(collect, "true", priority=0, est_hours=0.1,
                 hold="released by campaign/reports/p2_collect.txt (logs/protocol/collect.sh)",
-                done="python tools/campaign_checks.py file campaign/reports/p2_collect.txt --since " + P2_SINCE)]
+                done="python tools/campaign_checks.py file campaign/reports/p2_collect.txt --since " + P2_SINCE),
+            job("gate_p3_collect", "true", priority=0, est_hours=0.1,
+                hold="released by campaign/reports/p3_collect.txt (campaign/jobs/p3_collect.sh)",
+                done="python tools/campaign_checks.py file campaign/reports/p3_collect.txt --since 20261129")]
     import yaml as _yaml
     def needs_collect(cfg):
         with open(os.path.join(HERE, "..", "configs", cfg + ".yaml")) as f:
@@ -96,16 +108,18 @@ def protocol_jobs(share="main"):
             + [(f"p2_loo_union_no_{d}", 0.5, 20) for d in P2_DOMS]
             + [(f"p2_sd_gabar_{d}", 0.3, 3) for d in P2_DOMS]
             + [(f"p2_lad_{r}_no_{d}", 0.6, 20) for d in P2_LADDER_FOLDS for r in P2_LADDER]
-            + [(f"p2_typed_{s}_{d}", 0.35, 3) for d in ("grid", "logistics") for s in ("jc", "gabar")])
+            + [(f"p2_typed_{s}_{d}", 0.35, 3) for d in ("grid", "logistics") for s in ("jc", "gabar")]
+            + [(f"p3_loo_jcx_no_{d}", 0.45, EXT_HOURS) for d in EXT_FOLDS_MAIN + EXT_FOLDS_SECOND])
     for cfg, prio, hours in plan:
         if share == "second" and cfg not in SECOND_SHARE:
             continue
         hold = {"hold": HOLD_SECOND} if share == "main" and cfg in SECOND_SHARE else {}
         multi = not cfg.startswith(("p2_sd_", "p2_typed_"))
-        mem = {"min_mem_gb": 70 if cfg == "p2_all8_jc" else 60} if multi else {}
+        mem = {"min_mem_gb": EXT_MEM_GB if cfg.startswith("p3_") else 70 if cfg == "p2_all8_jc" else 60} if multi else {}
         jobs.append(job(f"p2train_{cfg}", f"./train_test_scripts/train_queue.sh cuda:0 configs/{cfg}.yaml",
                         kind="gpu", priority=prio, est_hours=hours,
-                        needs=[gate] + ([collect] if needs_collect(cfg) else []),
+                        needs=[gate] + ([collect] if needs_collect(cfg) else [])
+                              + (["gate_p3_collect"] if cfg.startswith("p3_") else []),
                         done=f"python tools/campaign_checks.py trained {cfg} --since {P2_SINCE}",
                         **hold, **mem))
         jobs.append(job(f"p2eval_{cfg}", f"campaign/jobs/protocol_eval.sh configs/{cfg}.yaml",
@@ -318,7 +332,7 @@ def main():
         # Stops new GPU jobs once this many GPU-hours have been spent (running
         # jobs count). The plan needs ~400 (21 ablation/reference
         # trainings x 16 h + E1); the rest is headroom for retries.
-        "budget": {"gpu_hours": 1000},
+        "budget": {"gpu_hours": 1400},
         "jobs": jobs,
     }
     path = os.path.join(HERE, "manifest.yaml")
@@ -327,7 +341,7 @@ def main():
                 "# generator, not this file. Read by campaign/worker.py.\n")
         yaml.safe_dump(manifest, f, sort_keys=False, width=200)
     print(f"wrote {path}: {len(jobs)} jobs")
-    second = {"defaults": {"max_attempts": 2}, "budget": {"gpu_hours": 450},
+    second = {"defaults": {"max_attempts": 2}, "budget": {"gpu_hours": 700},
               "jobs": protocol_jobs(share="second")}
     path2 = os.path.join(HERE, "manifest_second.yaml")
     with open(path2, "w") as f:
