@@ -531,11 +531,23 @@ transfer (\union{} to \gstruct{}), whether the description of $D$ helps
 to \gbind{}, and \gadar{} $-$ binding). \todonum{Fill from Table 3.}
 
 \textbf{Does describing symbols by their roles cost in-domain coverage?
-(GABAR vs.\ \gadar{}$_1$, Table~\ref{table:indomain}.)} \todonum{Fill from
-Table 2.}
+(GABAR vs.\ \gadar{}$_1$, Table~\ref{table:indomain}.)} On average, no:
+GABAR and \gadar{}$_1$ solve 53\% and 51\% of the hard band (69\% and 64\%
+easy, 56\% and 52\% medium). The per-domain differences are large in both
+directions: \gadar{}$_1$ is ahead on Grid (68\% vs.\ 8\%) and Logistics (88\%
+vs.\ 40\%), behind on Visitall (18\% vs.\ 44\%), and solves no Spanner
+instance where GABAR solves all. Neither representation dominates; removing
+symbol identity does not remove in-domain competence.
+% Spanner 0: selected snapshot is epoch 150 (lowest Val-OOD loss); later
+% snapshots solve Val-OOD. Discuss with the selection-rule paragraph.
 
 \textbf{Does one policy serve all domains? (\gadar{}$_1$ vs.\ \gadar{}$_8$.)}
-\todonum{Fill from Table 2.}
+One model trained on all eight domains matches the eight single-domain
+models on average (53\% vs.\ 51\% hard; 68\% vs.\ 64\% easy). It recovers
+Spanner (100\%) and improves Visitall (82\% vs.\ 18\%), but loses most of
+Logistics (6\% vs.\ 88\%), Rovers (8\% vs.\ 36\%), and part of Miconic (64\%
+vs.\ 98\%). The selection rule chose its first snapshot (epoch 50) for
+\gadar{}$_8$; selection is discussed below.
 
 \textbf{Where does zero-shot transfer fail?} \todonum{Per-domain analysis;
 structurally alike schemas with different roles (Logistics' truck and
