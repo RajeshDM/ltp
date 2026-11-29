@@ -130,6 +130,27 @@ def main():
             continue
         lad.append(row)
     write(os.path.join(args.out, "ladder.tex"), lad)
+    # Supplementary A5: type spelling (Grid and Logistics, original vs typed twin).
+    typ = []
+    for d, name in (("grid", "Grid"), ("logistics", "Logistics")):
+        for sysname, sd, ty in (("GABAR", f"p2_sd_gabar_{d}", f"p2_typed_gabar_{d}"),
+                                (r"\gadar{}", f"p2_sd_jc_{d}", f"p2_typed_jc_{d}")):
+            a, t = results(sd, ok), results(ty, ok)
+            # the typed twin's results key under the plain domain name too
+            # (results() keeps the part of "Grid_typed_ipcc" before "_")
+            typ.append([f"{name}, {sysname}"] + [cell(a.get((d, bb))) for bb in ("easy", "medium", "hard")]
+                       + [cell(t.get((d, bb))) for bb in ("easy", "medium", "hard")])
+    write(os.path.join(args.out, "typed.tex"), typ)
+    # Supplementary: zero-shot on the easy and medium bands side by side.
+    zb = []
+    for d, name in DOMS:
+        u, g = results(f"p2_loo_union_no_{d}", ok), results(f"p2_loo_jc_no_{d}", ok)
+        row = [name]
+        for bb in ("easy", "medium"):
+            row += [cell(baseline("random", d, bb)), cell(baseline("features", d, bb)),
+                    cell(u.get((d, bb))), cell(g.get((d, bb)))]
+        zb.append(row)
+    write(os.path.join(args.out, "zeroshot_easy_medium.tex"), zb)
     filled = sum(c != TODO for t in (zs, ind, lad) for r in t for c in r[1:])
     total = sum(1 for t in (zs, ind, lad) for r in t for c in r[1:] if not c.startswith(r"\multicolumn"))
     print(f"paper_tables: {filled}/{total} cells filled ({b} band) -> {os.path.relpath(args.out, ROOT)}/")
