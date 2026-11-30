@@ -406,13 +406,13 @@ jobs:
   cmd: GABAR_PLAN_TIMEOUT=1 ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_manyblocks.yaml
   kind: gpu
   priority: 0.45
-  est_hours: 40
+  est_hours: 39
   needs:
   - gate_p2_smoke
   - gate_p2_collect
   - gate_p3_collect
   done: python tools/campaign_checks.py trained p3_loo_jcx_no_manyblocks --since 20261127
-  min_mem_gb: 90
+  min_mem_gb: 60
 - id: p2eval_p3_loo_jcx_no_manyblocks
   cmd: campaign/jobs/protocol_eval.sh configs/p3_loo_jcx_no_manyblocks.yaml
   kind: gpu
@@ -425,13 +425,13 @@ jobs:
   cmd: GABAR_PLAN_TIMEOUT=1 ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_visitall.yaml
   kind: gpu
   priority: 0.45
-  est_hours: 40
+  est_hours: 39
   needs:
   - gate_p2_smoke
   - gate_p2_collect
   - gate_p3_collect
   done: python tools/campaign_checks.py trained p3_loo_jcx_no_visitall --since 20261127
-  min_mem_gb: 90
+  min_mem_gb: 60
 - id: p2eval_p3_loo_jcx_no_visitall
   cmd: campaign/jobs/protocol_eval.sh configs/p3_loo_jcx_no_visitall.yaml
   kind: gpu
@@ -444,13 +444,13 @@ jobs:
   cmd: GABAR_PLAN_TIMEOUT=1 ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_grid.yaml
   kind: gpu
   priority: 0.45
-  est_hours: 40
+  est_hours: 39
   needs:
   - gate_p2_smoke
   - gate_p2_collect
   - gate_p3_collect
   done: python tools/campaign_checks.py trained p3_loo_jcx_no_grid --since 20261127
-  min_mem_gb: 90
+  min_mem_gb: 60
 - id: p2eval_p3_loo_jcx_no_grid
   cmd: campaign/jobs/protocol_eval.sh configs/p3_loo_jcx_no_grid.yaml
   kind: gpu
@@ -463,13 +463,13 @@ jobs:
   cmd: GABAR_PLAN_TIMEOUT=1 ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_logistics.yaml
   kind: gpu
   priority: 0.45
-  est_hours: 40
+  est_hours: 39
   needs:
   - gate_p2_smoke
   - gate_p2_collect
   - gate_p3_collect
   done: python tools/campaign_checks.py trained p3_loo_jcx_no_logistics --since 20261127
-  min_mem_gb: 90
+  min_mem_gb: 60
 - id: p2eval_p3_loo_jcx_no_logistics
   cmd: campaign/jobs/protocol_eval.sh configs/p3_loo_jcx_no_logistics.yaml
   kind: gpu
@@ -478,3 +478,22 @@ jobs:
   needs:
   - p2train_p3_loo_jcx_no_logistics
   done: python tools/campaign_checks.py evaluated p3_loo_jcx_no_logistics --suffix _final --since 20261127 --metrics periodic --min-keys 3
+- id: p2train_p3_loo_jcx_no_gripper
+  cmd: GABAR_PLAN_TIMEOUT=1 ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_gripper.yaml
+  kind: gpu
+  priority: 0.45
+  est_hours: 39
+  needs:
+  - gate_p2_smoke
+  - gate_p2_collect
+  - gate_p3_collect
+  done: python tools/campaign_checks.py trained p3_loo_jcx_no_gripper --since 20261127
+  min_mem_gb: 60
+- id: p2eval_p3_loo_jcx_no_gripper
+  cmd: campaign/jobs/protocol_eval.sh configs/p3_loo_jcx_no_gripper.yaml
+  kind: gpu
+  priority: 0.2
+  est_hours: 3
+  needs:
+  - p2train_p3_loo_jcx_no_gripper
+  done: python tools/campaign_checks.py evaluated p3_loo_jcx_no_gripper --suffix _final --since 20261127 --metrics periodic --min-keys 3

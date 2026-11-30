@@ -71,12 +71,15 @@ SECOND_SHARE = {f"p2_lad_{r}_no_{d}" for d in P2_LADDER_FOLDS for r in P2_LADDER
 HOLD_SECOND = "runs on the second account (campaign/manifest_second.yaml)"
 # 2026-11-29 (user): the 8 leave-one-out GADAR folds again with the 6 IPC-2023
 # learning-track domains added to TRAINING (configs/p3_loo_jcx_no_<d>, Table 1
-# GADAR+ext). Half on each account; priority above the ladder. EXT_HOURS and
-# EXT_MEM_GB are sized from the smoke run (campaign/reports/p3_smoke.txt).
-EXT_FOLDS_MAIN = ["spanner", "miconic", "rovers", "gripper"]
-EXT_FOLDS_SECOND = ["manyblocks", "visitall", "grid", "logistics"]
-EXT_HOURS = 40
-EXT_MEM_GB = 90
+# GADAR+ext). Priority above the ladder. Sized from the smoke run
+# (campaign/reports/p3_smoke.txt, 2026-11-29, V100): peak RSS 34 GB, 273 s/epoch
+# -> 500 epochs ~38 h, so only 2-day allocations can take one. Account 1 gets 3
+# (dgx2 at 2 days = 6 of its 8 GPU-days, the rest left to the gz jobs); account
+# 2 the other 5, two at once now and three as the ladder frees its workers.
+EXT_FOLDS_MAIN = ["spanner", "miconic", "rovers"]
+EXT_FOLDS_SECOND = ["manyblocks", "visitall", "grid", "logistics", "gripper"]
+EXT_HOURS = 39
+EXT_MEM_GB = 60
 SECOND_SHARE |= {f"p3_loo_jcx_no_{d}" for d in EXT_FOLDS_SECOND}
 
 
