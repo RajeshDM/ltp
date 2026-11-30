@@ -870,6 +870,13 @@ same `run_tests` machinery.
    The ORIGINAL GABAR Spanner test set contains 8 unsolvable problems
    (pfile_l-13_n-14_s_*: 13 spanners, 14 nuts); they were in our medium band
    until 2026-11-28 and capped every model at 84% there.
+15. **`--device` does not choose the evaluation device.** `run_tests` is never
+   passed a device and `PlannerConfig.device` defaults to `cuda:0`, so on a
+   GPU node the model and its inputs go to cuda:0 whatever `--device` says
+   (every "cpu" evaluation so far ran its forward pass on a GPU). Since
+   2026-11-29 the test path falls back to cpu only when
+   `torch.cuda.is_available()` is False (main.py: `args.use_gpu`, run_tests,
+   PlannerConfig), so GPU-less nodes work and GPU nodes are unchanged.
 9. **Expert-planner failures on hard instances are normal**
    (`Planning failed for problem N`): satisficing `fd-lama-first` vs optimal
    `fd-opt-lmcut` differ in reach; failed problems are skipped — watch the
