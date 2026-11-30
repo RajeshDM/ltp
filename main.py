@@ -283,7 +283,9 @@ def run_tests(
         hyperparameters=hyperparameters,
         metric=metric,
         ignore_defaults=ignore_defaults,
-        #device=device
+        # load to CPU: load_state_dict copies onto the model's device, and the
+        # loader's cuda:0 default made --device cpu fail on GPU-less nodes
+        device="cpu",
     )
     
     if not best_models:
