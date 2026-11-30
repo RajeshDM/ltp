@@ -345,7 +345,9 @@ def run_tests(
                       f"for one matching --featurization {args.featurization}."
                       f"\n     mismatch: {_first[:220]}")
                 continue
-            curr_model.to(device)
+            # callers never pass `device`, so this is cuda:0 whatever --device
+            # says; fall back only where that would crash (GPU-less nodes)
+            curr_model.to(device if torch.cuda.is_available() else "cpu")
             curr_model.eval()
 
             if decode_action_space is not None:
@@ -460,6 +462,8 @@ if __name__ == "__main__":
     from ploi.argparsers import apply_config_defaults
     apply_config_defaults(parser)
     args = parser.parse_args()
+    if args.use_gpu and not torch.cuda.is_available():
+        args.use_gpu = False   # GPU-less node: the model would pin cuda:0 internally
 
     if args.wandb:
         run = wandb.init(
@@ -1624,6 +1628,8 @@ if __name__ == "__main__":
                 learned_search_strat=learned_search_strat,
                 test_split=test_split,
             )
+            if not torch.cuda.is_available():
+                config.device = "cpu"   # default is cuda:0; see run_tests
 
             tester = PlannerTester(config)
             problems_to_solve = list(range(args.starting_test_number,
