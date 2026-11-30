@@ -116,7 +116,11 @@ def protocol_jobs(share="main"):
         hold = {"hold": HOLD_SECOND} if share == "main" and cfg in SECOND_SHARE else {}
         multi = not cfg.startswith(("p2_sd_", "p2_typed_"))
         mem = {"min_mem_gb": EXT_MEM_GB if cfg.startswith("p3_") else 70 if cfg == "p2_all8_jc" else 60} if multi else {}
-        jobs.append(job(f"p2train_{cfg}", f"./train_test_scripts/train_queue.sh cuda:0 configs/{cfg}.yaml",
+        # p3: training re-plans every problem the collection could not solve
+        # (failures are not cached) at 900 s each - ~75 childsnack/floortile
+        # problems; the collection (gate_p3_collect) is complete, so fail fast.
+        env = "GABAR_PLAN_TIMEOUT=1 " if cfg.startswith("p3_") else ""
+        jobs.append(job(f"p2train_{cfg}", f"{env}./train_test_scripts/train_queue.sh cuda:0 configs/{cfg}.yaml",
                         kind="gpu", priority=prio, est_hours=hours,
                         needs=[gate] + ([collect] if needs_collect(cfg) else [])
                               + (["gate_p3_collect"] if cfg.startswith("p3_") else []),

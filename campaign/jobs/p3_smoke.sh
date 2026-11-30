@@ -8,6 +8,10 @@ cd /nfs/hpc/share/mangannr/di_ltp/1_di_ltp/ltp || exit 1
 source /nfs/hpc/share/mangannr/anaconda3/etc/profile.d/conda.sh && conda activate di_ltp_1
 [ -s campaign/reports/p3_collect.txt ] || { echo "p3 collection not done"; exit 1; }
 CFG=configs/p3_loo_jcx_no_gripper.yaml
+# Training re-plans every problem the collection could not solve (failures
+# are not cached), at 900 s each; the collection is complete, so fail fast.
+export GABAR_PLAN_TIMEOUT=1
+[ -f logs/protocol/p3_smoke.log ] && mv logs/protocol/p3_smoke.log logs/protocol/p3_smoke.$(date +%Y%m%d_%H%M%S).log
 LOG=logs/protocol/p3_smoke.log
 start=$(date +%s)
 /usr/bin/time -v python main.py --config $CFG --mode train --device cuda:0 --seed 999 --epochs 10 > $LOG 2>&1
