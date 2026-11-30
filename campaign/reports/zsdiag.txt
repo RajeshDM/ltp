@@ -1,0 +1,17 @@
+Zero-shot snapshot diagnostic, 2026-11-29 (analysis only; no table cell).
+Leave-one-out GADAR (p2_loo_jc_no_<d>), every periodic snapshot, on the HELD-OUT
+domain's Val-OOD split (50 problems; never used for selection or test).
+Coverage % by epoch 50..500. Selected epoch (loss rule) in [].
+  Spanner  [100]: 0 12 2 0 0 10 72 10 28 0     hard test at selected: 0
+  Miconic  [50] : 0 0 0 0 0 0 0 0 0 0          (Rule baseline: 44 on hard)
+  Rovers   [100]: 0 0 0 0 0 0 0 0 0 0          (Random: 27 on easy)
+Reading:
+  Spanner - transfer exists but is unstable across snapshots (0..72); the
+    zero in Table 1 is partly which checkpoint the rule picks.
+  Miconic, Rovers - no snapshot transfers: not a selection effect.
+  Rovers - structural: its goals need communicate_* (5-6 parameters); no
+    training domain of that fold has a schema above 4, so the decoder never
+    decodes slots 5-6. Random (27% easy) enumerates groundings directly.
+    The 13-domain runs add arity 5 (Sokoban push, Transport pick-up/drop) but
+    not 6 (communicate_image_data). Pre-registered: Rovers zero-shot under
+    p3 can rise only via soil/rock goals; image goals stay unreachable.
