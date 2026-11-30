@@ -51,7 +51,11 @@ main.py                            ← THE entry point (__main__): arg parsing,
  │                                   Edge features accumulate in `_EdgeSlice`
  │                                   (one sparse {(sender,receiver): {feat: v}}
  │                                   map per parameter position), NOT a dense
- │                                   (arity, N, N, k) array - see §1.4 contract 6
+ │                                   (arity, N, N, k) array - see §1.4 contract 6.
+ │                                   GABAR_PLAN_TIMEOUT (default 900 s) is the
+ │                                   LAMA budget per problem; planning failures
+ │                                   are NOT cached, so every later run
+ │                                   re-plans them (p3 jobs set it to 1)
  ├─ ploi/multidomain.py            multi-domain helpers: parse_domain_arg,
  │                                   merge_feature_metadata, merge_action_spaces (C1)
  ├─ ploi/structural.py             structural featurization: StructuralMap,
@@ -125,7 +129,11 @@ main.py                            ← THE entry point (__main__): arg parsing,
  │                                   train_model_graphnetwork_ltp_batch_allows_both
  │                                   (main ablations) / ..._ltp_batch_val (val)
  ├─ ploi/model_checkpointing.py    ModelManager — checkpoints keyed by
- │                                   train_env_name + seed + hyperparameters
+ │                                   train_env_name + seed + hyperparameters.
+ │                                   A directory name past 255 bytes (13-domain
+ │                                   p3 keys) gets its MULTI- domain list
+ │                                   replaced by count + sha1; shorter names
+ │                                   are unchanged
  ├─ ploi/run_planner_with_ltp_v2.py  live test path: PlannerTester.test_planners →
  │                                   _run_learned_model → _run_greedy_search →
  │                                   convert_state_and_run_model (self-contained)

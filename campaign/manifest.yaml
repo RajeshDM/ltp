@@ -2167,7 +2167,7 @@ jobs:
   - p2train_p2_typed_gabar_logistics
   done: python tools/campaign_checks.py evaluated p2_typed_gabar_logistics --suffix _final --since 20261127 --metrics periodic --min-keys 3
 - id: p2train_p3_loo_jcx_no_spanner
-  cmd: ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_spanner.yaml
+  cmd: GABAR_PLAN_TIMEOUT=1 ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_spanner.yaml
   kind: gpu
   priority: 0.45
   est_hours: 40
@@ -2185,7 +2185,7 @@ jobs:
   - p2train_p3_loo_jcx_no_spanner
   done: python tools/campaign_checks.py evaluated p3_loo_jcx_no_spanner --suffix _final --since 20261127 --metrics periodic --min-keys 3
 - id: p2train_p3_loo_jcx_no_miconic
-  cmd: ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_miconic.yaml
+  cmd: GABAR_PLAN_TIMEOUT=1 ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_miconic.yaml
   kind: gpu
   priority: 0.45
   est_hours: 40
@@ -2204,7 +2204,7 @@ jobs:
   - p2train_p3_loo_jcx_no_miconic
   done: python tools/campaign_checks.py evaluated p3_loo_jcx_no_miconic --suffix _final --since 20261127 --metrics periodic --min-keys 3
 - id: p2train_p3_loo_jcx_no_rovers
-  cmd: ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_rovers.yaml
+  cmd: GABAR_PLAN_TIMEOUT=1 ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_rovers.yaml
   kind: gpu
   priority: 0.45
   est_hours: 40
@@ -2223,7 +2223,7 @@ jobs:
   - p2train_p3_loo_jcx_no_rovers
   done: python tools/campaign_checks.py evaluated p3_loo_jcx_no_rovers --suffix _final --since 20261127 --metrics periodic --min-keys 3
 - id: p2train_p3_loo_jcx_no_gripper
-  cmd: ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_gripper.yaml
+  cmd: GABAR_PLAN_TIMEOUT=1 ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_gripper.yaml
   kind: gpu
   priority: 0.45
   est_hours: 40
@@ -2242,7 +2242,7 @@ jobs:
   - p2train_p3_loo_jcx_no_gripper
   done: python tools/campaign_checks.py evaluated p3_loo_jcx_no_gripper --suffix _final --since 20261127 --metrics periodic --min-keys 3
 - id: p2train_p3_loo_jcx_no_manyblocks
-  cmd: ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_manyblocks.yaml
+  cmd: GABAR_PLAN_TIMEOUT=1 ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_manyblocks.yaml
   kind: gpu
   priority: 0.45
   est_hours: 40
@@ -2263,7 +2263,7 @@ jobs:
   done: python tools/campaign_checks.py evaluated p3_loo_jcx_no_manyblocks --suffix _final --since 20261127 --metrics periodic --min-keys 3
   hold: runs on the second account (campaign/manifest_second.yaml)
 - id: p2train_p3_loo_jcx_no_visitall
-  cmd: ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_visitall.yaml
+  cmd: GABAR_PLAN_TIMEOUT=1 ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_visitall.yaml
   kind: gpu
   priority: 0.45
   est_hours: 40
@@ -2284,7 +2284,7 @@ jobs:
   done: python tools/campaign_checks.py evaluated p3_loo_jcx_no_visitall --suffix _final --since 20261127 --metrics periodic --min-keys 3
   hold: runs on the second account (campaign/manifest_second.yaml)
 - id: p2train_p3_loo_jcx_no_grid
-  cmd: ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_grid.yaml
+  cmd: GABAR_PLAN_TIMEOUT=1 ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_grid.yaml
   kind: gpu
   priority: 0.45
   est_hours: 40
@@ -2305,7 +2305,7 @@ jobs:
   done: python tools/campaign_checks.py evaluated p3_loo_jcx_no_grid --suffix _final --since 20261127 --metrics periodic --min-keys 3
   hold: runs on the second account (campaign/manifest_second.yaml)
 - id: p2train_p3_loo_jcx_no_logistics
-  cmd: ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_logistics.yaml
+  cmd: GABAR_PLAN_TIMEOUT=1 ./train_test_scripts/train_queue.sh cuda:0 configs/p3_loo_jcx_no_logistics.yaml
   kind: gpu
   priority: 0.45
   est_hours: 40
