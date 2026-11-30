@@ -519,16 +519,40 @@ domains' hard bands (ID).}
 % once the numbers exist; do not state a direction before it is measured.
 
 \textbf{Does the domain need to be in the input? (\union{} vs.\ \gadar{},
-Table~\ref{table:zeroshot}.)} \todonum{Fill from Table 1.}
+Table~\ref{table:zeroshot}.)} Zero-shot transfer is real but narrow.
+Averaged over the eight held-out domains, \gadar{} solves 6\% of the hard
+band and \union{} 13\%. The two transfer to different domains: \gadar{} to
+Visitall (98\%, 76\%, and 48\% on the easy, medium, and hard bands), \union{}
+to Spanner (100\% on every band). Neither is executor luck: random applicable
+actions solve at most 1\% of either domain's hard band. On five of the eight
+held-out domains no system solves a hard instance.
+% T1x (13 training domains) goes here once evaluated.
 
 \textbf{Does the network add to its features? (Rule vs.\ \gadar{}.)}
-\todonum{Fill from Table 1.}
+The hand-coded ranking reads the same goal information that \gadar{}'s goal
+features encode. On Visitall the network goes well beyond it (48\% against
+0\% on the hard band). On Miconic it falls short: the rule solves 96\%, 74\%,
+and 44\% of the three bands, while \gadar{} solves none, and no snapshot of
+the held-out model does better (all ten solve 0\% of Miconic's Val-OOD
+split).
 
 \textbf{What makes zero-shot transfer work? (The ladder,
 Table~\ref{table:ladder}.)} Each step answers one question: whether names
 transfer (\union{} to \gstruct{}), whether the description of $D$ helps
 (\gstruct{} to \glift{}), and whether binding makes it actionable (\glift{}
-to \gbind{}, and \gadar{} $-$ binding). \todonum{Fill from Table 3.}
+to \gbind{}, and \gadar{} $-$ binding). On the Blocks and Logistics folds
+every row solves no held-out instance, so the ladder is read on Visitall.
+Removing names and adding the domain description help on the easy and
+medium bands (\union{}, \gstruct{}, \glift{}: 46\%, 84\%, 96\% easy; 14\%,
+32\%, 56\% medium) but not on the hard band (4\%, 2\%, 12\%).
+Binding alone does not (\gbind{}: 32\% easy, 0\% hard). The removals show
+what \gadar{}'s 48\% rests on: without binding the hard band falls to 0\%,
+without effect edges to 0\%, and without goal features to 6\%, so each is
+necessary and none suffices alone. Removing the chaining edges instead
+raises it to 94\%. In-domain coverage moves far less (31--56\% across all
+rows): the components buy transfer, not in-domain competence. These are one
+fold and one seed; the same model's zero-shot coverage varies by up to 72
+points between consecutive snapshots (below).
 
 \textbf{Does describing symbols by their roles cost in-domain coverage?
 (GABAR vs.\ \gadar{}$_1$, Table~\ref{table:indomain}.)} On average, no:
@@ -549,15 +573,21 @@ Logistics (6\% vs.\ 88\%), Rovers (8\% vs.\ 36\%), and part of Miconic (64\%
 vs.\ 98\%). The selection rule chose its first snapshot (epoch 50) for
 \gadar{}$_8$; selection is discussed below.
 
-\textbf{Where does zero-shot transfer fail?} \todonum{Per-domain analysis;
-structurally alike schemas with different roles (Logistics' truck and
-airplane actions) are one expected cause.}
+\textbf{Where does zero-shot transfer fail?} Rolling out every snapshot of
+the held-out models on the held-out domain's Val-OOD split (never used for
+selection or testing) separates three cases. On Spanner, transfer exists but
+is unstable: coverage across the ten snapshots is 0, 12, 2, 0, 0, 10, 72, 10,
+28, and 0\%, and the selected one solves no hard instance. On Miconic no
+snapshot solves anything. Rovers fails by construction: its goals are
+reached only by \textsc{communicate} actions with five or six parameters,
+while no domain in that fold's training set has a schema with more than four,
+so the decoder never learns to fill those positions.
 
 \textbf{Limitations.} The representation covers STRIPS with types and
 negative preconditions. Conditional effects (e.g., Caldera), quantified
 conditions, and equality constraints are outside it; so are action schemas
-beyond the decoder's argument cap \todonum{(Organic Synthesis has schemas
-with up to 31 parameters)}. Grounding is per visited state, not per task,
+beyond the decoder's argument cap (Organic Synthesis has schemas with up
+to 31 parameters). Grounding is per visited state, not per task,
 but its cost grows with the number of applicable actions.
 
 \section{Conclusion}
