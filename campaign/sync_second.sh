@@ -33,6 +33,8 @@ PY
   && python -c "import json; json.load(open('campaign/reports/second_status.json.tmp'))" 2>/dev/null \
   && mv campaign/reports/second_status.json.tmp campaign/reports/second_status.json \
   || { echo "sync_second: status unavailable"; rm -f campaign/reports/second_status.json.tmp; }
-"${SSH[@]}" "cd $R && tar -cf - --ignore-failed-read \$(ls -d logs/p2_lad_* logs/protocol/p2_lad_* cache/results/p2_lad_* 2>/dev/null) 2>/dev/null" \
+# and the p3 folds manifest_second.yaml holds (13 training domains, C1)
+P3=$(python -c "import yaml; print(' '.join(f'logs/{c}_* logs/protocol/{c}_* cache/results/{c}*' for c in sorted({j['id'].split('_', 1)[1] for j in yaml.safe_load(open('campaign/manifest_second.yaml'))['jobs'] if j['id'].startswith('p2train_p3_')})))")
+"${SSH[@]}" "cd $R && tar -cf - --ignore-failed-read \$(ls -d logs/p2_lad_* logs/protocol/p2_lad_* cache/results/p2_lad_* $P3 2>/dev/null) 2>/dev/null" \
     2> >(clean >&2) | tar -xf - 2>/dev/null
 echo "sync_second: $(ls -d cache/results/p2_lad_*_final 2>/dev/null | wc -l) final dumps, $(ls logs/p2_lad_*_mode_train*.log 2>/dev/null | wc -l) train logs"
