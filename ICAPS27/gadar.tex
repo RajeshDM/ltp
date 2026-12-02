@@ -471,13 +471,16 @@ supplementary material.
 \small
 \caption{Zero-shot coverage (\%) on the hard test band of each held-out
 domain, never seen in training. Random and Rule: non-learned baselines under
-the same executor. Easy and medium bands: supplementary material.}
+the same executor. \gadar{}$^{+6}$: trained on the same seven domains plus
+six IPC-2023 learning-track domains (Childsnack, Ferry, Floortile,
+Satellite, Sokoban, Transport). Easy and medium bands: supplementary
+material.}
 \label{table:zeroshot}
-\begin{tabular}{@{}lcccc@{}}
+\begin{tabular}{@{}lccccc@{}}
 \toprule
-Held out & Random & Rule & \union{} & \gadar{} \\
+Held out & Random & Rule & \union{} & \gadar{} & \gadar{}$^{+6}$ \\
 \midrule
-\input{tables/zeroshot.tex}
+\input{tables/zeroshot_ext.tex}
 \bottomrule
 \end{tabular}
 \end{table}
