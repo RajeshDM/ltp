@@ -529,7 +529,15 @@ Visitall (98\%, 76\%, and 48\% on the easy, medium, and hard bands), \union{}
 to Spanner (100\% on every band). Neither is executor luck: random applicable
 actions solve at most 1\% of either domain's hard band. On five of the eight
 held-out domains no system solves a hard instance.
-% T1x (13 training domains) goes here once evaluated.
+
+\textbf{Do more training domains help? (\gadar{} vs.\ \gadar{}$^{+6}$.)} Not
+with six more. Adding the six IPC-2023 learning-track domains to every fold's
+training set lowers the mean from 6\% to 1\% of the hard band. The only gain
+is on Grid (2\%, 4\%, and 2\% of the three bands, from zero); Visitall falls
+from 48\% to 4\% on the hard band and from 76\% to 42\% on the medium band,
+while its easy band holds (94\%); the other six folds stay at zero on every
+band. The added domains bring schemas with five parameters but none with six,
+so Rovers' image goals remain out of reach, as predicted.
 
 \textbf{Does the network add to its features? (Rule vs.\ \gadar{}.)}
 The hand-coded ranking reads the same goal information that \gadar{}'s goal
