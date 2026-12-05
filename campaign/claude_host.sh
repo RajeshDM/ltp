@@ -7,6 +7,7 @@
 #   squeue -j <id> -o %N                      # the node, e.g. cn-e43
 #   ssh -t <node> 'tmux new -A -s gadar'      # from the laptop (ProxyJump in ~/.ssh/config)
 #   inside tmux: cd /nfs/hpc/share/mangannr/di_ltp/1_di_ltp/ltp && claude --resume
+#   second session: ssh -t <node> 'tmux new -A -s gz'
 #   detach: Ctrl-b d      reattach: ssh -t <node> 'tmux attach -t gadar'
 # Costs 2 CPUs x 7 days of the share CPU cap (1024 CPU-days); no GPU.
 #SBATCH -J gadar-claude-host
@@ -15,5 +16,6 @@
 #SBATCH -o /nfs/hpc/share/mangannr/di_ltp/1_di_ltp/ltp/logs/claude_host_%j.out
 echo "claude host: $(hostname) job $SLURM_JOB_ID $(date)"
 tmux new-session -d -s gadar -c /nfs/hpc/share/mangannr/di_ltp/1_di_ltp/ltp
-while tmux has-session -t gadar 2>/dev/null; do sleep 300; done
+tmux new-session -d -s gz -c /nfs/hpc/share/mangannr
+while tmux has-session -t gadar 2>/dev/null || tmux has-session -t gz 2>/dev/null; do sleep 300; done
 echo "tmux session ended $(date)"
