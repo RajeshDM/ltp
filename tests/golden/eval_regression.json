@@ -1,0 +1,148 @@
+{
+ "logistics": {
+  "Logistics_ipcc|50|logistics_ipcc_test_easy/pfile_a-1_c-16_s-2_p-12_t-16_v2.pddl": {
+   "final_sat": 12,
+   "max_sat": 12,
+   "repeated": 51,
+   "steps": 135,
+   "success": true
+  },
+  "Logistics_ipcc|50|logistics_ipcc_test_easy/pfile_a-1_c-16_s-2_p-15_t-16_v2.pddl": {
+   "final_sat": 15,
+   "max_sat": 15,
+   "repeated": 50,
+   "steps": 142,
+   "success": true
+  },
+  "Logistics_ipcc|50|logistics_ipcc_test_easy/pfile_a-1_c-16_s-2_p-18_t-16_v2.pddl": {
+   "final_sat": 18,
+   "max_sat": 18,
+   "repeated": 63,
+   "steps": 163,
+   "success": true
+  },
+  "Logistics_ipcc|50|logistics_ipcc_test_easy/pfile_a-1_c-16_s-2_p-21_t-16_v2.pddl": {
+   "final_sat": 21,
+   "max_sat": 21,
+   "repeated": 136,
+   "steps": 250,
+   "success": true
+  },
+  "Logistics_ipcc|50|logistics_ipcc_test_easy/pfile_a-1_c-16_s-2_p-24_t-16_v2.pddl": {
+   "final_sat": 24,
+   "max_sat": 24,
+   "repeated": 134,
+   "steps": 256,
+   "success": true
+  },
+  "Logistics_ipcc|50|logistics_ipcc_test_easy/pfile_a-1_c-16_s-2_p-9_t-16_v2.pddl": {
+   "final_sat": 9,
+   "max_sat": 9,
+   "repeated": 59,
+   "steps": 126,
+   "success": true
+  },
+  "Logistics_ipcc|50|logistics_ipcc_test_easy/pfile_a-1_c-17_s-2_p-11_t-17_v213992.pddl": {
+   "final_sat": 11,
+   "max_sat": 11,
+   "repeated": 32,
+   "steps": 107,
+   "success": true
+  },
+  "Logistics_ipcc|50|logistics_ipcc_test_easy/pfile_a-1_c-17_s-2_p-12_t-17_v763244.pddl": {
+   "final_sat": 12,
+   "max_sat": 12,
+   "repeated": 95,
+   "steps": 206,
+   "success": true
+  }
+ },
+ "rovers": {
+  "Rovers_ipcc|100|rovers_ipcc_val_ood/pfile_r-4_w-13_c-1_o-3_s271643.pddl": {
+   "final_sat": 0,
+   "max_sat": 0,
+   "repeated": 1991,
+   "steps": 501,
+   "success": false
+  },
+  "Rovers_ipcc|100|rovers_ipcc_val_ood/pfile_r-4_w-13_c-1_o-3_s666942.pddl": {
+   "final_sat": 1,
+   "max_sat": 1,
+   "repeated": 973,
+   "steps": 501,
+   "success": false
+  },
+  "Rovers_ipcc|100|rovers_ipcc_val_ood/pfile_r-4_w-13_c-2_o-3_s345577.pddl": {
+   "final_sat": 0,
+   "max_sat": 0,
+   "repeated": 1700,
+   "steps": 501,
+   "success": false
+  },
+  "Rovers_ipcc|100|rovers_ipcc_val_ood/pfile_r-4_w-13_c-2_o-3_s677092.pddl": {
+   "final_sat": 0,
+   "max_sat": 0,
+   "repeated": 1650,
+   "steps": 501,
+   "success": false
+  }
+ },
+ "visitall": {
+  "Visitall_ipcc|100|visitall_ipcc_val_ood/pfile_x-10_y-5_r-50_s-162669.pddl": {
+   "final_sat": 26,
+   "max_sat": 26,
+   "repeated": 0,
+   "steps": 47,
+   "success": true
+  },
+  "Visitall_ipcc|100|visitall_ipcc_val_ood/pfile_x-10_y-5_r-50_s-332675.pddl": {
+   "final_sat": 22,
+   "max_sat": 22,
+   "repeated": 0,
+   "steps": 36,
+   "success": true
+  },
+  "Visitall_ipcc|100|visitall_ipcc_val_ood/pfile_x-10_y-5_r-50_s-584707.pddl": {
+   "final_sat": 27,
+   "max_sat": 27,
+   "repeated": 0,
+   "steps": 44,
+   "success": true
+  },
+  "Visitall_ipcc|100|visitall_ipcc_val_ood/pfile_x-10_y-5_r-50_s-767664.pddl": {
+   "final_sat": 19,
+   "max_sat": 19,
+   "repeated": 0,
+   "steps": 33,
+   "success": true
+  },
+  "Visitall_ipcc|100|visitall_ipcc_val_ood/pfile_x-10_y-5_r-50_s-903043.pddl": {
+   "final_sat": 24,
+   "max_sat": 24,
+   "repeated": 0,
+   "steps": 43,
+   "success": true
+  },
+  "Visitall_ipcc|100|visitall_ipcc_val_ood/pfile_x-10_y-6_r-50_s-677701.pddl": {
+   "final_sat": 31,
+   "max_sat": 31,
+   "repeated": 0,
+   "steps": 47,
+   "success": true
+  },
+  "Visitall_ipcc|100|visitall_ipcc_val_ood/pfile_x-11_y-5_r-50_s-11359.pddl": {
+   "final_sat": 30,
+   "max_sat": 30,
+   "repeated": 0,
+   "steps": 45,
+   "success": true
+  },
+  "Visitall_ipcc|100|visitall_ipcc_val_ood/pfile_x-11_y-5_r-50_s-230414.pddl": {
+   "final_sat": 31,
+   "max_sat": 31,
+   "repeated": 7,
+   "steps": 61,
+   "success": true
+  }
+ }
+}

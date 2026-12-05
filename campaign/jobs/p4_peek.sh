@@ -17,17 +17,16 @@ export GABAR_GOAL_PROGRESS=logs/zs_progress/${CFG}_peek.jsonl
 # Sharded (CLAUDE.md hazard 16): SHARDS concurrent processes, ~3 cores each,
 # no rollout workers - the forward pass dominates long rollouts on CPU.
 cores=$(python -c "import os;print(len(os.sched_getaffinity(0)))")
-SHARDS=${SHARDS:-$(( cores / 4 > 1 ? cores / 4 : 1 ))}; N=50; per=$(( (N + SHARDS - 1) / SHARDS ))
+SHARDS=${SHARDS:-$(( cores / 4 > 1 ? cores / 4 : 1 ))}; N=50
 export OMP_NUM_THREADS=${OMP_NUM_THREADS:-3} MKL_NUM_THREADS=${OMP_NUM_THREADS:-3} GABAR_FEATURIZE_WORKERS=0
 stamp=$(date +%Y%m%d_%H%M); start=$(date +%s)
-for i in $(seq 0 $((SHARDS-1))); do
-  s=$(( i * per )); k=$(( N - s < per ? N - s : per )); [ $k -le 0 ] && continue
+i=0; while read s k; do i=$((i+1))
   python main.py --config configs/$CFG.yaml --mode test --device cpu \
     --test-model-metrics periodic --test-epochs "$EPOCHS" --num-models-to-test $n \
     --starting-test-number $s --num-test-problems $k \
     --test-domains "${env}@val_id,${env}@val_ood" --expid ${CFG}_peek \
     > logs/zs_progress/${CFG}_peek_${stamp}_s$i.log 2>&1 &
-done
+done < <(python tools/shard_plan.py $N $SHARDS)
 wait
 echo "done ($CFG epochs $EPOCHS on $env, $SHARDS shards, $(( $(date +%s) - start )) s)"
 grep -l "Traceback" logs/zs_progress/${CFG}_peek_${stamp}_s*.log 2>/dev/null | head -3

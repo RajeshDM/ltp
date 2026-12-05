@@ -327,6 +327,19 @@ campaign/jobs/zs_progress.sh       zero-shot failure analysis per LOO fold:
                                    atoms ever true at once - near miss vs no
                                    progress). tools/zs_progress_summary.py
                                    tabulates logs/zs_progress/*.jsonl
+tools/eval_regression.sh           evaluation regression test: 3 pinned
+                                   fixtures (Visitall solved, Logistics multi-
+                                   step, Rovers looping) run 4 ways - seq,
+                                   batch, batch+workers, sharded - and checks
+                                   actions seq==batch==shard (compare_score_
+                                   traces.py) and per-problem outcomes batch==
+                                   pool==shard==golden (tools/compare_progress
+                                   .py, tests/golden/eval_regression.json).
+                                   Run after ANY change to the executor,
+                                   decoder, featurizer or eval parallelism.
+                                   tools/shard_plan.py is the one way to split
+                                   N problems into shards (tests/test_shard_
+                                   plan.py); scripts call it, never hand-roll
 tools/check_ablation_modes.py      on real pddlgym states: every C2 ablation
                                    mode zeroes exactly its own component's
                                    feature columns and matches joint_chain on
