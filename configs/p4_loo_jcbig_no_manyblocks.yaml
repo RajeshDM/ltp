@@ -1,4 +1,4 @@
-description: joint_chain, manyblocks held out, BIGGER data (training + test bands of the 7 training domains; never an in-domain number)
+description: joint_chain, manyblocks held out, BIGGER data (training + test bands of the 7 training domains; 75% of states: ~296 GB at full size, a 2-day dgxh job may have 250 GB (measured 2.25 GB RSS per GB of sidecar); never an in-domain number)
 base: _protocol.yaml
 expid: p4_loo_jcbig_no_manyblocks
 domains: gripper_xl,miconic_xl,visitall_xl,grid_xl,logistics_xl,spanner_xl,rovers_xl
@@ -6,3 +6,4 @@ featurization: joint_chain
 test_domains: manyblocks_ipcc_big@easy,manyblocks_ipcc_big@medium,manyblocks_ipcc_big@hard
 epochs: 200
 checkpoint_every: 20
+train_state_fraction: 0.75

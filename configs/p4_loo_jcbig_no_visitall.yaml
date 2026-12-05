@@ -1,4 +1,4 @@
-description: joint_chain, visitall held out, BIGGER data (training + test bands of the 7 training domains, 60% of states to fit a 2-day dgxh job's 250 GB; never an in-domain number)
+description: joint_chain, visitall held out, BIGGER data (training + test bands of the 7 training domains, all states: measured 112 GB RSS at 0.6, so ~187 GB at 1.0 fits a 2-day dgxh job's 250 GB; never an in-domain number)
 base: _protocol.yaml
 expid: p4_loo_jcbig_no_visitall
 domains: manyblocks_xl,gripper_xl,miconic_xl,grid_xl,logistics_xl,spanner_xl,rovers_xl
@@ -6,4 +6,4 @@ featurization: joint_chain
 test_domains: visitall_ipcc@easy,visitall_ipcc@medium,visitall_ipcc@hard
 epochs: 200
 checkpoint_every: 20
-train_state_fraction: 0.6
+train_state_fraction: 1.0
