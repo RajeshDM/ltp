@@ -2,7 +2,7 @@
 # Interim look at a running p4 fold (C1; analysis only - no selection, no
 # test bands): the given snapshot epochs on the HELD-OUT domain's Val-ID and
 # Val-OOD, with goal progress -> logs/zs_progress/<cfg>_peek.jsonl.
-#   sbatch -p dgx2 -c 8 --mem=48G -t 4:00:00 --constraint=el9 campaign/jobs/p4_peek.sh p4_loo_jcbig_no_spanner 20,40
+#   sbatch -p dgx2 -c 32 --mem=96G -t 2:00:00 --constraint=el9 campaign/jobs/p4_peek.sh p4_loo_jcbig_no_spanner 20,40
 # Account 2: export CAMPAIGN_ENV=ltp_3 CONDA_SH=... PYTHONPATH=<its pddlgym> before sbatch.
 set -u
 cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/../..}" || exit 1
