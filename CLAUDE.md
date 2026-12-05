@@ -318,6 +318,15 @@ tools/audit_featurizer.py          the lifted featurization against the PDDL
                                    schemas: neither compares with the domain.
                                    Run it on any NEW domain before trusting a
                                    number on it (campaign gate_audit_featurizer)
+campaign/jobs/zs_progress.sh       zero-shot failure analysis per LOO fold:
+                                   all snapshots on the held-out domain's
+                                   @val_id/@val_ood + the selected one on its
+                                   bands, with GABAR_GOAL_PROGRESS=<jsonl>
+                                   (opt-in, ploi/run_planner_with_ltp_v2.py
+                                   _goal_progress: per problem the most goal
+                                   atoms ever true at once - near miss vs no
+                                   progress). tools/zs_progress_summary.py
+                                   tabulates logs/zs_progress/*.jsonl
 tools/check_ablation_modes.py      on real pddlgym states: every C2 ablation
                                    mode zeroes exactly its own component's
                                    feature columns and matches joint_chain on
