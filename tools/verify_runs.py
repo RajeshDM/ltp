@@ -33,6 +33,10 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 from select_checkpoint import domain_val_losses, read_config, train_domains  # noqa: E402
 
 EXPECTED_PROBLEMS = 50
+# p4 (bigger-data pilot) runs get one dgxh GPU for the 2-day limit and may be
+# stopped by it before their last epoch (user, 2026-12-04): expected, a WARNING;
+# the snapshots that exist are what the selection rule sees.
+TIME_LIMITED = ("p4_",)
 
 
 def newest(pattern):
@@ -50,15 +54,17 @@ def check_training(cfg_name, cfg):
     if not eps:
         return ["training log has no epoch lines"], warns
     last, total = int(eps[-1][0]), int(eps[-1][1])
+    limited = cfg_name.startswith(TIME_LIMITED)
     if last < total:
-        issues.append(f"training stopped at epoch {last}/{total}")
+        (warns if limited else issues).append(
+            f"training stopped at epoch {last}/{total}" + (" (time limit, expected)" if limited else ""))
     if any(re.search(r"\b(nan|inf)\b", e[2], re.I) for e in eps):
         issues.append("NaN/inf loss in the training log")
     tail = text[text.rfind(f"Epoch {last}/{total}"):]
     if "Traceback" in tail:
         issues.append("traceback after the last epoch line")
     every = int(cfg.get("checkpoint_every") or 50)
-    want = {e for e in range(every, total + 1, every)}
+    want = {e for e in range(every, (last if limited else total) + 1, every)}
     have = set(domain_val_losses(ROOT, cfg_name, train_domains(cfg), every))
     if want - have:
         issues.append(f"no Val-OOD loss at snapshot epochs {sorted(want - have)[:5]}")
@@ -82,7 +88,8 @@ def check_eval(cfg_name, cfg, path):
         issues.append(f"tested epochs {sorted(epochs)} (expected one)")
     else:
         want = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "select_checkpoint.py"),
-                               "--config", path, "--print-epoch"], cwd=ROOT,
+                               "--config", path, "--print-epoch"]
+                              + (["--min-epochs", "3"] if cfg_name.startswith(TIME_LIMITED) else []), cwd=ROOT,
                               capture_output=True, text=True).stdout.strip()
         if want.isdigit() and int(want) not in epochs:
             issues.append(f"tested epoch {epochs.pop()}, the selection rule picks {want}")
@@ -117,7 +124,8 @@ def main():
                 state[r["id"]] = r["state"]
     out, bad = {}, 0
     for path in sorted(glob.glob(os.path.join(ROOT, "configs", "p2_*.yaml"))
-                       + glob.glob(os.path.join(ROOT, "configs", "p3_loo_*.yaml"))):
+                       + glob.glob(os.path.join(ROOT, "configs", "p3_loo_*.yaml"))
+                       + glob.glob(os.path.join(ROOT, "configs", "p4_loo_*.yaml"))):
         name = os.path.basename(path)[:-5]
         trained = state.get(f"p2train_{name}") == "done"
         evaluated = state.get(f"p2eval_{name}") == "done"

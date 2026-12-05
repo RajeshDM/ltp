@@ -81,6 +81,16 @@ EXT_FOLDS_SECOND = ["manyblocks", "visitall", "grid", "logistics", "gripper"]
 EXT_HOURS = 39
 EXT_MEM_GB = 60
 SECOND_SHARE |= {f"p3_loo_jcx_no_{d}" for d in EXT_FOLDS_SECOND}
+# 2026-12-04 (user): bigger-data pilot (configs/p4_loo_jcbig_no_<d>: training
+# domains' training problems + test bands). One dgxh GPU for the full 2 days
+# per account, SUBMITTED DIRECTLY (campaign/jobs/p4_train.sh, then
+# p4_eval.sh afterany), so the jobs are held in both manifests and exist here
+# for their done-checks (dashboard, verify_runs). A run stopped by the time
+# limit is expected; p4_eval.sh writes campaign/reports/p4_trained/<cfg>.txt
+# whatever the stop, and that file is the training done-check.
+P4_FOLDS = {"p4_loo_jcbig_no_visitall": "main", "p4_loo_jcbig_no_manyblocks": "second"}
+P4_SINCE = "20261204"
+HOLD_P4 = "submitted directly (campaign/jobs/p4_train.sh + p4_eval.sh)"
 
 
 def protocol_jobs(share="main"):
@@ -134,6 +144,17 @@ def protocol_jobs(share="main"):
                         needs=[f"p2train_{cfg}"],
                         done=f"python tools/campaign_checks.py evaluated {cfg} --suffix _final "
                              f"--since {P2_SINCE} --metrics periodic --min-keys 3", **hold))
+    for cfg, acct in P4_FOLDS.items():
+        if share == "second" and acct != "second":
+            continue
+        jobs.append(job(f"p2train_{cfg}", "true", kind="gpu", priority=0.45, est_hours=48,
+                        hold=HOLD_P4,
+                        done=f"python tools/campaign_checks.py file campaign/reports/p4_trained/{cfg}.txt "
+                             f"--since {P4_SINCE}"))
+        jobs.append(job(f"p2eval_{cfg}", "true", kind="cpu", priority=0.2, est_hours=6,
+                        needs=[f"p2train_{cfg}"], hold=HOLD_P4,
+                        done=f"python tools/campaign_checks.py evaluated {cfg} --suffix _final "
+                             f"--since {P4_SINCE} --metrics periodic --min-keys 3"))
     return jobs
 
 

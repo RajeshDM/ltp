@@ -13,6 +13,13 @@ One seed, every run evaluated with constrained decoding on the new splits
   p3_loo_jcx_no_<d>             8       Table 1 GADAR+ext    (zero-shot, 13
                                         training domains: the 7 + EXT_DOMAINS)
   p3_collect_<e>                6       plan/cache fill only for EXT_DOMAINS
+  p4_loo_jcbig_no_<d>           2       Table 1big (zero-shot, BIGGER data:
+                                        each training domain's training problems
+                                        + its test bands, tools/
+                                        install_big_domains.py). Trains on the
+                                        training domains' TEST bands: never an
+                                        in-domain number
+  p4_collect_<x>                8       plan/graph fill for the _xl envs
 Ladder folds (held out) are Blocks, Logistics, Visitall; their configs (and the
 jc/union LOO runs of the same folds) also test the 7 training domains' hard
 band for Table 3's in-domain column.
@@ -28,6 +35,13 @@ SHORT = {d: d.split("_")[0] for d in DOMAINS}
 # (tools/install_ext_domains.py); never tested.
 EXT_DOMAINS = ["childsnack_ipc23", "ferry_ipc23", "floortile_ipc23", "satellite_ipc23",
                "sokoban_ipc23", "transport_ipc23"]
+# Bigger-data pilot: <d> -> <d>'s _xl env (training + test bands); folds piloted.
+BIG = {"manyblocks_ipcc_big": "manyblocks_xl", "gripper_ipcc": "gripper_xl",
+       "miconic_ipcc": "miconic_xl", "visitall_ipcc": "visitall_xl", "grid_ipcc": "grid_xl",
+       "logistics_ipcc": "logistics_xl", "spanner_ipcc": "spanner_xl", "rovers_ipcc": "rovers_xl"}
+BIG_FOLDS = ["visitall_ipcc", "manyblocks_ipcc_big"]
+# Epochs / snapshot cadence sized from the dgxh smoke (campaign/reports/p4_smoke.txt).
+BIG_EXTRA = {"epochs": 200, "checkpoint_every": 20}
 LADDER_FOLDS = ["manyblocks_ipcc_big", "logistics_ipcc", "visitall_ipcc"]
 LADDER = ["structural", "joint_lite", "joint", "jc_no_bind", "jc_no_chain", "jc_no_eff", "jc_no_goal"]
 LIFTED_OR_STRUCT = set(LADDER) | {"joint_chain"}
@@ -103,6 +117,16 @@ def main():
     for e in EXT_DOMAINS:
         out.append(write(f"p3_collect_{e.split('_')[0]}", f"plan/cache fill for {e} (no training)", [e], "per_domain",
                          [f"{e}@val_ood"]))
+    for fold in BIG_FOLDS:
+        train = [BIG[d] for d in DOMAINS if d != fold]
+        out.append(write(f"p4_loo_jcbig_no_{SHORT[fold]}",
+                         f"joint_chain, {SHORT[fold]} held out, BIGGER data (training + test bands of "
+                         f"the 7 training domains; never an in-domain number)",
+                         train, "joint_chain", bands(fold), BIG_EXTRA))
+    for x in BIG.values():
+        # the folds' canonical arities (kp3, ka6), so the sidecars are theirs
+        out.append(write(f"p4_collect_{x.split('_')[0]}", f"plan/graph fill for {x} (no training)", [x],
+                         "joint_chain", [f"{x}@val_ood"], {"max_pred_arity": 3, "max_action_arity": 6}))
     print(f"wrote configs/_protocol.yaml and {len(out)} configs")
 
 

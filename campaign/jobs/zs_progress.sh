@@ -10,7 +10,8 @@
 #   sbatch ... campaign/jobs/zs_progress.sh p2_loo_jc_no_manyblocks [NPROB]
 set -u
 cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/../..}" || exit 1
-source /nfs/hpc/share/mangannr/anaconda3/etc/profile.d/conda.sh && conda activate di_ltp_1
+CONDA_SH=${CONDA_SH:-/nfs/hpc/share/mangannr/anaconda3/etc/profile.d/conda.sh}
+[ -f "$CONDA_SH" ] && source "$CONDA_SH" && conda activate "${CAMPAIGN_ENV:-di_ltp_1}"
 CFG=${1:?config name}; NPROB=${2:-50}
 export GABAR_CONSTRAINED_DECODE=1 GABAR_BATCH_EVAL=1
 export GABAR_FEATURIZE_WORKERS=$(( $(python -c "import os;print(len(os.sched_getaffinity(0)))") - 1 ))
@@ -24,7 +25,7 @@ python main.py --config configs/${CFG}.yaml --mode test --device cpu \
     --test-model-metrics periodic --num-models-to-test 10 --num-test-problems $NPROB \
     --test-domains "${env}@val_id,${env}@val_ood" --expid "${CFG}_zsprog_val" \
     > logs/zs_progress/${CFG}_val.log 2>&1 || echo "FAIL val rc=$?"
-EPOCH=$(python tools/select_checkpoint.py --config configs/${CFG}.yaml --print-epoch)
+EPOCH=$(python tools/select_checkpoint.py --config configs/${CFG}.yaml --print-epoch --min-epochs ${MIN_SNAPSHOTS:-10})
 python main.py --config configs/${CFG}.yaml --mode test --device cpu \
     --test-model-metrics periodic --test-epochs "$EPOCH" --num-models-to-test 1 \
     --num-test-problems $NPROB --test-domains "$bands" --expid "${CFG}_zsprog_bands" \

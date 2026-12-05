@@ -47,6 +47,10 @@ def classify_cfg(name):
     m = re.match(r"p3_loo_jcx_no_(\w+)$", name)
     if m:
         return "T1x", "Zero-shot: GADAR, 13 training domains", f"GADAR+ext · {NICE[m[1]]} held out"
+    m = re.match(r"p4_loo_jcbig_no_(\w+)$", name)
+    if m:
+        return ("T1big", "Zero-shot: GADAR, bigger data (training + test bands; pilot)",
+                f"GADAR+big · {NICE[m[1]]} held out")
     m = re.match(r"p2_lad_(\w+)_no_(\w+)$", name)
     if m:
         return "T3", "Ablation ladder", f"{RUNG[m[1]]} · {NICE[m[2]]} held out"
@@ -121,7 +125,7 @@ def slurm_jobs():
 
 
 def run_kind(cfg):
-    m = re.match(r"p[23]_(sd_jc|sd_gabar|typed_jc|typed_gabar|all8_jc|loo_jcx|loo_jc|loo_union|lad)", cfg)
+    m = re.match(r"p[234]_(sd_jc|sd_gabar|typed_jc|typed_gabar|all8_jc|loo_jcbig|loo_jcx|loo_jc|loo_union|lad)", cfg)
     return m.group(1) if m else "other"
 
 
@@ -161,7 +165,7 @@ def estimate(runs, jobs, st, n_workers, collect_eta_h):
         cfg = r["cfg"]
         tj, ej = jobs.get(f"p2train_{cfg}", {}), jobs.get(f"p2eval_{cfg}", {})
         acct = 2 if tj.get("account") == 2 else 1
-        multi = run_kind(cfg) in ("all8_jc", "loo_jc", "loo_jcx", "loo_union", "lad")
+        multi = run_kind(cfg) in ("all8_jc", "loo_jc", "loo_jcx", "loo_jcbig", "loo_union", "lad")
         ev = 1.0 if multi else 0.3
         tr = med.get(run_kind(cfg), float(tj.get("est_hours", 2)))
         r["est_h"] = round(tr + ev, 1)                       # full duration, for reference
@@ -210,7 +214,8 @@ def snapshot():
                 st[r["id"]] = dict(r, detail=("acct 2 · " + r.get("detail", "")).strip(" ·"))
     runs = []
     for path in sorted(glob.glob(os.path.join(ROOT, "configs", "p2_*.yaml"))
-                       + glob.glob(os.path.join(ROOT, "configs", "p3_loo_*.yaml"))):
+                       + glob.glob(os.path.join(ROOT, "configs", "p3_loo_*.yaml"))
+                       + glob.glob(os.path.join(ROOT, "configs", "p4_loo_*.yaml"))):
         cfg = os.path.basename(path)[:-5]
         table, group, label = classify_cfg(cfg)
         tr, ev = st.get(f"p2train_{cfg}", {}), st.get(f"p2eval_{cfg}", {})

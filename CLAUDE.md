@@ -364,6 +364,31 @@ tools/install_ext_domains.py       the six IPC-2023 learning-track domains we
                                    GADAR+ext, tables/zeroshot_ext.tex);
                                    campaign/jobs/p3_{collect,smoke,second}.sh
                                    plan, size, and copy them to account 2
+tools/install_big_domains.py       the BIGGER-DATA pilot (C1, 2026-12-04):
+                                   per suite domain an `<d>_xl` env (pddlgym
+                                   _BIG_DOMAINS) whose training folder is its
+                                   training problems + test_easy/medium/hard
+                                   (prefixed te_/tm_/th_; Spanner: training
+                                   only, LAMA solved 0/150 of its bands) and
+                                   whose _val_id/_val_ood are byte copies of
+                                   the originals, so selection sees the p2
+                                   validation problems. Feeds configs/
+                                   p4_loo_jcbig_no_{visitall,manyblocks}
+                                   (dashboard table T1big). These models
+                                   TRAINED on their training domains' test
+                                   bands: never an in-domain number. Files in
+                                   campaign/reports/big_splits_manifest.json.
+                                   campaign/jobs/p4_collect.sh fills plans +
+                                   joint_chain sidecars per env (kp3/ka6, the
+                                   folds' tag); p4_train.sh = one dgxh GPU for
+                                   the 2-day limit (a time-limit stop is
+                                   EXPECTED: verify_runs warns, not fails, and
+                                   checks snapshots only up to the last epoch);
+                                   p4_eval.sh (afterany, CPU) writes
+                                   campaign/reports/p4_trained/<cfg>.txt (the
+                                   training done-check), then protocol_eval
+                                   with MIN_SNAPSHOTS=3, then zs_progress.sh.
+                                   Held in both manifests (submitted directly)
 tools/make_protocol_configs.py     writes configs/_protocol.yaml (the delta:
                                    --val-protocol split, snapshot every 50,
                                    max_periodic 10, metric periodic), the 58
