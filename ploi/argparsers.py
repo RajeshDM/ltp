@@ -577,6 +577,14 @@ def get_ploi_argument_parser():
              "predicates than any training domain.")
 
     parser.add_argument(
+        "--train-state-fraction",
+        type=float,
+        default=1.0,
+        help="Keep this fraction of each training domain's states (seeded "
+             "random subsample per domain, taken as each domain's graphs are "
+             "loaded, before they grow in memory). 1.0 = all; keyed as 'sf'.")
+
+    parser.add_argument(
         "--max-action-arity",
         type=int,
         default=0,

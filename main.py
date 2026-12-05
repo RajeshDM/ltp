@@ -726,6 +726,14 @@ if __name__ == "__main__":
                             name, train_planner, num_problems, args,
                             _create_graph_dataset_ltp,
                             metadata_override=struct_md, cache_tag=_dom_tag)
+                        if args.train_state_fraction < 1.0 and graphs:
+                            # Subsample NOW, before the dataset step multiplies
+                            # memory (~4x): the bigger-data pilot does not fit
+                            # a dgxh job's RAM otherwise. Seeded per domain.
+                            _k = max(1, int(round(len(graphs) * args.train_state_fraction)))
+                            _keep = sorted(_random.Random(f"{args.seed}-{name}").sample(range(len(graphs)), _k))
+                            print(f"[train-state-fraction] {name}: keeping {_k} of {len(graphs)} states", flush=True)
+                            graphs = [graphs[i] for i in _keep]
                         per_domain_graphs[name] = graphs
                     graph_metadata = struct_md
                     action_space = merge_action_spaces(
@@ -1297,6 +1305,9 @@ if __name__ == "__main__":
             # 'states', so every existing directory keeps its name and a
             # protocol run can never evict an old run's checkpoints.
             'vp' : args.val_protocol,
+            # Fraction of training states kept (bigger-data pilot, 2026-12).
+            # Defaulted away at 1.0: every existing directory keeps its name.
+            'sf' : args.train_state_fraction,
             'fx' : (_featurizer_version(
                         action_space, lifted=args.featurization in _LIFTED_MODES)
                     if (args.featurization == 'structural'
@@ -1311,7 +1322,7 @@ if __name__ == "__main__":
         if os.environ.get("GABAR_LEGACY_CKPT_KEY", "") == "1":
             for _legacy_drop in ('feat', 'nf', 'ef', 'l2', 'rs', 'gru', 'bs',
                                  'pw', 'gam', 'aug', 'amp', 'all', 'kp', 'ka',
-                                 'tp', 'fx', 'vp'):
+                                 'tp', 'fx', 'vp', 'sf'):
                 training_hyperparameters.pop(_legacy_drop, None)
             print("GABAR_LEGACY_CKPT_KEY=1: using the pre-featurization "
                   "checkpoint key (old model directories)")
@@ -1337,6 +1348,7 @@ if __name__ == "__main__":
             'fx' : 0,
             'rs' : 64,
             'vp' : 'states',
+            'sf' : 1.0,
         }
         _assert_key_covers_variation(args, training_hyperparameters)
 
