@@ -248,6 +248,33 @@ def _check_parallel_beam(model, g_inp, v2_results, device):
 # Temporary verification apparatus for the batched-eval migration.
 _score_trace = {"file": None, "epoch": None, "problem": None, "step": 0}
 
+def _goal_progress(st, done, epoch, domain):
+    """GABAR_GOAL_PROGRESS=<path> (opt-in, analysis only): per problem, the
+    most goal atoms true at once along the rollout and at its end, so a
+    failure can be told apart from a near miss. One JSON line per finished
+    problem; appended, so rollout workers can share the file."""
+    path = os.environ.get("GABAR_GOAL_PROGRESS", "")
+    if not path:
+        return
+    state = st["state"]
+    goal = state.goal
+    lits = set(getattr(goal, 'literals', [goal]))
+    sat = sum(1 for g in lits if g in state.literals)
+    gp = st.setdefault("_gp", {"max": 0, "max_step": 0})
+    if sat > gp["max"]:
+        gp["max"], gp["max_step"] = sat, st["step"]
+    if not done:
+        return
+    r = st["result"]
+    with open(path, "a") as f:
+        f.write(json.dumps({
+            "domain": str(domain), "epoch": epoch, "problem": int(r.problem_idx),
+            "fname": st.get("fname"), "success": bool(r.success),
+            "steps": len(r.plan), "n_goal": len(lits), "max_sat": gp["max"],
+            "max_step": gp["max_step"], "final_sat": sat,
+            "repeated": int(r.repeated_states)}) + "\n")
+
+
 def _trace_scores(epoch, problem_idx, step_idx, results):
     path = os.environ.get("GABAR_TRACE_SCORES", "")
     if not path:
@@ -967,8 +994,10 @@ class PlannerTester:
             st["step"] += 1
             action_param_list = decode_beam_results(
                 beam, st["node_to_objects"], action_space)
-            return self._greedy_step_single(st, action_param_list, groundings,
+            done = self._greedy_step_single(st, action_param_list, groundings,
                                             planner_data, start_time)
+            _goal_progress(st, done, epoch, self.config.domain_name)
+            return done
 
         # GABAR_FEATURIZE_WORKERS=N: featurize and step in N forked workers
         # that own disjoint problems (ploi/parallel_rollout.py). Refused
