@@ -205,6 +205,7 @@ via `--starting-test-number`/`--num-test-problems`, run concurrently).
 | 4 shards x (OMP 12, 3 workers), 64 CPUs | 420 s | |
 | 8 shards x (OMP 6, 1 worker), 64 CPUs | 376 s | |
 | 16 shards x (OMP 3, 0 workers), 64 CPUs (13 used) | **256 s** | |
+| 25 shards x 2 problems (OMP 2, 0 workers), 64 CPUs | **221 s** | |
 
 - When rollouts are long (looping zero-shot policies), the FORWARD PASS is
   80-93% of the time; graph build (what the workers parallelise) is 4-6%.
@@ -213,6 +214,9 @@ via `--starting-test-number`/`--num-test-problems`, run concurrently).
 - The V100 is ~1.8x SLOWER than CPU here: the decoder is many small
   per-step ops (launch overhead). The old "137 s GPU vs 135 s CPU" row
   (RUNBOOK) predates the --device fix (CLAUDE.md hazard 15) and is invalid.
+- Returns flatten past 16 shards: 25 shards (2 problems each) gained only
+  14% over 16 (job 22226404; asked for 32, but a hand-rolled split of 2 per
+  shard covers 50 in 25 - use tools/shard_plan.py, never hand-roll).
 - More workers than ~16 in one process is slower (1753 vs 1252 s): workers
   and PyTorch's intra-op threads (default = all cores) oversubscribe.
 
