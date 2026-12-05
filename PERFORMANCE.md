@@ -189,6 +189,33 @@ running many seeds at once, divide the worker count down or drop it.
   first run, not the change. Recorded because the alternative to measuring
   was declining a correctness fix on a guess about its cost.
 
+## Sharding and CPU-only nodes (2026-12-05, dgx2, Xeon 8168, V100)
+
+Rovers held out (p2_loo_jc_no_rovers, epoch 100), 50 Val-OOD problems that
+all run the full 500 steps; `GABAR_PROFILE_BATCH=1`. Logs:
+`logs/evalbench_*` and `logs/evalbench2_*` (script: one `main.py` per shard
+via `--starting-test-number`/`--num-test-problems`, run concurrently).
+
+| setup | wall | forward pass |
+|---|---|---|
+| 1 process, 18 CPUs, 16 workers, CPU | 1252 s | 1057 s (87%) |
+| 1 process, 34 CPUs, 32 workers, CPU | 1753 s | 1402 s |
+| 1 process, 34 CPUs, OMP_NUM_THREADS=16, 16 workers | 1189 s | |
+| 1 process, V100, 16 / 32 workers | 2219 / 2209 s | 2035 / 1888 s |
+| 4 shards x (OMP 12, 3 workers), 64 CPUs | 420 s | |
+| 8 shards x (OMP 6, 1 worker), 64 CPUs | 376 s | |
+| 16 shards x (OMP 3, 0 workers), 64 CPUs (13 used) | **256 s** | |
+
+- When rollouts are long (looping zero-shot policies), the FORWARD PASS is
+  80-93% of the time; graph build (what the workers parallelise) is 4-6%.
+  That is why workers plateau and why sharding wins: smaller batches per
+  process and one process per few cores use the CPUs far better.
+- The V100 is ~1.8x SLOWER than CPU here: the decoder is many small
+  per-step ops (launch overhead). The old "137 s GPU vs 135 s CPU" row
+  (RUNBOOK) predates the --device fix (CLAUDE.md hazard 15) and is invalid.
+- More workers than ~16 in one process is slower (1753 vs 1252 s): workers
+  and PyTorch's intra-op threads (default = all cores) oversubscribe.
+
 ## Recommended settings
 
     GABAR_BATCH_EVAL=1 GABAR_FEATURIZE_WORKERS=16

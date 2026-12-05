@@ -42,8 +42,11 @@ Environment variables, all off by default:
 | `GABAR_PROFILE_BATCH=1` | print where evaluation time goes |
 | `GABAR_DETERMINISTIC=1` | bit-reproducible runs. Costs ~1.7x; use for verification only |
 
-Recommended for normal use: `GABAR_BATCH_EVAL=1
-GABAR_FEATURIZE_WORKERS=<cores>`.
+Recommended for normal use: `GABAR_BATCH_EVAL=1`, at least 16 CPUs per
+evaluation, and on CPU-only nodes SHARD the problems over concurrent
+processes (PERFORMANCE.md "Sharding"): one process with all the cores is
+3-5x slower. Not `WORKERS=<cores>`: workers plateau at 16, and with more
+they fight PyTorch's own threads.
 
 ## The four things that will bite you
 

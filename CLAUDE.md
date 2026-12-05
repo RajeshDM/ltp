@@ -924,6 +924,15 @@ same `run_tests` machinery.
    2026-11-29 the test path falls back to cpu only when
    `torch.cuda.is_available()` is False (main.py: `args.use_gpu`, run_tests,
    PlannerConfig), so GPU-less nodes work and GPU nodes are unchanged.
+16. **Evaluation speed is set by the JOB SIZE you request, not just the env
+   vars.** Every eval/analysis job: >= 16 CPUs, `GABAR_BATCH_EVAL=1`, and on
+   CPU-only nodes SHARD the problems over concurrent processes
+   (`--starting-test-number`/`--num-test-problems`, ~4 problems and
+   OMP_NUM_THREADS=3 per process): 16 shards on 64 CPUs took Rovers 1252 s
+   -> 256 s (PERFORMANCE.md "Sharding"). The forward pass, not graph build,
+   dominates long rollouts; a V100 was 1.8x slower than CPU; >16 workers in
+   one process is slower. Before 2026-12-05 analysis jobs ran on 6-8 CPUs
+   unsharded (Rovers 11 h).
 9. **Expert-planner failures on hard instances are normal**
    (`Planning failed for problem N`): satisficing `fd-lama-first` vs optimal
    `fd-opt-lmcut` differ in reach; failed problems are skipped — watch the
