@@ -18,6 +18,8 @@ import os
 import re
 import subprocess
 import time
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import yaml
 
@@ -87,6 +89,50 @@ def train_progress(cfg):
     else:
         p["phase"] = "collecting / featurizing"
     return p
+
+
+def _sig(v):
+    """Round to 4 significant digits (keeps the embedded JSON small)."""
+    return None if v is None else float(f"{float(v):.4g}")
+
+
+def curves(cfg, cfg_path):
+    """Training curves for the tracker's charts: [epoch, train, val (Val-OOD),
+    val_id] from every `Epoch N/M loss:` line of the newest training log (last
+    value wins for an epoch a resumed run logged twice); the selection rule's
+    score (mean over training domains of Val-OOD loss / that domain's best) at
+    every logged epoch; and, when campaign/jobs/zs_progress.sh has run, the
+    held-out domain's coverage and mean best goal fraction per snapshot."""
+    logs = sorted(glob.glob(os.path.join(ROOT, "logs", f"{cfg}_mode_train*.log")), key=os.path.getmtime)
+    out = {}
+    if logs:
+        with open(logs[-1], errors="replace") as f:
+            text = f.read()
+        pts = {}
+        for e, _tot, losses in re.findall(r"Epoch (\d+)/(\d+) loss: \{([^}]*)\}", text):
+            lv = dict(re.findall(r"'(\w+)': ([\d.e+-]+)", losses))
+            pts[int(e)] = [int(e)] + [_sig(lv.get(k)) for k in ("train", "val", "val_id")]
+        out["loss"] = [pts[e] for e in sorted(pts)]
+        try:
+            import select_checkpoint as sc
+            doms = sc.train_domains(sc.read_config(cfg_path))
+            score = sc.relative_loss_scores(sc.domain_val_losses(ROOT, cfg, doms, every=10), doms)
+            out["score"] = [[e, _sig(v)] for e, v in sorted(score.items())]
+        except Exception as exc:   # a run with no per-domain lines yet
+            out["score_error"] = str(exc)[:120]
+    zp = os.path.join(ROOT, "logs", "zs_progress", f"{cfg}.jsonl")
+    if os.path.exists(zp):
+        agg = {}
+        for line in open(zp):
+            r = json.loads(line)
+            m = re.search(r"_(val_id|val_ood|test_easy|test_medium|test_hard)/", r.get("fname") or "")
+            a = agg.setdefault((m.group(1) if m else "?", r["epoch"]), [0, 0, 0.0])
+            a[0] += 1; a[1] += bool(r["success"]); a[2] += r["max_sat"] / r["n_goal"] if r["n_goal"] else 0
+        zs = {}
+        for (split, e), (n, ok, fr) in sorted(agg.items()):
+            zs.setdefault(split, []).append([e, _sig(100 * ok / n), _sig(fr / n), n])
+        out["zs"] = zs
+    return out or None
 
 
 def final_results(cfg):
@@ -229,7 +275,7 @@ def snapshot():
                                     if "mean_val_ood_loss" in sel else
                                     dict(epoch=sel["epoch"], mean_val_ood=round(100 * sel["mean_val_ood"], 1)))
                                    if sel else None),
-                         results=final_results(cfg)))
+                         results=final_results(cfg), curves=curves(cfg, path)))
     vpath = os.path.join(ROOT, "campaign", "reports", "verify.json")   # tools/verify_runs.py
     ver = json.load(open(vpath)) if os.path.exists(vpath) else {}
     for r in runs:
