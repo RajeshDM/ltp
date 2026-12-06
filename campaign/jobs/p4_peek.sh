@@ -4,6 +4,8 @@
 # Val-OOD, with goal progress -> logs/zs_progress/<cfg>_peek.jsonl.
 # SPLITS=easy,medium,hard tests the bands instead: interim only, and only for
 # a snapshot not chosen by looking at test results (e.g. the only one yet).
+# Set it in the environment (SPLITS=easy,medium,hard sbatch ...): sbatch
+# --export=ALL,SPLITS=a,b,c splits on the commas and passes only SPLITS=a.
 #   sbatch -p dgx2 -c 64 --mem=200G -t 2:00:00 --constraint=el9 campaign/jobs/p4_peek.sh p4_loo_jcbig_no_spanner 20,40
 # Account 2: export CAMPAIGN_ENV=ltp_3 CONDA_SH=... PYTHONPATH=<its pddlgym> before sbatch.
 set -u
