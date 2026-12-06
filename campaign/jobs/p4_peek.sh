@@ -21,7 +21,7 @@ export GABAR_GOAL_PROGRESS=logs/zs_progress/${CFG}_peek.jsonl
 # Sharded (CLAUDE.md hazard 16): SHARDS concurrent processes, ~3 cores each,
 # no rollout workers - the forward pass dominates long rollouts on CPU.
 cores=$(python -c "import os;print(len(os.sched_getaffinity(0)))")
-SHARDS=${SHARDS:-$(( cores / 4 > 1 ? cores / 4 : 1 ))}; N=50
+SHARDS=${SHARDS:-$(( cores / 4 > 1 ? cores / 4 : 1 ))}; N=${N:-50}  # problems per split (train: Spanner 274, Blocks 200)
 export OMP_NUM_THREADS=${OMP_NUM_THREADS:-3} MKL_NUM_THREADS=${OMP_NUM_THREADS:-3} GABAR_FEATURIZE_WORKERS=0
 stamp=$(date +%Y%m%d_%H%M); start=$(date +%s)
 i=0; while read s k; do i=$((i+1))

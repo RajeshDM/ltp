@@ -1,0 +1,9 @@
+description: joint_chain, miconic held out, BIGGER data (training + test bands of the 7 training domains; 75% of states, ~263 GB at full size, measured ratio predicts ~145 GB; share A40 node, 252 GB; never an in-domain number)
+base: _protocol.yaml
+expid: p4_loo_jcbig_no_miconic
+domains: manyblocks_xl,gripper_xl,spanner_xl,visitall_xl,grid_xl,logistics_xl,rovers_xl
+featurization: joint_chain
+test_domains: miconic_ipcc@easy,miconic_ipcc@medium,miconic_ipcc@hard
+epochs: 200
+checkpoint_every: 20
+train_state_fraction: 0.75

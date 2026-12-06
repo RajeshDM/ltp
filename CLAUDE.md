@@ -393,7 +393,8 @@ tools/install_big_domains.py       the BIGGER-DATA pilot (C1, 2026-12-04):
                                    whose _val_id/_val_ood are byte copies of
                                    the originals, so selection sees the p2
                                    validation problems. Feeds configs/
-                                   p4_loo_jcbig_no_{visitall,manyblocks,spanner}
+                                   p4_loo_jcbig_no_{visitall,manyblocks,spanner,
+                                   miconic}
                                    (dashboard table T1big). These models
                                    TRAINED on their training domains' test
                                    bands: never an in-domain number. Files in
@@ -413,7 +414,12 @@ tools/install_big_domains.py       the BIGGER-DATA pilot (C1, 2026-12-04):
                                    dgxh job may have 250 GB, so the folds train
                                    on a seeded per-domain subsample
                                    (--train-state-fraction, main.py, keyed 'sf',
-                                   defaulted away at 1.0; measured 2.25 GB RSS per GB of sidecar: Visitall fold 1.0 (stopped at epoch 50 on 2026-12-05 to free the H100 for Spanner, user), Blocks and Spanner folds 0.75)
+                                   defaulted away at 1.0; measured 2.25 GB RSS per GB of sidecar: Visitall fold 1.0 (stopped at epoch 50 on 2026-12-05 to free the H100 for Spanner, user), Blocks, Spanner and Miconic folds 0.75; Miconic
+                                   (added 2026-12-05, user: next most promising
+                                   after Spanner's epoch-20 jump) trains on a
+                                   share A40, the dgxh cap being in use;
+                                   measured RSS of the Spanner fold is ~1.6x
+                                   sidecar GB x fraction)
 tools/make_protocol_configs.py     writes configs/_protocol.yaml (the delta:
                                    --val-protocol split, snapshot every 50,
                                    max_periodic 10, metric periodic), the 58
