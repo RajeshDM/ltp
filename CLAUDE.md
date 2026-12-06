@@ -330,16 +330,23 @@ campaign/jobs/zs_progress.sh       zero-shot failure analysis per LOO fold:
 tools/eval_regression.sh           evaluation regression test: 3 pinned
                                    fixtures (Visitall solved, Logistics multi-
                                    step, Rovers looping) run 4 ways - seq,
-                                   batch, batch+workers, sharded - and checks
-                                   actions seq==batch==shard (compare_score_
-                                   traces.py) and per-problem outcomes batch==
-                                   pool==shard==golden (tools/compare_progress
-                                   .py, tests/golden/eval_regression.json).
-                                   Run after ANY change to the executor,
-                                   decoder, featurizer or eval parallelism.
-                                   tools/shard_plan.py is the one way to split
-                                   N problems into shards (tests/test_shard_
-                                   plan.py); scripts call it, never hand-roll
+                                   batch, batch+workers, sharded - checked by
+                                   tools/eval_regression_check.py: score traces
+                                   seq/shard vs batch and golden vs batch,
+                                   per-problem outcomes vs batch and golden
+                                   (tests/golden/eval_regression.json + the
+                                   golden batch traces *.trace.gz). TIE-AWARE,
+                                   so it runs on ANY node, CPU or GPU: a
+                                   difference that starts at a near-tie
+                                   (scores within REGR_TOL 1e-2; measured
+                                   cross-hardware drift <= 5.1e-4, PERFORMANCE
+                                   .md) is an excused fork; only one no tie
+                                   explains fails (tests/test_eval_regression_
+                                   check.py). Run after ANY change to the
+                                   executor, decoder, featurizer or eval
+                                   parallelism. tools/shard_plan.py is the one
+                                   way to split N problems into shards (tests/
+                                   test_shard_plan.py); never hand-roll
 tools/check_ablation_modes.py      on real pddlgym states: every C2 ablation
                                    mode zeroes exactly its own component's
                                    feature columns and matches joint_chain on

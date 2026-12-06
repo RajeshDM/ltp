@@ -14,9 +14,13 @@
 #   pool  batch + 4 rollout workers (goal progress; tracing is refused there)
 #   shard batch, problems split over 4 concurrent processes via
 #         tools/shard_plan.py (traced, goal progress)
-# Checks: actions seq==batch==shard (compare_score_traces.py --action-only);
-# per-problem outcomes batch==pool==shard and batch==golden
-# (tools/compare_progress.py). Exit 1 on any mismatch.
+# Checks (tools/eval_regression_check.py): score traces seq/shard vs batch and
+# golden vs batch, per-problem outcomes shard/pool/golden vs batch. TIE-AWARE:
+# a difference that starts at a near-tie (scores within REGR_TOL, default
+# 1e-2) is floating-point drift between machines/CPU vs GPU/thread counts and
+# is reported as an excused fork, not a failure. Safe on any node, CPU or GPU
+# (on a GPU node the forward pass runs on the GPU, CLAUDE.md hazard 15).
+# Exit 1 only on a difference no near-tie explains.
 #   sbatch -p dgx2 -c 32 --mem=96G -t 3:00:00 --constraint=el9 tools/eval_regression.sh
 #   UPDATE_GOLDEN=1 ...   rewrite tests/golden/eval_regression.json (known-good code only)
 set -u
@@ -27,6 +31,8 @@ GOLD=tests/golden/eval_regression.json
 FIXTURES="visitall:p2_loo_jc_no_visitall:100:visitall_ipcc@val_ood:8 logistics:p2_sd_jc_logistics:50:logistics_ipcc@easy:8 rovers:p2_loo_jc_no_rovers:100:rovers_ipcc@val_ood:4"
 export GABAR_CONSTRAINED_DECODE=1 OMP_NUM_THREADS=${OMP_NUM_THREADS:-4}
 status=0
+python -c "import sys; sys.path.insert(0,'tools'); import json, eval_regression_check as c; json.dump(c.host_info(), open('$OUT/host.json','w'))"
+head -c 300 $OUT/host.json; echo
 ev() {  # name cfg epoch dom start count extra-env...
   local name=$1 cfg=$2 ep=$3 dom=$4 s=$5 n=$6; shift 6
   env "$@" python main.py --config configs/$cfg.yaml --mode test --device cpu \
@@ -45,18 +51,8 @@ for fx in $FIXTURES; do
     i=$((i+1)); done < <(python tools/shard_plan.py $N 4)
   wait
   cat $OUT/${F}_shard*.trace > $OUT/${F}_shardall.trace 2>/dev/null
-  for pair in "seq batch" "batch shardall"; do
-    set -- $pair
-    f=$(python compare_score_traces.py $OUT/${F}_$1.trace $OUT/${F}_$2.trace --action-only 2>&1 | grep -aoE "[0-9]+ forked" | head -1 | awk '{print $1}')
-    if [ "${f:-x}" = "0" ]; then echo "  actions $1 vs $2: SAME"; else echo "  actions $1 vs $2: ${f:-?} FORKED"; status=1; fi
-  done
-  for m in pool shard; do
-    r=$(python tools/compare_progress.py $OUT/${F}_batch.jsonl $OUT/${F}_$m.jsonl) || status=1
-    echo "  outcomes batch vs $m: $(echo "$r" | head -1)"; echo "$r" | tail -n +2 | head -5
-  done
-  if [ "${UPDATE_GOLDEN:-0}" = 1 ]; then python tools/compare_progress.py --golden $GOLD --fixture $F $OUT/${F}_batch.jsonl --update
-  else r=$(python tools/compare_progress.py --golden $GOLD --fixture $F $OUT/${F}_batch.jsonl) || status=1
-       echo "  outcomes vs golden: $(echo "$r" | head -1)"; echo "$r" | tail -n +2 | head -5; fi
+  if [ "${UPDATE_GOLDEN:-0}" = 1 ]; then python tools/eval_regression_check.py $OUT $F --update
+  else python tools/eval_regression_check.py $OUT $F || status=1; fi
 done
 [ $status = 0 ] && echo "EVAL REGRESSION: PASS" || echo "EVAL REGRESSION: FAIL"
 exit $status

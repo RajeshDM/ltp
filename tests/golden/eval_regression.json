@@ -1,4 +1,27 @@
 {
+ "_made_on": {
+  "logistics": {
+   "eval_on_gpu": false,
+   "host": "dgx2-4",
+   "job": "22227199",
+   "note": "dgx2 CPU-only allocation",
+   "omp": "4"
+  },
+  "rovers": {
+   "eval_on_gpu": false,
+   "host": "dgx2-4",
+   "job": "22227199",
+   "note": "dgx2 CPU-only allocation",
+   "omp": "4"
+  },
+  "visitall": {
+   "eval_on_gpu": false,
+   "host": "dgx2-4",
+   "job": "22227199",
+   "note": "dgx2 CPU-only allocation",
+   "omp": "4"
+  }
+ },
  "logistics": {
   "Logistics_ipcc|50|logistics_ipcc_test_easy/pfile_a-1_c-16_s-2_p-12_t-16_v2.pddl": {
    "final_sat": 12,

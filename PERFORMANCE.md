@@ -245,3 +245,25 @@ For featurizer changes specifically, `tools/graph_fingerprint.py` proves
 byte-identity directly. Always run it against itself first (same code, two
 invocations): a tool whose own rollouts drift reports avalanche mismatches
 that look like a broken refactor.
+
+## Regression tolerance (2026-12-05)
+
+`tools/eval_regression.sh` is meant to run on any node. Its golden traces
+were made on a dgx2 CPU allocation (job 22227199, OMP 4). The same three
+fixtures were re-run on four other setups and compared step by step
+while the two rollouts stayed aligned:
+
+| setup | max abs score diff (scores ~10-40) | action-order changes | outcomes |
+|---|---|---|---|
+| dgx2 V100 GPU | 6.5e-5 / 6.5e-5 / 2.4e-4 (visitall / logistics / rovers) | 0 | identical |
+| A40 GPU (cn-s-4) | 7.3e-5 / 6.8e-5 / 5.1e-4 | 0 | identical |
+| AMD EPYC CPU (cn-v-1) | 5.0e-5 / 6.5e-5 / 1.9e-4 | 0 | identical |
+| dgx2 CPU, OMP_NUM_THREADS=1 | 2.9e-5 / 2.3e-5 / 8.2e-5 | 0 | identical |
+
+The smallest top-2 score margins in the fixtures are 5.4e-5 (logistics),
+2.8e-3 (visitall) and 3.8e-3 (rovers), i.e. logistics has steps whose
+margin is within hardware drift and CAN fork on some machine. The checker
+(tools/eval_regression_check.py, REGR_TOL default 1e-2 = 20x the worst
+drift) therefore excuses a difference that starts at a near-tie and fails
+only on one that no near-tie explains (pinned by
+tests/test_eval_regression_check.py).
