@@ -1,0 +1,9 @@
+description: joint_chain, grid held out, BIGGER data (training + test bands of the 7 training domains; 75% of states; training sidecars 120 GB, Miconic fold measured 160 GB RSS on 117 GB -> ~165 GB; dgx2 V100, 4 CPUs (training uses ~1.1 cores), 5-day limit; never an in-domain number)
+base: _protocol.yaml
+expid: p4_loo_jcbig_no_grid
+domains: manyblocks_xl,gripper_xl,spanner_xl,visitall_xl,logistics_xl,miconic_xl,rovers_xl
+featurization: joint_chain
+test_domains: grid_ipcc@easy,grid_ipcc@medium,grid_ipcc@hard
+epochs: 200
+checkpoint_every: 20
+train_state_fraction: 0.75

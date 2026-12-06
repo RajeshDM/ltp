@@ -394,7 +394,9 @@ tools/install_big_domains.py       the BIGGER-DATA pilot (C1, 2026-12-04):
                                    the originals, so selection sees the p2
                                    validation problems. Feeds configs/
                                    p4_loo_jcbig_no_{visitall,manyblocks,spanner,
-                                   miconic,logistics,gripper}
+                                   miconic,logistics,gripper,grid} (no Rovers
+                                   fold: its goals need 5-6-parameter actions,
+                                   no training domain has more than 4)
                                    (dashboard table T1big). These models
                                    TRAINED on their training domains' test
                                    bands: never an in-domain number. Files in
@@ -423,7 +425,13 @@ tools/install_big_domains.py       the BIGGER-DATA pilot (C1, 2026-12-04):
                                    (2026-12-06, user: "use the other account")
                                    folds train on account 2 (its gpu
                                    partition for Gripper); their p4_eval jobs
-                                   run on account 1 with SYNC_FROM + --begin)
+                                   run on account 1 with SYNC_FROM + --begin.
+                                   Grid (account 1) and the Visitall RETRAIN
+                                   (account 2; the epoch-50 H100 run is in
+                                   archive/) train on dgx2 V100s with 4 CPUs
+                                   (training uses ~1.1 cores) for 4 / 3.75
+                                   days: dgx2's per-user memory x time cap
+                                   (~750 GB-days running) is the binding limit)
 tools/install_val_band.py          the bigger-data runs' VALIDATION split
                                    (2026-12-06, user): the _xl Val-ID/Val-OOD
                                    sit INSIDE the xl training size range

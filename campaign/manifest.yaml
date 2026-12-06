@@ -2342,7 +2342,7 @@ jobs:
   needs:
   - p2train_p4_loo_jcbig_no_visitall
   hold: submitted directly (campaign/jobs/p4_train.sh + p4_eval.sh)
-  done: python tools/campaign_checks.py evaluated p4_loo_jcbig_no_visitall --suffix _final --since 20261204 --metrics periodic --min-keys 3
+  done: python tools/campaign_checks.py file campaign/reports/p4_valsel/p4_loo_jcbig_no_visitall.txt --since 20261206
 - id: p2train_p4_loo_jcbig_no_manyblocks
   cmd: 'true'
   kind: gpu
@@ -2423,3 +2423,19 @@ jobs:
   - p2train_p4_loo_jcbig_no_gripper
   hold: submitted directly (campaign/jobs/p4_train.sh + p4_eval.sh)
   done: python tools/campaign_checks.py file campaign/reports/p4_valsel/p4_loo_jcbig_no_gripper.txt --since 20261206
+- id: p2train_p4_loo_jcbig_no_grid
+  cmd: 'true'
+  kind: gpu
+  priority: 0.45
+  est_hours: 48
+  hold: submitted directly (campaign/jobs/p4_train.sh + p4_eval.sh)
+  done: python tools/campaign_checks.py file campaign/reports/p4_trained/p4_loo_jcbig_no_grid.txt --since 20261204
+- id: p2eval_p4_loo_jcbig_no_grid
+  cmd: 'true'
+  kind: cpu
+  priority: 0.2
+  est_hours: 6
+  needs:
+  - p2train_p4_loo_jcbig_no_grid
+  hold: submitted directly (campaign/jobs/p4_train.sh + p4_eval.sh)
+  done: python tools/campaign_checks.py file campaign/reports/p4_valsel/p4_loo_jcbig_no_grid.txt --since 20261206

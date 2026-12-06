@@ -92,6 +92,8 @@ def train_progress(cfg):
 
 
 P4_LIMIT_H = 48       # campaign/jobs/p4_train.sh: one 2-day job, stopped by the limit
+P4_LIMIT_H_CFG = {"p4_loo_jcbig_no_grid": 96,        # dgx2 V100s: longer limits
+                  "p4_loo_jcbig_no_visitall": 90}    # (memory x time cap, ~750 GB-days)
 P4_EVAL_H = 8         # p4_eval.sh: val_band loss + coverage + held-out peeks
 
 
@@ -118,9 +120,10 @@ def p4_state(r):
         if m:
             import datetime
             el = (time.time() - datetime.datetime.strptime(m[1], "%Y-%m-%d %H:%M:%S").timestamp()) / 3600
-            left = max(0.0, P4_LIMIT_H - el)
+            lim = P4_LIMIT_H_CFG.get(cfg, P4_LIMIT_H)
+            left = max(0.0, lim - el)
             t["eta_h"] = round(min(t.get("eta_h", left), left), 1)
-            t["detail"] = f"submitted directly · stops at the 2-day limit in {left:.0f} h"
+            t["detail"] = f"submitted directly · {lim} h limit, stops in at most {left:.0f} h"
     elif t.get("log"):
         t["state"] = "stopped"
         t["detail"] = f"stopped at epoch {t.get('epoch', '?')} (log quiet); not yet evaluated"
@@ -255,9 +258,10 @@ def estimate(runs, jobs, st, n_workers, collect_eta_h):
             r["done_in_h"] = 0.0
             continue
         if run_kind(cfg) == "loo_jcbig":                      # own SLURM jobs, no worker
-            r["est_h"] = P4_LIMIT_H + P4_EVAL_H
+            lim = P4_LIMIT_H_CFG.get(cfg, P4_LIMIT_H)
+            r["est_h"] = lim + P4_EVAL_H
             r["done_in_h"] = round((r["train"].get("eta_h") or 0.0 if ts == "running" else
-                                    0.0 if ts in ("done", "stopped") else P4_LIMIT_H) + P4_EVAL_H, 1)
+                                    0.0 if ts in ("done", "stopped") else lim) + P4_EVAL_H, 1)
             continue
         if ts == "running":
             left = (r["train"].get("eta_h") if r["train"].get("eta_h") is not None else tr) + ev
