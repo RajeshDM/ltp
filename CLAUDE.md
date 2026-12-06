@@ -419,7 +419,11 @@ tools/install_big_domains.py       the BIGGER-DATA pilot (C1, 2026-12-04):
                                    after Spanner's epoch-20 jump) trains on a
                                    share A40, the dgxh cap being in use;
                                    measured RSS of the Spanner fold is ~1.6x
-                                   sidecar GB x fraction)
+                                   sidecar GB x fraction). Blocks and Gripper
+                                   (2026-12-06, user: "use the other account")
+                                   folds train on account 2 (its gpu
+                                   partition for Gripper); their p4_eval jobs
+                                   run on account 1 with SYNC_FROM + --begin)
 tools/install_val_band.py          the bigger-data runs' VALIDATION split
                                    (2026-12-06, user): the _xl Val-ID/Val-OOD
                                    sit INSIDE the xl training size range
