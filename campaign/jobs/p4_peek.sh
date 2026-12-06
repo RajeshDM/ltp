@@ -2,6 +2,8 @@
 # Interim look at a running p4 fold (C1; analysis only - no selection, no
 # test bands): the given snapshot epochs on the HELD-OUT domain's Val-ID and
 # Val-OOD, with goal progress -> logs/zs_progress/<cfg>_peek.jsonl.
+# SPLITS=easy,medium,hard tests the bands instead: interim only, and only for
+# a snapshot not chosen by looking at test results (e.g. the only one yet).
 #   sbatch -p dgx2 -c 64 --mem=200G -t 2:00:00 --constraint=el9 campaign/jobs/p4_peek.sh p4_loo_jcbig_no_spanner 20,40
 # Account 2: export CAMPAIGN_ENV=ltp_3 CONDA_SH=... PYTHONPATH=<its pddlgym> before sbatch.
 set -u
@@ -24,7 +26,7 @@ i=0; while read s k; do i=$((i+1))
   python main.py --config configs/$CFG.yaml --mode test --device cpu \
     --test-model-metrics periodic --test-epochs "$EPOCHS" --num-models-to-test $n \
     --starting-test-number $s --num-test-problems $k \
-    --test-domains "${env}@val_id,${env}@val_ood" --expid ${CFG}_peek \
+    --test-domains "$(echo ${SPLITS:-val_id,val_ood} | tr ',' '\n' | sed "s/^/${env}@/" | paste -sd,)" --expid ${CFG}_peek \
     > logs/zs_progress/${CFG}_peek_${stamp}_s$i.log 2>&1 &
 done < <(python tools/shard_plan.py $N $SHARDS)
 wait
