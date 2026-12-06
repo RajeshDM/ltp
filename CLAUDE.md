@@ -394,7 +394,7 @@ tools/install_big_domains.py       the BIGGER-DATA pilot (C1, 2026-12-04):
                                    the originals, so selection sees the p2
                                    validation problems. Feeds configs/
                                    p4_loo_jcbig_no_{visitall,manyblocks,spanner,
-                                   miconic,logistics}
+                                   miconic,logistics,gripper}
                                    (dashboard table T1big). These models
                                    TRAINED on their training domains' test
                                    bands: never an in-domain number. Files in
