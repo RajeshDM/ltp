@@ -1,0 +1,9 @@
+description: joint_chain, logistics held out, BIGGER data (training + test bands of the 7 training domains; 75% of states; training sidecars 121 GB, Miconic fold measured 160 GB RSS on 117 GB -> ~166 GB; gpu partition, 220 GB; never an in-domain number)
+base: _protocol.yaml
+expid: p4_loo_jcbig_no_logistics
+domains: manyblocks_xl,gripper_xl,spanner_xl,visitall_xl,grid_xl,miconic_xl,rovers_xl
+featurization: joint_chain
+test_domains: logistics_ipcc@easy,logistics_ipcc@medium,logistics_ipcc@hard
+epochs: 200
+checkpoint_every: 20
+train_state_fraction: 0.75
