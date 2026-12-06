@@ -88,7 +88,13 @@ SECOND_SHARE |= {f"p3_loo_jcx_no_{d}" for d in EXT_FOLDS_SECOND}
 # for their done-checks (dashboard, verify_runs). A run stopped by the time
 # limit is expected; p4_eval.sh writes campaign/reports/p4_trained/<cfg>.txt
 # whatever the stop, and that file is the training done-check.
-P4_FOLDS = {"p4_loo_jcbig_no_visitall": "main", "p4_loo_jcbig_no_manyblocks": "second"}
+P4_FOLDS = {"p4_loo_jcbig_no_visitall": "main", "p4_loo_jcbig_no_manyblocks": "second",
+            "p4_loo_jcbig_no_spanner": "main", "p4_loo_jcbig_no_miconic": "main",
+            "p4_loo_jcbig_no_logistics": "main", "p4_loo_jcbig_no_gripper": "second"}
+# Since 2026-12-06 p4_eval.sh selects nothing (the rule is undecided, user): its
+# result is the loss/accuracy/coverage comparison campaign/reports/p4_valsel/<cfg>.txt.
+# Visitall predates it and was evaluated by protocol_eval (the _final dump).
+P4_OLD_EVAL = {"p4_loo_jcbig_no_visitall"}
 P4_SINCE = "20261204"
 HOLD_P4 = "submitted directly (campaign/jobs/p4_train.sh + p4_eval.sh)"
 
@@ -153,8 +159,11 @@ def protocol_jobs(share="main"):
                              f"--since {P4_SINCE}"))
         jobs.append(job(f"p2eval_{cfg}", "true", kind="cpu", priority=0.2, est_hours=6,
                         needs=[f"p2train_{cfg}"], hold=HOLD_P4,
-                        done=f"python tools/campaign_checks.py evaluated {cfg} --suffix _final "
-                             f"--since {P4_SINCE} --metrics periodic --min-keys 3"))
+                        done=(f"python tools/campaign_checks.py evaluated {cfg} --suffix _final "
+                              f"--since {P4_SINCE} --metrics periodic --min-keys 3")
+                        if cfg in P4_OLD_EVAL else
+                        f"python tools/campaign_checks.py file campaign/reports/p4_valsel/{cfg}.txt "
+                        f"--since 20261206"))
     return jobs
 
 
