@@ -17,7 +17,7 @@ import sys
 
 def split_of(fname):
     m = re.search(r"_(val_id|val_ood|test_easy|test_medium|test_hard)/", fname or "")
-    return m.group(1) if m else "?"
+    return m.group(1) if m else "train"  # the base env: the domain's training problems
 
 
 def main():
