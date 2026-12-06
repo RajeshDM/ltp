@@ -91,6 +91,41 @@ def train_progress(cfg):
     return p
 
 
+P4_LIMIT_H = 48       # campaign/jobs/p4_train.sh: one 2-day job, stopped by the limit
+P4_EVAL_H = 8         # p4_eval.sh: val_band loss + coverage + held-out peeks
+
+
+def p4_state(r):
+    """Bigger-data folds are submitted directly (held in both manifests), so their
+    state comes from files: campaign/reports/p4_trained/<cfg>.txt (written by
+    p4_eval.sh when it starts) = trained, campaign/reports/p4_valsel/<cfg>.txt =
+    evaluated, a training log written within 1.5 print intervals = running. Training
+    ends at the 2-day limit or the last epoch, whichever is first."""
+    cfg, t = r["cfg"], r["train"]
+    if os.path.exists(os.path.join(ROOT, "campaign", "reports", "p4_valsel", f"{cfg}.txt")):
+        r["eval"]["state"] = "done"
+    if os.path.exists(os.path.join(ROOT, "campaign", "reports", "p4_trained", f"{cfg}.txt")):
+        t["state"] = "done"
+    # the log is written every 10 epochs (~3 h on these folds), so "quiet" is
+    # relative to that interval; before the first interval, 5 h
+    quiet_min = max(90, 1.5 * t["sec_per_10"] / 60) if t.get("sec_per_10") else 300
+    if t["state"] == "done":
+        pass
+    elif t.get("log") and t.get("log_age_min", 1e9) < quiet_min:
+        t["state"] = "running"
+        head = open(os.path.join(ROOT, t["log"]), errors="replace").read(20000)
+        m = re.search(r"(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)", head)
+        if m:
+            import datetime
+            el = (time.time() - datetime.datetime.strptime(m[1], "%Y-%m-%d %H:%M:%S").timestamp()) / 3600
+            left = max(0.0, P4_LIMIT_H - el)
+            t["eta_h"] = round(min(t.get("eta_h", left), left), 1)
+            t["detail"] = f"submitted directly · stops at the 2-day limit in {left:.0f} h"
+    elif t.get("log"):
+        t["state"] = "stopped"
+        t["detail"] = f"stopped at epoch {t.get('epoch', '?')} (log quiet); not yet evaluated"
+
+
 def _sig(v):
     """Round to 4 significant digits (keeps the embedded JSON small)."""
     return None if v is None else float(f"{float(v):.4g}")
@@ -219,6 +254,11 @@ def estimate(runs, jobs, st, n_workers, collect_eta_h):
         if es == "done":
             r["done_in_h"] = 0.0
             continue
+        if run_kind(cfg) == "loo_jcbig":                      # own SLURM jobs, no worker
+            r["est_h"] = P4_LIMIT_H + P4_EVAL_H
+            r["done_in_h"] = round((r["train"].get("eta_h") or 0.0 if ts == "running" else
+                                    0.0 if ts in ("done", "stopped") else P4_LIMIT_H) + P4_EVAL_H, 1)
+            continue
         if ts == "running":
             left = (r["train"].get("eta_h") if r["train"].get("eta_h") is not None else tr) + ev
             r["done_in_h"] = round(left, 1)
@@ -300,6 +340,9 @@ def snapshot():
     n2 = 8   # the second account's planned workers (campaign/start_second.sh)
     gate = st.get("gate_p2_collect", {}).get("state")
     gate3 = st.get("gate_p3_collect", {}).get("state")
+    for r in runs:
+        if run_kind(r["cfg"]) == "loo_jcbig" and r["train"]["state"] in ("held", "?"):
+            p4_state(r)
     eta = estimate(runs, jobs, st, {1: n1, 2: n2}, 0.0 if gate == "done" and gate3 in ("done", None) else 6.0)
     return dict(updated=time.strftime("%Y-%m-%d %H:%M %Z"), updated_epoch=int(time.time()), eta=eta,
                 runs=runs, gates=gates, slurm=slurm, notes=notes)
