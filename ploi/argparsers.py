@@ -117,7 +117,10 @@ def get_ploi_argument_parser():
         # collect: the data section only (plans, featurized graphs, caches -
         # training and --val-protocol split validation), then exit. Fills the
         # shared caches once, before many training jobs would race to.
-        choices=["train", "test", "visualize","debug", "train_test", "collect"],
+        # valloss: per-domain teacher-forced loss (and accuracy) of every
+        # periodic snapshot on the --val-split problems, written to
+        # cache/results/<expid>_valloss/; no training graphs are loaded.
+        choices=["train", "test", "visualize","debug", "train_test", "collect", "valloss"],
         default=constants.MODE,
         help="Mode to run the script in",
     )
@@ -632,6 +635,14 @@ def get_ploi_argument_parser():
              "protocol): train on every training state; validation loss on the "
              "<dom>_val_ood problems (the 'val' loss), Val-ID loss on "
              "<dom>_val_id logged beside it. Part of the checkpoint key.")
+
+    parser.add_argument(
+        "--val-split", default="val_ood",
+        help="With --val-protocol split: the split whose problems give the "
+             "'val' loss (ploi.test_utils.SPLIT_ENV_SUFFIX). val_band = the "
+             "bigger-data runs' validation (tools/install_val_band.py). Not in "
+             "the checkpoint key: it changes no weight, only which loss is "
+             "logged and ranks the loss slots; --mode valloss is its use.")
 
     parser.add_argument(
         "--max-periodic", type=int, default=12,

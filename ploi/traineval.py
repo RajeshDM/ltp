@@ -691,6 +691,58 @@ def train_model_graphnetwork_ltp_batch_allows_both(model, datasets,
         time_elapsed // 60, time_elapsed % 60), flush=True)
 
 # Modified training function with minimal code duplication
+def eval_domain_losses(model, loader, device, domain_names):
+    """{domain: {'loss', 'acc', 'states'}} of one model on one loader (--mode
+    valloss). 'loss' is exactly the per-domain number the live trainer prints
+    on its `domain:` line (train_model_graphnetwork_ltp_batch_allows_both:
+    action CE + object CE, per-batch domain means weighted by the batch's
+    state count); 'acc' is teacher-forced top-1 over a whole action - schema
+    AND every parameter argmax equal to the expert's - per state. A ranking
+    metric beside the loss: the policy uses only the argmax."""
+    model = model.to(device)
+    model.eval()
+    n = len(domain_names)
+    loss_sum, cnt, hit = [0.0] * n, [0] * n, [0] * n
+    with torch.no_grad():
+        for batch_data in loader:
+            batch_data = batch_data.to(device)
+            action_scores, action_object_scores = model(batch_data, beam_search=False)
+            tgt_as = batch_data['target_action_scores'].x
+            tgt_aos = batch_data['target_action_object_scores'].x
+            counts = batch_data['target_n_parameters'].x.long().flatten()
+            starts = torch.arange(counts.numel(), device=counts.device) * model.max_number_action_parameters
+            within = torch.arange(int(counts.sum()), device=counts.device) - \
+                torch.repeat_interleave(torch.cumsum(counts, 0) - counts, counts)
+            rows = torch.repeat_interleave(starts, counts) + within
+            ti = tgt_as.argmax(dim=1)
+            ti2 = tgt_aos[rows].argmax(dim=1)
+            m = torch.nn.ConstantPad2d((0, tgt_aos.shape[1] - action_object_scores.shape[1], 0, 0), 0)
+            ao = m(action_object_scores)[rows].float()
+            as_ = action_scores.float()
+            dids = batch_data.domain_id
+            if not isinstance(dids, torch.Tensor):
+                dids = torch.tensor(dids, dtype=torch.long)
+            dids = dids.long().to(as_.device)
+            row_g = torch.repeat_interleave(torch.arange(counts.numel(), device=counts.device), counts)
+            row_wrong = (ao.argmax(dim=1) != ti2).long()
+            g_wrong = torch.zeros(counts.numel(), dtype=torch.long, device=counts.device)
+            g_wrong.index_add_(0, row_g, row_wrong)
+            g_ok = (as_.argmax(dim=1) == ti) & (g_wrong == 0)
+            row_dids = torch.repeat_interleave(dids, counts)
+            for d in dids.unique().tolist():
+                mask = dids == d
+                k = int(mask.sum())
+                dl = torch.nn.functional.cross_entropy(as_[mask], ti[mask]).item()
+                rmask = row_dids == d
+                if rmask.any():
+                    dl += torch.nn.functional.cross_entropy(ao[rmask], ti2[rmask]).item()
+                loss_sum[d] += dl * k
+                cnt[d] += k
+                hit[d] += int(g_ok[mask].sum())
+    return {domain_names[d]: {"loss": loss_sum[d] / max(1, cnt[d]), "acc": hit[d] / max(1, cnt[d]),
+                              "states": cnt[d]} for d in range(n)}
+
+
 def train_model_graphnetwork_ltp_batch_profiling(model, datasets,
                                 criterion, optimizer, use_gpu, print_iter=10,
                                 save_iter=100, save_folder='/tmp', starting_epoch=0, final_epoch=1000,

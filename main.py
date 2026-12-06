@@ -630,7 +630,7 @@ if __name__ == "__main__":
                 # graph_metadata + action_space, both from the fast pass-1
                 # metadata load. Was 95s / 16GB of startup per 8-domain
                 # side-eval.
-                _test_only = (args.mode == 'test')
+                _test_only = args.mode in ('test', 'valloss')
                 if _test_only:
                     print(f"[test] metadata-only startup: skipping training-graph "
                           f"load for {len(train_domains)} domain(s)")
@@ -788,7 +788,7 @@ if __name__ == "__main__":
                 input_hetero_graphs = []
                 val_hetero_graphs = []
                 valid_id_graphs = []
-                if args.val_protocol == 'split' and per_domain_graphs:
+                if args.val_protocol == 'split' and (per_domain_graphs or args.mode == 'valloss'):
                     # 2026-11 protocol: every training state trains; the
                     # validation losses come from UNSEEN problems -
                     # <dom>_val_ood (larger: the 'val' loss) and <dom>_val_id
@@ -797,8 +797,11 @@ if __name__ == "__main__":
                     # planner; the env name carries the split, so the caches
                     # are separate files.
                     for dom_idx, (name, num_problems) in enumerate(train_domains):
-                        for _split, _out in (('ValOod', val_hetero_graphs),
-                                             ('ValId', valid_id_graphs)):
+                        from ploi.test_utils import split_env_suffix
+                        _splits = [(split_env_suffix(args.val_split), val_hetero_graphs)]
+                        if args.mode != 'valloss':
+                            _splits.append(('ValId', valid_id_graphs))
+                        for _split, _out in _splits:
                             if args.featurization == 'union':
                                 _md, _tag = graph_metadata, tag
                             elif args.featurization == 'per_domain':
@@ -954,7 +957,13 @@ if __name__ == "__main__":
         #graph_dataset_val = pyg_dataloader(val_graphs_pyg,batch_size=batch_size,shuffle=True)
         num_workers = args.num_workers
         shuffle = True
-        if not input_hetero_graphs and not val_hetero_graphs:
+        if args.mode == 'valloss':
+            # No training graphs; validation in a FIXED order, so the
+            # per-batch domain means are the same for every snapshot.
+            graph_dataset = None
+            graph_dataset_val = PyGDataLoader(val_hetero_graphs, batch_size=batch_size,
+                                              shuffle=False, num_workers=0)
+        elif not input_hetero_graphs and not val_hetero_graphs:
             # Metadata-only startup (--mode test): a shuffling DataLoader over
             # an empty set raises (RandomSampler needs num_samples > 0), and
             # nothing on the test path consumes these - only train_func does,
@@ -1370,6 +1379,32 @@ if __name__ == "__main__":
                                                         save_model_prefix,args.seed,
                                                         args, model_class)
         
+        if args.mode == 'valloss':
+            from ploi.traineval import eval_domain_losses
+            _snaps = manager.load_best_models(   # seed 42: what save_checkpoint
+                train_env_name=train_env_name, seed=42,   # and run_tests use
+                hyperparameters=training_hyperparameters, metric='periodic',
+                ignore_defaults=ignore_defaults, device="cpu")
+            if not _snaps:
+                raise SystemExit("valloss: NO MODELS (periodic) for this checkpoint key")
+            _dev = "cuda:0" if (args.use_gpu and torch.cuda.is_available()) else "cpu"
+            _out = {"val_split": args.val_split, "domains": args._domain_names_ordered,
+                    "states": len(val_hetero_graphs), "epochs": {}}
+            for _m in sorted(_snaps, key=lambda m: m['epoch']):
+                _model.load_state_dict(_m['state_dict'])
+                _out["epochs"][str(_m['epoch'])] = eval_domain_losses(
+                    _model, datasets["val"], _dev, args._domain_names_ordered)
+                print(f"[valloss] epoch {_m['epoch']}: " + " | ".join(
+                    f"{d}:{v['loss']:.3f}/{v['acc']:.3f}"
+                    for d, v in _out["epochs"][str(_m['epoch'])].items()), flush=True)
+            _dir = os.path.join(model_dir, f"{args.expid}_valloss")
+            os.makedirs(_dir, exist_ok=True)
+            _path = os.path.join(_dir, f"valloss_{args.val_split}.json")
+            with open(_path, "w") as _f:
+                json.dump(_out, _f, indent=1)
+            print(f"[valloss] wrote {_path}")
+            sys.exit(0)
+
         #if args.mode == 'train' and (not os.path.exists(model_outfile) or continue_training == True):
         if args.mode == 'train'  or args.mode == 'train_test' :
             optimizer = torch.optim.Adam(_model.parameters(),lr=args.lr,weight_decay=args.weight_decay) 

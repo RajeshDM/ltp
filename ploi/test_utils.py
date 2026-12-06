@@ -100,7 +100,7 @@ class PlannerConfig:
 # <dom>_val_id, _val_ood, _test_easy, _test_medium, _test_hard).
 SPLIT_ENV_SUFFIX = {'test': 'Test', 'train': '', 'val_id': 'ValId',
                     'val_ood': 'ValOod', 'easy': 'Easy', 'medium': 'Medium',
-                    'hard': 'Hard'}
+                    'hard': 'Hard', 'val_band': 'ValBand'}
 
 
 def split_env_suffix(split):

@@ -420,6 +420,36 @@ tools/install_big_domains.py       the BIGGER-DATA pilot (C1, 2026-12-04):
                                    share A40, the dgxh cap being in use;
                                    measured RSS of the Spanner fold is ~1.6x
                                    sidecar GB x fraction)
+tools/install_val_band.py          the bigger-data runs' VALIDATION split
+                                   (2026-12-06, user): the _xl Val-ID/Val-OOD
+                                   sit INSIDE the xl training size range
+                                   (Blocks trains on 6-9 + 11-40 blocks,
+                                   Val-OOD is 10), so per training domain
+                                   <d>_xl_val_band = 10 unused LAMA-solved
+                                   build_splits candidates from each of easy/
+                                   medium/hard (hash-checked against training
+                                   and the test bands; Spanner: its Val-OOD,
+                                   already above its training range).
+                                   `<d>_xl@val_band` (SPLIT_ENV_SUFFIX).
+                                   campaign/reports/val_band_manifest.json
+main.py --mode valloss             per training domain, teacher-forced loss
+                                   (= the trainer's `domain:` number, matched
+                                   to 1% on p2_loo_jc_no_spanner) and top-1
+                                   whole-action accuracy of every periodic
+                                   snapshot on --val-split problems; loads no
+                                   training graphs (traineval.eval_domain_losses)
+                                   -> cache/results/<expid>_valloss/
+campaign/jobs/p4_valsel.sh         both selection signals of a p4 fold on
+                                   val_band: valloss + sharded coverage of the
+                                   snapshots (EPOCHS=), held-out never enters.
+                                   tools/valsel_compare.py tabulates loss /
+                                   accuracy / coverage per snapshot beside the
+                                   held-out zero-shot results, each rule's pick
+                                   and its rank correlation with held-out goal
+                                   progress. p4_eval.sh now runs these (and the
+                                   held-out splits for every snapshot, via
+                                   tools/p4_missing_epochs.py) and SELECTS
+                                   NOTHING: the rule is undecided (user)
 tools/make_protocol_configs.py     writes configs/_protocol.yaml (the delta:
                                    --val-protocol split, snapshot every 50,
                                    max_periodic 10, metric periodic), the 58
