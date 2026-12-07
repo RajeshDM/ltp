@@ -266,13 +266,18 @@ def _goal_progress(st, done, epoch, domain):
     if not done:
         return
     r = st["result"]
+    rec = {"domain": str(domain), "epoch": epoch, "problem": int(r.problem_idx),
+           "fname": st.get("fname"), "success": bool(r.success),
+           "steps": len(r.plan), "n_goal": len(lits), "max_sat": gp["max"],
+           "max_step": gp["max_step"], "final_sat": sat,
+           "repeated": int(r.repeated_states)}
+    # GABAR_ROLLOUT_DUMP=1 (analysis only): also every executed action with
+    # the rank of the proposal taken (-1 = random revisit fallback) and the
+    # number of valid proposals, recorded by _greedy_step_single.
+    if os.environ.get("GABAR_ROLLOUT_DUMP", "") == "1":
+        rec["trace"] = st.get("_rollout", [])
     with open(path, "a") as f:
-        f.write(json.dumps({
-            "domain": str(domain), "epoch": epoch, "problem": int(r.problem_idx),
-            "fname": st.get("fname"), "success": bool(r.success),
-            "steps": len(r.plan), "n_goal": len(lits), "max_sat": gp["max"],
-            "max_step": gp["max_step"], "final_sat": sat,
-            "repeated": int(r.repeated_states)}) + "\n")
+        f.write(json.dumps(rec) + "\n")
 
 
 def _trace_scores(epoch, problem_idx, step_idx, results):
@@ -874,8 +879,9 @@ class PlannerTester:
             result.time_taken = time.time() - start_time
             return True
 
+        _dump = os.environ.get("GABAR_ROLLOUT_DUMP", "") == "1"
         action_taken = False
-        for new_action in valid_actions:
+        for rank, new_action in enumerate(valid_actions):
             next_state = env.step(new_action)[0]
 
             if monitor and monitor.has_visited(next_state):
@@ -888,6 +894,11 @@ class PlannerTester:
             st["state"] = next_state
             result.plan.append(new_action)
             action_taken = True
+            if _dump:
+                st.setdefault("_rollout", []).append(
+                    [str(new_action), rank, len(valid_actions),
+                     action_param_list.index(new_action),
+                     [str(a) for a in action_param_list[:5]]])
 
             if self._check_goal_reached(next_state):
                 result.success = True
@@ -904,6 +915,11 @@ class PlannerTester:
             if monitor:
                 monitor.add_state(st["state"])
             result.plan.append(new_action)
+            if _dump:
+                st.setdefault("_rollout", []).append(
+                    [str(new_action), -1, len(valid_actions),
+                     action_param_list.index(new_action),
+                     [str(a) for a in action_param_list[:5]]])
 
         if len(result.plan) > self.config.max_plan_length:
             result.time_taken = time.time() - start_time

@@ -434,6 +434,11 @@ def _state_to_graph_ltp(state,action_space=None,all_groundings=None,
                                     all_actions, literals,
                                     _sorted_goal,
                                     objects_to_node, _node_feature_to_index)
+        if 'settle' in _lifted_components:
+            from ploi.lifted_layer import add_settled_node_features
+            add_settled_node_features(input_node_features, literals,
+                                      _sorted_goal, objects_to_node,
+                                      _node_feature_to_index)
 
     all_edge_features_stack = [_EdgeSlice(_num_edge_features)
                                for _ in range(max_action_arity)]

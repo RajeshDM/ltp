@@ -108,7 +108,16 @@ main.py                            ← THE entry point (__main__): arg parsing,
  │                                   add_lifted_layer_edges. NOTE joint_lite
  │                                   has NO occurrence nodes and NO binding
  │                                   edges; the rung with binding and without
- │                                   chain is 'joint' (§1.5 hazard 10)
+ │                                   chain is 'joint' (§1.5 hazard 10).
+                                   'joint_chain_settle' (Blocks deep dive,
+                                   2026-12-07, opt-in): joint_chain + one node
+                                   column 'goal_settled_obj' from
+                                   goal_settled_objects - the goal-support
+                                   closure (an object is settled when its goal
+                                   atoms, as first argument, hold and their
+                                   other arguments are settled: Blocks'
+                                   well-placed, transport's delivered). Own
+                                   widths, caches, checkpoints
  ├─ ploi/modelutils_ltp.py         HeteroGNN_global encoder; GNN_GRU decoder
  │                                   (compute_action_scores / compute_object_scores).
  │                                   Beam decoders: beam_search_v2 (one graph),
@@ -318,6 +327,18 @@ tools/audit_featurizer.py          the lifted featurization against the PDDL
                                    schemas: neither compares with the domain.
                                    Run it on any NEW domain before trusting a
                                    number on it (campaign gate_audit_featurizer)
+logs/blocks_dive/                  the Blocks deep dive (2026-12-07): rollout
+                                   dumps (GABAR_ROLLOUT_DUMP=1 adds each
+                                   executed action, its proposal rank, -1 =
+                                   revisit fallback, and the top-5 proposals to
+                                   the GABAR_GOAL_PROGRESS record), classify.py
+                                   (moves vs well-placedness), destroy_by_height
+                                   .py, plan_quality.py. Test-time probes:
+                                   GABAR_TEST_ROUNDS=N (main.py run_tests: the
+                                   weight-shared encoder runs N rounds) and
+                                   GABAR_GLOBAL_AGG_REF=n,e (GlobalModel: sums
+                                   rescaled to a reference graph size). Findings
+                                   in campaign/reports/blocks_dive.txt
 campaign/jobs/zs_progress.sh       zero-shot failure analysis per LOO fold:
                                    all snapshots on the held-out domain's
                                    @val_id/@val_ood + the selected one on its

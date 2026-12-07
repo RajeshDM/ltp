@@ -345,6 +345,15 @@ def run_tests(
                       f"for one matching --featurization {args.featurization}."
                       f"\n     mismatch: {_first[:220]}")
                 continue
+            # GABAR_TEST_ROUNDS=N (analysis only): run the encoder for N
+            # message-passing rounds instead of the trained count. The rounds
+            # share one set of weights, so this needs no retraining; it tests
+            # whether a fixed receptive field is what limits the policy.
+            _tr = os.environ.get("GABAR_TEST_ROUNDS", "")
+            if _tr and hasattr(curr_model, "encoder"):
+                print(f"GABAR_TEST_ROUNDS: encoder rounds "
+                      f"{curr_model.encoder.num_rounds} -> {int(_tr)}")
+                curr_model.encoder.num_rounds = int(_tr)
             # callers never pass `device`, so this is cuda:0 whatever --device
             # says; fall back only where that would crash (GPU-less nodes)
             curr_model.to(device if torch.cuda.is_available() else "cpu")
