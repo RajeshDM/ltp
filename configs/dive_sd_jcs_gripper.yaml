@@ -1,0 +1,6 @@
+description: Settle study (2026-12-07, user) - GADAR + goal-support closure (joint_chain_settle), trained on gripper alone
+base: _protocol.yaml
+expid: dive_sd_jcs_gripper
+domains: gripper_ipcc
+featurization: joint_chain_settle
+test_domains: gripper_ipcc@easy,gripper_ipcc@medium,gripper_ipcc@hard

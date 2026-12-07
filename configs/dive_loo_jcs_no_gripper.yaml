@@ -1,0 +1,6 @@
+description: Settle study (2026-12-07, user) - LOO GADAR + goal-support closure (joint_chain_settle), held out gripper
+base: _protocol.yaml
+expid: dive_loo_jcs_no_gripper
+domains: manyblocks_ipcc_big,miconic_ipcc,visitall_ipcc,grid_ipcc,logistics_ipcc,spanner_ipcc,rovers_ipcc
+featurization: joint_chain_settle
+test_domains: gripper_ipcc@easy,gripper_ipcc@medium,gripper_ipcc@hard
