@@ -12,6 +12,9 @@ cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/../..}" || exit 1
 [ -f /etc/profile.d/z99_slurm.sh ] && source /etc/profile.d/z99_slurm.sh
 CONDA_SH=${CONDA_SH:-/nfs/hpc/share/mangannr/anaconda3/etc/profile.d/conda.sh}
 source "$CONDA_SH" && conda activate "${CAMPAIGN_ENV:-di_ltp_1}"
+# PART: share's partition-wide CPU cap (1350, all users) left peeks pending
+# 30+ min on 2026-12-07; dgx2 started them at once (per-user cap 100 CPUs).
+PART=${PART:-dgx2}
 INTERVAL=${INTERVAL:-2hours}; UNTIL=${UNTIL:-2026-12-10T00:00}
 [ -e campaign/STOP_PEEK ] && { echo "STOP_PEEK present, not continuing"; exit 0; }
 [ "$(date +%Y-%m-%dT%H:%M)" \> "$UNTIL" ] && { echo "past $UNTIL, not continuing"; exit 0; }
@@ -34,9 +37,9 @@ PY
   [ -n "$ep" ] || { echo "$CFG: no model directory"; continue; }
   done_f=logs/zs_progress/${CFG}_peek_queued.txt
   if grep -qx "$ep" "$done_f" 2>/dev/null; then echo "$CFG: e$ep already queued"; continue; fi
-  sbatch -p share -c 24 --mem=96G -t 2:00:00 -J gadar-p4peek -o logs/p4peek_%j.out \
+  sbatch -p $PART -c 24 --mem=96G -t 2:00:00 -J gadar-p4peek -o logs/p4peek_%j.out \
     campaign/jobs/p4_peek.sh "$CFG" "$ep" \
-  && SPLITS=easy,medium,hard sbatch -p share -c 24 --mem=96G -t 3:00:00 -J gadar-p4peek -o logs/p4peek_%j.out \
+  && SPLITS=easy,medium,hard sbatch -p $PART -c 24 --mem=96G -t 3:00:00 -J gadar-p4peek -o logs/p4peek_%j.out \
     campaign/jobs/p4_peek.sh "$CFG" "$ep" \
   && echo "$ep" >> "$done_f" && echo "$CFG: queued e$ep"
 done
