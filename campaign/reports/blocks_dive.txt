@@ -40,6 +40,18 @@ Blocks deep dive, 2026-12-07 (analysis; logs/blocks_dive/). Why every model is ~
    additional failure: its top-1 stacks onto a NON-goal block 25% of the time
    (goal-target stacks only 4.5%) even at 6-9 blocks.
 
-5. Running (2026-12-07 05:10 PST): single-domain retrains with
-   --gnn-rounds 18 (GABAR, GADAR), and GADAR + goal-support closure column
-   (featurization joint_chain_settle, configs/dive_sd_jcs_manyblocks.yaml).
+5. Retrains, single-domain Blocks, 500 epochs, every 50th snapshot on Val-OOD /
+   test easy / test medium (% solved; logs/blocks_dive/eval_*.jsonl):
+   - GABAR, 18 rounds: best snapshot 50 / 4 / 0 (e350); unstable, mostly 0.
+   - GADAR, 18 rounds: best snapshot 54 / 42 / 4 (e200); unstable.
+     => depth helps a little but training with more rounds is not the fix.
+   - GADAR + goal-support closure (joint_chain_settle): 100 / 100 / 98 at e100
+     (the loss rule's pick, same epoch as plain GADAR's), 100 / 100 / 94 at
+     e300 and e500; every snapshot from e50 on >= 90 / 86 / 26.
+     Plain GADAR at its selected e100: easy 2%, medium 0%.
+   => The missing information is the transitive goal-support property. Given
+      it as one node bit, the same network solves Blocks up to 30 blocks.
+6. Running (2026-12-07 08:30 PST): protocol evaluation of the settle model
+   (easy/medium/hard at the selected e100); LOO folds with the settle column
+   held out Blocks (account 1) and Visitall (account 2, regression check),
+   ~17-20 h each.
