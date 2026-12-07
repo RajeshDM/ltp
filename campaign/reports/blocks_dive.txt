@@ -55,3 +55,21 @@ Blocks deep dive, 2026-12-07 (analysis; logs/blocks_dive/). Why every model is ~
    (easy/medium/hard at the selected e100); LOO folds with the settle column
    held out Blocks (account 1) and Visitall (account 2, regression check),
    ~17-20 h each.
+
+7. CORRECTION (2026-12-07 09:30 PST, after the user asked why GABAR "worked
+   all along"). The same plain models on the OLD test split (first 200
+   files = 6-25 blocks, what September's 95.5% was measured on):
+     plain GADAR sd, e100 (loss rule's pick)  14%   (6-10: 50, 11-15: 6, 16-20: 0, 21-25: 0)
+     plain GADAR sd, e500 (end of training)   88%   (6-10: 100, 11-15: 98, 16-20: 90, 21-25: 64)
+     GABAR sd, e200 (loss rule's pick)        37%   (6-10: 94, 11-15: 42, 16-20: 12, 21-25: 0)
+   So the network CAN do Blocks without the closure bit; the main cause of
+   the 0s is CHECKPOINT SELECTION: Val-OOD teacher-forced loss is lowest
+   early (overfitting raises it) while the rollout policy keeps improving.
+   Sections 2-5 describe the e100 policy correctly, but the tower-depth
+   reading is overclaimed as THE explanation. The closure bit makes the
+   early checkpoint good too (e100: 100/100/98), which is why it looked
+   decisive.
+   Across the suite the loss rule picked epoch <= 150 (of 500) in 52 of 60
+   p2 runs: {50: 15, 100: 22, 150: 15, 200: 5, 300-400: 3}.
+   Zero-shot Blocks (p4 held-out, every snapshot e20-e160) is 0 regardless
+   of selection: that failure is separate (section 4).
