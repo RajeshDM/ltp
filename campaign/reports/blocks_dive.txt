@@ -1,0 +1,45 @@
+Blocks deep dive, 2026-12-07 (analysis; logs/blocks_dive/). Why every model is ~0 on Blocks.
+
+0. Not a bug in the graph or the data.
+   - tools/audit_featurizer.py on Manyblocks_ipcc_big: PASSED, 0 mismatches.
+   - LAMA training plans are clean: 1.03-1.11x the simple correct strategy
+     (unstack misplaced, rebuild) at 6-9 blocks, and NEVER pick up a block
+     that is already well-placed (0 destructive moves in 550 plans).
+     LAMA does make premature stacks (onto a base that will move): 6% of
+     moves at 6-9 blocks, 12-13% at 11-40.
+
+1. In-distribution the policy works; it breaks with size.
+   single-domain GABAR (p2_sd_gabar_manyblocks e200), with the loop monitor:
+     Val-ID (6-9 blocks)   100% solved, 25 steps (LAMA ~20)
+     test easy (11-20)      24% solved, 409 steps, goal fraction 0.89
+   single-domain GADAR (p2_sd_jc_manyblocks e100): Val-ID 66%, easy 2%.
+   (Train loss 0.08 vs Val-OOD 22: heavily overfit.)
+
+2. The failure: it cannot tell a finished tower from one with an error
+   below. Top-1 proposal at hand-empty states, per clear block, by height:
+     GADAR sd, Val-ID:  P(unstack a WELL-PLACED block)  h1 10%, h2 19%, h3 38%, h4 69%
+                        P(unstack a DEEP-misplaced one)  h1 24%, h2 43%, h3 51%, h4 77%
+     GADAR sd, easy:    P(unstack a WELL-PLACED block)  h1 10%, h2 20%, h3 31%, h4 34%, h5 50%, h6+ 67-100%
+   'Well-placed' is a transitive property (the whole tower below must be
+   right); a fixed 9-round MPNN sees ~4 tower levels (2 hops per level).
+   Training towers average 4.8 high; test easy 8.3, medium 11.1, hard 14.3.
+   A traced failure: 10 of 11 blocks well-placed at step 24, then the policy
+   unstacks the finished towers' tops, and the loop monitor (which forbids
+   revisits) turns each refused undo into a stack onto a WRONG block
+   (15-23% of executed moves; 0% of top-1 proposals).
+
+3. Probes that did NOT fix it (negative results):
+   - more rounds at TEST time (weights are shared across rounds): 18 / 30
+     rounds made it worse (GABAR Val-ID 100 -> 84 -> 74%, easy 24 -> 20 -> 6%):
+     the recurrence was never trained to use more rounds.
+   - rescaling the global node's SUM readout to training-size magnitudes
+     (GABAR_GLOBAL_AGG_REF): no effect (easy 24 -> 26%). Size-dependent sums
+     are not the cause.
+
+4. Zero-shot (held-out Blocks, p4_loo_jcbig_no_manyblocks e80) has an
+   additional failure: its top-1 stacks onto a NON-goal block 25% of the time
+   (goal-target stacks only 4.5%) even at 6-9 blocks.
+
+5. Running (2026-12-07 05:10 PST): single-domain retrains with
+   --gnn-rounds 18 (GABAR, GADAR), and GADAR + goal-support closure column
+   (featurization joint_chain_settle, configs/dive_sd_jcs_manyblocks.yaml).
