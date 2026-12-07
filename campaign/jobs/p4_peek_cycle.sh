@@ -29,7 +29,9 @@ best = None
 for d in glob.glob("models/MULTI-*"):
     names = {n.lower() for n in os.path.basename(d)[6:].split("_seed")[0].split("-")}
     if names != doms: continue
-    eps = [int(m.group(1)) for f in os.listdir(d) for m in [re.match(r"model_e(\d+)", f)] if m]
+    # only the 'periodic' snapshots (every checkpoint_every epochs) are testable
+    eps = [e for f in os.listdir(d) for m in [re.match(r"model_e(\d+)", f)] if m
+           for e in [int(m.group(1))] if e % int(cfg.get("checkpoint_every", 10)) == 0]
     if eps and (best is None or os.path.getmtime(d) > best[0]): best = (os.path.getmtime(d), max(eps))
 print(best[1] if best else "")
 PY
