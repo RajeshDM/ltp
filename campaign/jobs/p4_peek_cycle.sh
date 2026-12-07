@@ -45,5 +45,5 @@ PY
     campaign/jobs/p4_peek.sh "$CFG" "$ep" \
   && echo "$ep" >> "$done_f" && echo "$CFG: queued e$ep"
 done
-sbatch -p share -c 1 --mem=2G -t 0:10:00 --begin=now+$INTERVAL -J gadar-p4peekcycle \
+sbatch -p $PART -c 1 --mem=2G -t 0:10:00 --begin=now+$INTERVAL -J gadar-p4peekcycle \
   -o logs/p4peekcycle_%j.out campaign/jobs/p4_peek_cycle.sh "$@"
