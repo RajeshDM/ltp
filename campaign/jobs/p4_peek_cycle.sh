@@ -1,0 +1,44 @@
+#!/bin/bash
+# Every INTERVAL (default 2 h, user 2026-12-07): for each given p4 fold, test
+# its NEWEST snapshot on the held-out domain (Val-ID/Val-OOD and the test
+# bands, via p4_peek.sh) unless that epoch was already queued; then queue
+# itself again. Interim numbers only - no selection (C1).
+# Stops at UNTIL (default 2026-12-10T00:00) or when campaign/STOP_PEEK exists.
+# Per account, for the folds whose models live there:
+#   sbatch -p share -c 1 --mem=2G -t 0:10:00 -J gadar-p4peekcycle -o logs/p4peekcycle_%j.out \
+#     campaign/jobs/p4_peek_cycle.sh p4_loo_jcbig_no_grid p4_loo_jcbig_no_logistics
+set -u
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/../..}" || exit 1
+[ -f /etc/profile.d/z99_slurm.sh ] && source /etc/profile.d/z99_slurm.sh
+CONDA_SH=${CONDA_SH:-/nfs/hpc/share/mangannr/anaconda3/etc/profile.d/conda.sh}
+source "$CONDA_SH" && conda activate "${CAMPAIGN_ENV:-di_ltp_1}"
+INTERVAL=${INTERVAL:-2hours}; UNTIL=${UNTIL:-2026-12-10T00:00}
+[ -e campaign/STOP_PEEK ] && { echo "STOP_PEEK present, not continuing"; exit 0; }
+[ "$(date +%Y-%m-%dT%H:%M)" \> "$UNTIL" ] && { echo "past $UNTIL, not continuing"; exit 0; }
+mkdir -p logs/zs_progress
+for CFG in "$@"; do
+  # newest snapshot of this config's model directory (training domain set = dir name)
+  ep=$(python - "$CFG" <<'PY'
+import sys, os, re, glob, yaml
+cfg = yaml.safe_load(open(f"configs/{sys.argv[1]}.yaml"))
+doms = {d.split(":")[0].lower() for d in (cfg["domains"] if isinstance(cfg["domains"], list) else cfg["domains"].split(","))}
+best = None
+for d in glob.glob("models/MULTI-*"):
+    names = {n.lower() for n in os.path.basename(d)[6:].split("_seed")[0].split("-")}
+    if names != doms: continue
+    eps = [int(m.group(1)) for f in os.listdir(d) for m in [re.match(r"model_e(\d+)", f)] if m]
+    if eps and (best is None or os.path.getmtime(d) > best[0]): best = (os.path.getmtime(d), max(eps))
+print(best[1] if best else "")
+PY
+)
+  [ -n "$ep" ] || { echo "$CFG: no model directory"; continue; }
+  done_f=logs/zs_progress/${CFG}_peek_queued.txt
+  if grep -qx "$ep" "$done_f" 2>/dev/null; then echo "$CFG: e$ep already queued"; continue; fi
+  sbatch -p share -c 24 --mem=96G -t 2:00:00 -J gadar-p4peek -o logs/p4peek_%j.out \
+    campaign/jobs/p4_peek.sh "$CFG" "$ep" \
+  && SPLITS=easy,medium,hard sbatch -p share -c 24 --mem=96G -t 3:00:00 -J gadar-p4peek -o logs/p4peek_%j.out \
+    campaign/jobs/p4_peek.sh "$CFG" "$ep" \
+  && echo "$ep" >> "$done_f" && echo "$CFG: queued e$ep"
+done
+sbatch -p share -c 1 --mem=2G -t 0:10:00 --begin=now+$INTERVAL -J gadar-p4peekcycle \
+  -o logs/p4peekcycle_%j.out campaign/jobs/p4_peek_cycle.sh "$@"

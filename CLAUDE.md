@@ -411,6 +411,13 @@ tools/install_big_domains.py       the BIGGER-DATA pilot (C1, 2026-12-04):
                                    campaign/reports/p4_trained/<cfg>.txt (the
                                    training done-check), then protocol_eval
                                    with MIN_SNAPSHOTS=3, then zs_progress.sh.
+                                   p4_peek_cycle.sh (user, 2026-12-07): every
+                                   2 h, per account, queues p4_peek.sh (Val +
+                                   test bands) on each running fold's NEWEST
+                                   snapshot not yet queued (logs/zs_progress/
+                                   <cfg>_peek_queued.txt), then re-queues
+                                   itself; campaign/STOP_PEEK or UNTIL stops it.
+                                   Interim numbers, never a selection.
                                    Held in both manifests (submitted directly).
                                    The full sets need ~350-490 GB RAM; a 2-day
                                    dgxh job may have 250 GB, so the folds train
