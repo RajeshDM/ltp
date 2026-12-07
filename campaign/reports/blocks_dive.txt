@@ -73,3 +73,12 @@ Blocks deep dive, 2026-12-07 (analysis; logs/blocks_dive/). Why every model is ~
    p2 runs: {50: 15, 100: 22, 150: 15, 200: 5, 300-400: 3}.
    Zero-shot Blocks (p4 held-out, every snapshot e20-e160) is 0 regardless
    of selection: that failure is separate (section 4).
+
+8. Paper bands (easy 11-20 / medium 21-30 / hard 31-40 blocks), single-domain:
+     plain GADAR  e100 (loss pick)  2 /  0 /  0
+     plain GADAR  e300             40 /  0 /  0
+     plain GADAR  e400             80 / 16 /  0
+     plain GADAR  e500             96 / 40 /  2
+     GADAR + closure bit, e100 (loss pick, protocol_eval)  100 / 98 / 82
+   Both readings hold: selection explains the easy band; at 21-40 blocks the
+   fully trained plain model still fails where the closure bit does not.
