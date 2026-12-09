@@ -348,8 +348,17 @@ def snapshot():
         if run_kind(r["cfg"]) == "loo_jcbig" and r["train"]["state"] in ("held", "?"):
             p4_state(r)
     eta = estimate(runs, jobs, st, {1: n1, 2: n2}, 0.0 if gate == "done" and gate3 in ("done", None) else 6.0)
+    study = None
+    try:   # full-representation study (tools/all3_status.py), if present
+        import importlib.util
+        _sp = importlib.util.spec_from_file_location(
+            "all3_status", os.path.join(ROOT, "tools", "all3_status.py"))
+        _m = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_m)
+        study = _m.study_data()
+    except Exception as e:  # never let the study table break the dashboard
+        print(f"dashboard: study table skipped ({e})")
     return dict(updated=time.strftime("%Y-%m-%d %H:%M %Z"), updated_epoch=int(time.time()), eta=eta,
-                runs=runs, gates=gates, slurm=slurm, notes=notes)
+                runs=runs, gates=gates, slurm=slurm, notes=notes, study=study)
 
 
 def embed(page, data):
