@@ -1,0 +1,8 @@
+description: Relaxed-plan study (2026-12-09, user) - single-domain GADAR + settled flag + relaxed plan + goal regression, trained on spanner alone
+base: _protocol.yaml
+expid: dive_sd_all3_spanner
+domains: spanner_ipcc
+featurization: joint_chain_settle
+test_domains: spanner_ipcc@easy,spanner_ipcc@medium,spanner_ipcc@hard
+relaxed_plan: true
+goal_regression: true

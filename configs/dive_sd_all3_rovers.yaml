@@ -1,0 +1,8 @@
+description: Relaxed-plan study (2026-12-09, user) - single-domain GADAR + settled flag + relaxed plan + goal regression, trained on rovers alone
+base: _protocol.yaml
+expid: dive_sd_all3_rovers
+domains: rovers_ipcc
+featurization: joint_chain_settle
+test_domains: rovers_ipcc@easy,rovers_ipcc@medium,rovers_ipcc@hard
+relaxed_plan: true
+goal_regression: true
