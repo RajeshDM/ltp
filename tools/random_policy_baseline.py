@@ -19,6 +19,14 @@ Lexicographic, best first:
   3. schema closer to the goal                   (gdist bucket, BFS over enables)
   4. more goal-relevant objects among its arguments (goal_relevant_obj)
 ties broken at random. If this matches GADAR's zero-shot coverage, the
+--policy regress: features + one step of GROUNDED goal regression as the
+third key (after achieves / no goal deletion): prefer actions that add a
+precondition which is the only missing one of some achiever of an open goal
+atom (Gripper: move to the carried ball's goal room). Tests whether that
+information suffices, before any representation carries it (2026-12-09).
+--policy helpful: features + FF's helpful actions (applicable actions in the
+delete-relaxed plan, ploi/relaxed_plan.py) as the third key. The control any
+representation carrying relaxed-plan information must beat.
 network adds nothing to the features; the gap between them is what was
 learned from the training domains.
 
@@ -87,10 +95,45 @@ def make_scorer(policy, env, state):
     ops = env.action_space._action_predicate_to_operators
     goal = {_atom(g) for g in _literals(state.goal)}
     gdist = {}
-    if policy == "features":
+    if policy in ("features", "regress", "helpful"):
         spec = build_lifted_spec(ops)
         gdist = schema_goal_distances(spec, build_chain_spec(spec),
                                       {name for name, _ in goal})
+
+    cache = {}
+
+    def wanted_atoms(state):
+        """One step of grounded goal regression: atoms whose addition would
+        make some achiever of an open goal atom applicable. For each open goal
+        atom and each schema adding its predicate, bind the schema's
+        parameters from the goal atom, enumerate the rest over objects of
+        the right type, and keep bindings with exactly ONE false positive
+        precondition: that precondition is wanted."""
+        key = frozenset(state.literals)
+        if key in cache:
+            return cache[key]
+        true_now = {_atom(l) for l in state.literals}
+        open_goal = goal - true_now
+        objs = list(state.objects)
+        wanted = set()
+        for gname, gargs in open_goal:
+            for op in ops.values():
+                for eff in _literals(op.effects):
+                    if getattr(eff, "is_anti", False) or _atom(eff)[0] != gname:
+                        continue
+                    bind = dict(zip(eff.variables, gargs))
+                    free = [v for v in op.params if v not in bind]
+                    combos = [bind]
+                    for v in free:
+                        cands = [o for o in objs if getattr(o, "var_type", None) == getattr(v, "var_type", None)]
+                        combos = [dict(c, **{v: o}) for c in combos for o in cands][:5000]
+                    for b in combos:
+                        false = [_atom(l, b) for l in _literals(op.preconds)
+                                 if not getattr(l, "is_negative", False) and _atom(l, b) not in true_now]
+                        if len(false) == 1:
+                            wanted.add(false[0])
+        cache[key] = wanted
+        return wanted
 
     def score(grounding, state):
         op = ops[grounding.predicate]
@@ -107,6 +150,21 @@ def make_scorer(policy, env, state):
         if policy == "achieve":
             return (achieves,)
         relevant = {o for _, args in open_goal for o in args}
+        if policy == "helpful":
+            from ploi.relaxed_plan import relaxed_info, grounding_key
+            u = env.unwrapped
+            helpful = relaxed_info(u._domain_file, u.problems[u._problem_idx].problem_fname,
+                                   state.literals)[0]
+            return (achieves, -deletes, int(grounding_key(grounding) in helpful),
+                    -gdist.get(grounding.predicate.name, 99),
+                    sum(o in relevant for o in grounding.variables))
+        if policy == "regress":
+            want = wanted_atoms(state)
+            enables = sum(_atom(l, binding) in want for l in _literals(op.effects)
+                          if not getattr(l, "is_anti", False))
+            return (achieves, -deletes, enables,
+                    -gdist.get(grounding.predicate.name, 99),
+                    sum(o in relevant for o in grounding.variables))
         return (achieves, -deletes,
                 -gdist.get(grounding.predicate.name, 99),
                 sum(o in relevant for o in grounding.variables))
@@ -188,7 +246,7 @@ def main():
                         help="Disable the revisited-state monitor. Default ON "
                              "for parity with the learned tester.")
     parser.add_argument("--policy", default="random",
-                        choices=["random", "achieve", "features"],
+                        choices=["random", "achieve", "features", "regress", "helpful"],
                         help="random = uniform over applicable actions (the "
                              "floor); achieve = prefer actions adding an open "
                              "goal atom; features = rank by GADAR's hand-coded "

@@ -458,6 +458,8 @@ class PlannerTester:
         from ploi.test_utils import split_env_suffix
         _suffix = split_env_suffix(getattr(config, "test_split", "test"))
         self.env = pddlgym.make(f"PDDLEnv{config.domain_name}{_suffix}-v0")
+        from ploi.relaxed_plan import register_env
+        register_env(self.env)
         #self.non_optimal_planner_data = {}
         #self.optimal_planner_data = {}
         # Initialize dictionary to store data for all planner types
@@ -954,6 +956,8 @@ class PlannerTester:
         from ploi.test_utils import split_env_suffix
         _suffix = split_env_suffix(getattr(self.config, "test_split", "test"))
         template_env = pddlgym.make(f"PDDLEnv{self.config.domain_name}{_suffix}-v0")
+        from ploi.relaxed_plan import register_env
+        register_env(template_env)
 
         def _fname_for(p):
             fname = template_env.problems[p].problem_fname

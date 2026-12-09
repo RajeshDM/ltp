@@ -1,0 +1,234 @@
+"""Delete-relaxation information for a pddlgym state, domain-agnostic (C1).
+
+FF's relaxed plan (Hoffmann & Nebel 2001) via pyperplan: per problem the task
+is grounded once; per state, a forward hAdd pass and a backward relaxed-plan
+extraction give
+  - helpful(state): the APPLICABLE ground actions in the relaxed plan
+    (FF's helpful actions), as pddlgym-style keys (name, args...);
+  - goal_distance(state): the hAdd distance of every unsatisfied goal atom.
+Message passing on lifted graphs cannot compute hAdd/hMax (GOOSE Thm 4.3), so
+this is information the network cannot derive from the graph itself.
+"""
+import hashlib
+import logging
+import os
+import re
+
+_TASKS = {}
+
+
+def _key(name, args):
+    return (str(name).lower(),) + tuple(str(a).split(":")[0].lower() for a in args)
+
+
+def _parse_name(s):
+    parts = s.strip("()").split()
+    return tuple(p.lower() for p in parts)
+
+
+def task_for(domain_file, problem_file):
+    """Grounded pyperplan task + hFF heuristic for one problem (cached)."""
+    k = (domain_file, problem_file)
+    if k not in _TASKS:
+        from pyperplan.pddl.parser import Parser
+        from pyperplan import grounding
+        from pyperplan.heuristics.relaxation import hFFHeuristic
+        logging.getLogger("pyperplan").setLevel(logging.WARNING)
+        domain_file, problem_file = _sanitized(domain_file, problem_file)
+        parser = Parser(domain_file, problem_file)
+        problem = parser.parse_problem(parser.parse_domain())
+        # keep statics: the state we pass in carries them, and dropping them
+        # from the fact set is harmless either way
+        task = grounding.ground(problem, remove_statics_from_initial_state=False,
+                                remove_irrelevant_operators=True)
+        _TASKS[k] = (task, hFFHeuristic(task), {op.name: op for op in task.operators})
+    return _TASKS[k]
+
+
+_SANITIZED_DIR = os.path.join(os.path.dirname(__file__), "..", "cache", "results",
+                              "pyperplan_sanitized")
+
+
+def _sanitized(domain_file, problem_file):
+    """pyperplan reserves the type name 'object' (its root type); a domain
+    that DECLARES a type called object (gripper_ipcc) crashes its parser.
+    Rename that declared type in private copies; other domains pass through."""
+    dom = open(domain_file).read()
+    types = re.search(r"\(:types([^)]*)\)", dom, re.I)
+    if not types or not re.search(r"(^|\s)object(\s|$)", types.group(1), re.I):
+        return domain_file, problem_file
+    os.makedirs(_SANITIZED_DIR, exist_ok=True)
+    fix = lambda t: re.sub(r"-\s+object\b", "- obj_t", re.sub(
+        r"\(:types([^)]*)\)", lambda m: "(:types" + re.sub(r"\bobject\b", "obj_t", m.group(1)) + ")", t, flags=re.I),
+        flags=re.I)
+    out = []
+    for path, text in ((domain_file, dom), (problem_file, open(problem_file).read())):
+        tag = hashlib.sha1(os.path.abspath(path).encode()).hexdigest()[:12]
+        dst = os.path.join(_SANITIZED_DIR, f"{tag}_{os.path.basename(path)}")
+        if not os.path.exists(dst):
+            tmp = f"{dst}.tmp{os.getpid()}"
+            with open(tmp, "w") as f:
+                f.write(fix(text))
+            os.replace(tmp, dst)
+        out.append(dst)
+    return tuple(out)
+
+
+class _Node:
+    def __init__(self, state):
+        self.state = state
+
+
+def relaxed_info(domain_file, problem_file, literals):
+    """-> (helpful keys, {goal key: hAdd distance}, hFF value) for a state given
+    as pddlgym literals. Unreachable goals get distance inf."""
+    task, h, ops = task_for(domain_file, problem_file)
+    facts = frozenset("(" + " ".join(_key(l.predicate.name, l.variables)) + ")"
+                      for l in literals) & task.facts
+    value = h.calc_h_with_plan(_Node(facts))
+    plan = value[1] if isinstance(value, tuple) else None
+    hval = value[0] if isinstance(value, tuple) else value
+    helpful = set()
+    if plan:
+        for name in plan:
+            op = ops.get(name)
+            if op is not None and op.preconditions <= facts:
+                helpful.add(_parse_name(name))
+    dist = {}
+    for g in task.goals:
+        if g not in facts:
+            dist[_parse_name(g)] = h.facts[g].distance
+    return helpful, dist, hval
+
+
+def grounding_key(grounding):
+    """pddlgym ground action Literal -> key comparable with helpful()."""
+    return _key(grounding.predicate.name, grounding.variables)
+
+
+# ---------------------------------------------------------------------------
+# Graph featurization (--relaxed-plan, any featurization: per_domain / union /
+# structural / lifted). Columns are APPENDED to whatever metadata the
+# featurization built, so every rung gets the same information.
+ENABLED = False
+NODE_COLUMNS = ("rp_schema_helpful", "rp_gd_1", "rp_gd_2", "rp_gd_3_4", "rp_gd_5_8",
+                "rp_gd_9_16", "rp_gd_17plus", "rp_gd_inf")
+
+
+def goal_bucket(d):
+    """hAdd distance of an unsatisfied goal atom -> its column (log-spaced)."""
+    if d == float("inf"):
+        return "rp_gd_inf"
+    for hi, col in ((1, "rp_gd_1"), (2, "rp_gd_2"), (4, "rp_gd_3_4"), (8, "rp_gd_5_8"), (16, "rp_gd_9_16")):
+        if d <= hi:
+            return col
+    return "rp_gd_17plus"
+EDGE_COLUMNS = ("rp_helpful",)
+CACHE_TAG = "_rp"
+
+
+def add_rp_columns(md):
+    """Append the relaxed-plan columns to a graph_metadata dict, in place and
+    idempotently; returns md."""
+    for cls in NODE_COLUMNS:
+        if cls not in md["node_feature_to_index"]:
+            md["node_feature_to_index"][cls] = md["num_node_features"]
+            md["num_node_features"] += 1
+    for cls in EDGE_COLUMNS:
+        if cls not in md["edge_feature_to_index"]:
+            md["edge_feature_to_index"][cls] = md["num_edge_features"]
+            md["num_edge_features"] += 1
+    md["relaxed_plan"] = True
+    return md
+
+
+_DOMAIN_FILES = {}
+
+
+def _space_key(action_space):
+    return frozenset(str(getattr(a, "name", a)).lower() for a in action_space)
+
+
+def register_env(env):
+    """Remember which domain file an action space came from (called where
+    environments are created); the featurizer only sees the action space."""
+    u = getattr(env, "unwrapped", env)
+    space = u.action_space._action_predicate_to_operators
+    _DOMAIN_FILES[_space_key(space)] = u._domain_file
+
+
+def domain_file_for(action_space):
+    f = _DOMAIN_FILES.get(_space_key(action_space))
+    if f is None:
+        raise RuntimeError("relaxed_plan: no domain file registered for action space "
+                           f"{sorted(_space_key(action_space))[:6]}... (register_env missing)")
+    return f
+
+
+_PFILES = {}
+_PROBLEM_DIR = os.path.join(os.path.dirname(__file__), "..", "cache", "results",
+                            "pyperplan_problems")
+
+
+def _problem_file_for(domain_file, state, goal, static_preds):
+    """A PDDL problem file for `state` (objects, current facts, goal): pyperplan
+    reads files, and cached training states carry no problem path. Keyed by
+    objects + goal + static facts, which fix the grounded task."""
+    dom = open(domain_file).read()
+    dname = re.search(r"\(domain\s+([^\s)]+)", dom, re.I).group(1)
+    typed = re.search(r"\(:types", dom, re.I) is not None
+    renames_object = typed and re.search(
+        r"\(:types[^)]*(^|\s)object(\s|$)", dom, re.I | re.S) is not None
+    objs = sorted(state.objects, key=str)
+    gl = sorted(getattr(goal, "literals", [goal]), key=repr)
+    statics = sorted(repr(l) for l in state.literals if l.predicate.name in static_preds)
+    key = hashlib.sha1(repr((os.path.abspath(domain_file), [str(o) for o in objs],
+                             [repr(g) for g in gl], statics)).encode()).hexdigest()[:16]
+    path = os.path.join(_PROBLEM_DIR, f"{key}.pddl")
+    if not os.path.exists(path):
+        os.makedirs(_PROBLEM_DIR, exist_ok=True)
+
+        def atom(l):
+            return "(" + " ".join(_key(l.predicate.name, l.variables)) + ")"
+
+        def obj(o):
+            name = str(o).split(":")[0].lower()
+            t = str(getattr(o, "var_type", "") or "")
+            if not typed or t in ("", "default", "None"):
+                return name
+            if renames_object and t.lower() == "object":
+                t = "object"   # _sanitized renames declared 'object' in both files
+            return f"{name} - {t.lower()}"
+
+        text = (f"(define (problem p{key}) (:domain {dname})\n"
+                f"(:objects {' '.join(obj(o) for o in objs)})\n"
+                f"(:init {' '.join(atom(l) for l in sorted(state.literals, key=repr))})\n"
+                f"(:goal (and {' '.join(atom(g) for g in gl)})))\n")
+        tmp = f"{path}.tmp{os.getpid()}"
+        with open(tmp, "w") as f:
+            f.write(text)
+        os.replace(tmp, path)
+    return path
+
+
+def state_info(state, goal, action_space):
+    """(helpful ground-action keys, {goal key: hAdd distance}) for a pddlgym
+    state - the featurizer's entry point."""
+    if os.environ.get("PYTHONHASHSEED") != "0":
+        # pyperplan breaks hAdd ties in set/dict order, which follows the
+        # per-process string hash: without a fixed seed the relaxed plan (and
+        # so the graph) differs between the training and the test process.
+        raise RuntimeError("--relaxed-plan needs PYTHONHASHSEED=0 in the "
+                           "environment (deterministic relaxed plans)")
+    from ploi.structural import op_literals
+    dfile = domain_file_for(action_space)
+    effect_preds = {l.predicate.name for op in action_space.values()
+                    for l in op_literals(op.effects)}
+    static_preds = {l.predicate.name for l in state.literals} - effect_preds
+    _mk = (dfile, frozenset(map(str, state.objects)), repr(goal),
+           frozenset(repr(l) for l in state.literals if l.predicate.name in static_preds))
+    pfile = _PFILES.get(_mk)
+    if pfile is None:
+        pfile = _PFILES[_mk] = _problem_file_for(dfile, state, goal, static_preds)
+    helpful, dist, _ = relaxed_info(dfile, pfile, state.literals)
+    return helpful, dist

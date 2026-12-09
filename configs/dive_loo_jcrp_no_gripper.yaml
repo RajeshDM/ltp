@@ -1,0 +1,7 @@
+description: Relaxed-plan study (2026-12-09, user) - LOO GADAR + FF helpful actions and goal hAdd buckets (--relaxed-plan), held out gripper
+base: _protocol.yaml
+expid: dive_loo_jcrp_no_gripper
+domains: manyblocks_ipcc_big,miconic_ipcc,visitall_ipcc,grid_ipcc,logistics_ipcc,spanner_ipcc,rovers_ipcc
+featurization: joint_chain
+test_domains: gripper_ipcc@easy,gripper_ipcc@medium,gripper_ipcc@hard
+relaxed_plan: true

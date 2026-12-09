@@ -580,6 +580,14 @@ def get_ploi_argument_parser():
              "predicates than any training domain.")
 
     parser.add_argument(
+        "--relaxed-plan",
+        action="store_true",
+        help="Add delete-relaxation information to every state graph, for any "
+             "featurization: FF helpful actions (schema-node bit + per-slot "
+             "schema-object edge bit) and hAdd buckets on unsatisfied goal "
+             "nodes (ploi/relaxed_plan.py). Keyed as 'rp'; caches get '_rp'.")
+
+    parser.add_argument(
         "--train-state-fraction",
         type=float,
         default=1.0,

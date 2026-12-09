@@ -118,6 +118,20 @@ main.py                            ← THE entry point (__main__): arg parsing,
                                    other arguments are settled: Blocks'
                                    well-placed, transport's delivered). Own
                                    widths, caches, checkpoints
+ ├─ ploi/relaxed_plan.py           --relaxed-plan (2026-12-09, opt-in, keyed 'rp',
+ │                                   caches '_rp'): FF's delete-relaxed plan via
+ │                                   pyperplan (grounded once per problem; a
+ │                                   problem file is written from the state, the
+ │                                   domain file comes from register_env at every
+ │                                   pddlgym.make). Adds rp_schema_helpful +
+ │                                   log-spaced goal hAdd buckets (node) and a
+ │                                   per-slot rp_helpful schema-object edge bit,
+ │                                   appended to ANY featurization's metadata
+ │                                   (add_rp_columns; hook in _state_to_graph_ltp).
+ │                                   REQUIRES PYTHONHASHSEED=0 (pyperplan breaks
+ │                                   ties in hash order; it raises otherwise).
+ │                                   The no-learning control is
+ │                                   tools/random_policy_baseline.py --policy helpful
  ├─ ploi/modelutils_ltp.py         HeteroGNN_global encoder; GNN_GRU decoder
  │                                   (compute_action_scores / compute_object_scores).
  │                                   Beam decoders: beam_search_v2 (one graph),

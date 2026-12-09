@@ -471,6 +471,10 @@ if __name__ == "__main__":
     from ploi.argparsers import apply_config_defaults
     apply_config_defaults(parser)
     args = parser.parse_args()
+    # --relaxed-plan: FF helpful actions + goal hAdd distances in every graph
+    # (ploi/relaxed_plan.py), for whichever featurization this run uses.
+    from ploi import relaxed_plan as _relaxed_plan
+    _relaxed_plan.ENABLED = bool(getattr(args, 'relaxed_plan', False))
     if args.use_gpu and not torch.cuda.is_available():
         args.use_gpu = False   # GPU-less node: the model would pin cuda:0 internally
 
@@ -942,6 +946,8 @@ if __name__ == "__main__":
 
     #if 'globals' in train_graphs_input[0]:
     #    args.num_global_features = train_graphs_input[0]['globals'][0].shape[-1]
+    if _relaxed_plan.ENABLED:
+        _relaxed_plan.add_rp_columns(graph_metadata)   # test-only startup builds no graph
     args.num_node_features_object = graph_metadata['num_node_features']
     args.num_edge_features_object = graph_metadata['num_edge_features']
     args.num_node_features = args.num_node_features_object
@@ -1326,6 +1332,9 @@ if __name__ == "__main__":
             # Fraction of training states kept (bigger-data pilot, 2026-12).
             # Defaulted away at 1.0: every existing directory keeps its name.
             'sf' : args.train_state_fraction,
+            # Relaxed-plan columns (FF helpful actions, goal hAdd buckets;
+            # 2026-12-09). Defaulted away at 0: existing directories unchanged.
+            'rp' : int(bool(getattr(args, 'relaxed_plan', False))),
             'fx' : (_featurizer_version(
                         action_space, lifted=args.featurization in _LIFTED_MODES)
                     if (args.featurization == 'structural'
@@ -1340,7 +1349,7 @@ if __name__ == "__main__":
         if os.environ.get("GABAR_LEGACY_CKPT_KEY", "") == "1":
             for _legacy_drop in ('feat', 'nf', 'ef', 'l2', 'rs', 'gru', 'bs',
                                  'pw', 'gam', 'aug', 'amp', 'all', 'kp', 'ka',
-                                 'tp', 'fx', 'vp', 'sf'):
+                                 'tp', 'fx', 'vp', 'sf', 'rp'):
                 training_hyperparameters.pop(_legacy_drop, None)
             print("GABAR_LEGACY_CKPT_KEY=1: using the pre-featurization "
                   "checkpoint key (old model directories)")
@@ -1367,6 +1376,7 @@ if __name__ == "__main__":
             'rs' : 64,
             'vp' : 'states',
             'sf' : 1.0,
+            'rp' : 0,
         }
         _assert_key_covers_variation(args, training_hyperparameters)
 
@@ -1663,6 +1673,8 @@ if __name__ == "__main__":
                     cheating=_cheat_cols)
             elif is_zero_shot:
                 test_md = dict(graph_metadata)
+            if _relaxed_plan.ENABLED and _feat in (('structural',) + tuple(_LIFTED_MODES)):
+                _relaxed_plan.add_rp_columns(test_md)
                 test_md['allow_unknown_symbols'] = True
             else:
                 test_md = graph_metadata
