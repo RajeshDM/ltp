@@ -23,12 +23,19 @@ for CFG in "$@"; do
   # newest snapshot of this config's model directory (training domain set = dir name)
   ep=$(python - "$CFG" <<'PY'
 import sys, os, re, glob, yaml
-cfg = yaml.safe_load(open(f"configs/{sys.argv[1]}.yaml"))
+def load(name):   # follow the config's base: chain (e.g. _protocol -> _common)
+    c = yaml.safe_load(open(f"configs/{name}.yaml")) or {}
+    b = c.pop("base", None)
+    if b:
+        merged = load(b[:-5] if b.endswith(".yaml") else b); merged.update(c); return merged
+    return c
+cfg = load(sys.argv[1])
+seed_tag = f"_seed{cfg.get('seed', 10)}_"
 doms = {d.split(":")[0].lower() for d in (cfg["domains"] if isinstance(cfg["domains"], list) else cfg["domains"].split(","))}
 best = None
 for d in glob.glob("models/MULTI-*"):
     names = {n.lower() for n in os.path.basename(d)[6:].split("_seed")[0].split("-")}
-    if names != doms: continue
+    if names != doms or seed_tag not in os.path.basename(d): continue
     # only the 'periodic' snapshots (every checkpoint_every epochs) are testable
     eps = [e for f in os.listdir(d) for m in [re.match(r"model_e(\d+)", f)] if m
            for e in [int(m.group(1))] if e % int(cfg.get("checkpoint_every", 10)) == 0]
