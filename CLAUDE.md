@@ -353,6 +353,16 @@ logs/blocks_dive/                  the Blocks deep dive (2026-12-07): rollout
                                    GABAR_GLOBAL_AGG_REF=n,e (GlobalModel: sums
                                    rescaled to a reference graph size). Findings
                                    in campaign/reports/blocks_dive.txt
+tools/all3_status.py               the full-representation study (2026-12-09:
+                                   settled flag + relaxed plan + goal
+                                   regression; configs dive_loo_all3_*,
+                                   dive_sd_all3_*, dive_all8_all3): training
+                                   state and held-out / in-domain results per
+                                   run from local files; embedded in the
+                                   dashboard by campaign_dashboard.py (the
+                                   'study' table). tools/all3_sync.sh copies
+                                   account 2's logs + result jsonl (traces
+                                   stripped) to logs/blocks_dive/acct2/ first
 campaign/jobs/zs_progress.sh       zero-shot failure analysis per LOO fold:
                                    all snapshots on the held-out domain's
                                    @val_id/@val_ood + the selected one on its
