@@ -15,6 +15,7 @@ import os
 import re
 
 _TASKS = {}
+LAST_ENABLES = set()   # one-step goal-regression actions of the last relaxed_info call
 
 
 def _key(name, args):
@@ -41,7 +42,11 @@ def task_for(domain_file, problem_file):
         # from the fact set is harmless either way
         task = grounding.ground(problem, remove_statics_from_initial_state=False,
                                 remove_irrelevant_operators=True)
-        _TASKS[k] = (task, hFFHeuristic(task), {op.name: op for op in task.operators})
+        adders = {}
+        for op in task.operators:
+            for f in op.add_effects:
+                adders.setdefault(f, []).append(op)
+        _TASKS[k] = (task, hFFHeuristic(task), {op.name: op for op in task.operators}, adders)
     return _TASKS[k]
 
 
@@ -55,7 +60,10 @@ def _sanitized(domain_file, problem_file):
     Rename that declared type in private copies; other domains pass through."""
     dom = open(domain_file).read()
     types = re.search(r"\(:types([^)]*)\)", dom, re.I)
-    if not types or not re.search(r"(^|\s)object(\s|$)", types.group(1), re.I):
+    toks = types.group(1).lower().split() if types else []
+    # declared = appears as a type name, not as the parent after '-'
+    if not any(t == "object" and (i == 0 or toks[i - 1] != "-")
+               for i, t in enumerate(toks)):
         return domain_file, problem_file
     os.makedirs(_SANITIZED_DIR, exist_ok=True)
     fix = lambda t: re.sub(r"-\s+object\b", "- obj_t", re.sub(
@@ -82,7 +90,7 @@ class _Node:
 def relaxed_info(domain_file, problem_file, literals):
     """-> (helpful keys, {goal key: hAdd distance}, hFF value) for a state given
     as pddlgym literals. Unreachable goals get distance inf."""
-    task, h, ops = task_for(domain_file, problem_file)
+    task, h, ops, adders = task_for(domain_file, problem_file)
     facts = frozenset("(" + " ".join(_key(l.predicate.name, l.variables)) + ")"
                       for l in literals) & task.facts
     value = h.calc_h_with_plan(_Node(facts))
@@ -98,6 +106,24 @@ def relaxed_info(domain_file, problem_file, literals):
     for g in task.goals:
         if g not in facts:
             dist[_parse_name(g)] = h.facts[g].distance
+    # One step of grounded goal regression: facts that are the ONLY missing
+    # precondition of some achiever of an open goal; the applicable actions
+    # adding such a fact 'enable' that goal next step.
+    wanted = set()
+    for g in task.goals:
+        if g in facts:
+            continue
+        for op in adders.get(g, ()):
+            missing = op.preconditions - facts
+            if len(missing) == 1:
+                wanted |= missing
+    enables = set()
+    if wanted:
+        for f in wanted:
+            for op in adders.get(f, ()):
+                if op.preconditions <= facts:
+                    enables.add(_parse_name(op.name))
+    LAST_ENABLES.clear(); LAST_ENABLES.update(enables)
     return helpful, dist, hval
 
 
@@ -125,6 +151,25 @@ def goal_bucket(d):
     return "rp_gd_17plus"
 EDGE_COLUMNS = ("rp_helpful",)
 CACHE_TAG = "_rp"
+# --goal-regression (2026-12-09): one-step grounded goal regression, same
+# encoding as helpful actions (schema bit + per-slot edge bit).
+GR_ENABLED = False
+GR_NODE_COLUMNS = ("gr_schema_enables",)
+GR_EDGE_COLUMNS = ("gr_enables",)
+GR_CACHE_TAG = "_gr"
+
+
+def add_gr_columns(md):
+    for cls in GR_NODE_COLUMNS:
+        if cls not in md["node_feature_to_index"]:
+            md["node_feature_to_index"][cls] = md["num_node_features"]
+            md["num_node_features"] += 1
+    for cls in GR_EDGE_COLUMNS:
+        if cls not in md["edge_feature_to_index"]:
+            md["edge_feature_to_index"][cls] = md["num_edge_features"]
+            md["num_edge_features"] += 1
+    md["goal_regression"] = True
+    return md
 
 
 def add_rp_columns(md):
@@ -231,4 +276,4 @@ def state_info(state, goal, action_space):
     if pfile is None:
         pfile = _PFILES[_mk] = _problem_file_for(dfile, state, goal, static_preds)
     helpful, dist, _ = relaxed_info(dfile, pfile, state.literals)
-    return helpful, dist
+    return helpful, dist, set(LAST_ENABLES)

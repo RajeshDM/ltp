@@ -257,6 +257,8 @@ def _state_to_graph_ltp(state,action_space=None,all_groundings=None,
     from ploi import relaxed_plan as _rpm
     if _rpm.ENABLED and not graph_metadata.get('relaxed_plan'):
         _rpm.add_rp_columns(graph_metadata)
+    if _rpm.GR_ENABLED and not graph_metadata.get('goal_regression'):
+        _rpm.add_gr_columns(graph_metadata)
     _node_feature_to_index = graph_metadata['node_feature_to_index']
     _edge_feature_to_index = graph_metadata['edge_feature_to_index']
     _num_node_features = graph_metadata['num_node_features']
@@ -454,8 +456,18 @@ def _state_to_graph_ltp(state,action_space=None,all_groundings=None,
     # Relaxed-plan information (FF helpful actions + goal hAdd distances,
     # ploi/relaxed_plan.py): any featurization, when its metadata has it.
     _rp_slots = None
+    _gr_slots = None
+    if graph_metadata.get('relaxed_plan') or graph_metadata.get('goal_regression'):
+        _helpful, _gdist, _enables = _rpm.state_info(state, goal_state, action_space)
+    if graph_metadata.get('goal_regression'):
+        _N = _node_feature_to_index
+        _en_schemas = {h[0] for h in _enables}
+        for _ai, _a in enumerate(all_actions):
+            if str(_a.name).lower() in _en_schemas:
+                input_node_features[_ai + n_non_action_nodes, _N['gr_schema_enables']] = 1
+        _gr_slots = {(h[0], pos, o) for h in _enables for pos, o in enumerate(h[1:])}
+        _gr_col = _edge_feature_to_index['gr_enables']
     if graph_metadata.get('relaxed_plan'):
-        _helpful, _gdist = _rpm.state_info(state, goal_state, action_space)
         _N = _node_feature_to_index
         _helpful_schemas = {h[0] for h in _helpful}
         for _ai, _a in enumerate(all_actions):
@@ -565,6 +577,12 @@ def _state_to_graph_ltp(state,action_space=None,all_groundings=None,
                     _oi = objects_to_node[object]
                     all_edge_features_stack[position][action_index, _oi, _rp_col] = 1
                     all_edge_features_stack[position][_oi, action_index, _rp_col] = 1
+                if _gr_slots is not None and (
+                        str(action.name).lower(), position,
+                        str(object).split(':')[0].lower()) in _gr_slots:
+                    _oi = objects_to_node[object]
+                    all_edge_features_stack[position][action_index, _oi, _gr_col] = 1
+                    all_edge_features_stack[position][_oi, action_index, _gr_col] = 1
 
     # Grounded effect edges ('eff' component, #6): each applicable
     # grounding's add effects hitting an unsatisfied goal atom / delete
@@ -1955,8 +1973,10 @@ def process_pddl_to_graphs(train_env_name, planner, num_train_problems, args, cr
         Tuple of (input_graphs, graph_metadata, action_space)
     """
     from ploi import relaxed_plan as _rpm
-    if _rpm.ENABLED and not cache_tag.endswith(_rpm.CACHE_TAG):
+    if _rpm.ENABLED and _rpm.CACHE_TAG not in cache_tag:
         cache_tag = cache_tag + _rpm.CACHE_TAG   # never reuse rp-less sidecars
+    if _rpm.GR_ENABLED and _rpm.GR_CACHE_TAG not in cache_tag:
+        cache_tag = cache_tag + _rpm.GR_CACHE_TAG
     # Initialize parameters
     max_files_per_batch = getattr(args, 'max_file_open', 50)
     

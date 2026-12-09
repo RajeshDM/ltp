@@ -580,6 +580,14 @@ def get_ploi_argument_parser():
              "predicates than any training domain.")
 
     parser.add_argument(
+        "--goal-regression",
+        action="store_true",
+        help="One step of grounded goal regression in every state graph: "
+             "applicable actions adding the only missing precondition of an "
+             "achiever of an open goal (schema bit + per-slot edge bit; "
+             "ploi/relaxed_plan.py). Keyed as 'gr'; caches get '_gr'.")
+
+    parser.add_argument(
         "--relaxed-plan",
         action="store_true",
         help="Add delete-relaxation information to every state graph, for any "
