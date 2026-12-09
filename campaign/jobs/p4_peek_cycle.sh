@@ -39,9 +39,9 @@ PY
   [ -n "$ep" ] || { echo "$CFG: no model directory"; continue; }
   done_f=logs/zs_progress/${CFG}_peek_queued.txt
   if grep -qx "$ep" "$done_f" 2>/dev/null; then echo "$CFG: e$ep already queued"; continue; fi
-  sbatch -p $PART -c 24 --mem=96G -t 2:00:00 -J gadar-p4peek -o logs/p4peek_%j.out \
+  sbatch -p $PART -c ${PEEK_CPUS:-24} --mem=${PEEK_MEM:-96G} -t 2:00:00 -J gadar-p4peek -o logs/p4peek_%j.out \
     campaign/jobs/p4_peek.sh "$CFG" "$ep" \
-  && SPLITS=easy,medium,hard sbatch -p $PART -c 24 --mem=96G -t 3:00:00 -J gadar-p4peek -o logs/p4peek_%j.out \
+  && SPLITS=easy,medium,hard sbatch -p $PART -c ${PEEK_CPUS:-24} --mem=${PEEK_MEM:-96G} -t 3:00:00 -J gadar-p4peek -o logs/p4peek_%j.out \
     campaign/jobs/p4_peek.sh "$CFG" "$ep" \
   && echo "$ep" >> "$done_f" && echo "$CFG: queued e$ep"
 done
