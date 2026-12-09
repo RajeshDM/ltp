@@ -1,0 +1,7 @@
+description: Relaxed-plan study (2026-12-09, user) - LOO GADAR + FF helpful actions and goal hAdd buckets (--relaxed-plan), held out miconic
+base: _protocol.yaml
+expid: dive_loo_jcrp_no_miconic
+domains: manyblocks_ipcc_big,gripper_ipcc,visitall_ipcc,grid_ipcc,logistics_ipcc,spanner_ipcc,rovers_ipcc
+featurization: joint_chain
+test_domains: miconic_ipcc@easy,miconic_ipcc@medium,miconic_ipcc@hard
+relaxed_plan: true

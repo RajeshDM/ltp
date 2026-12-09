@@ -1,0 +1,8 @@
+description: Relaxed-plan study (2026-12-09, user) - LOO GADAR + settled flag + FF helpful actions + goal hAdd buckets + one-step goal regression, held out miconic
+base: _protocol.yaml
+expid: dive_loo_all3_no_miconic
+domains: manyblocks_ipcc_big,gripper_ipcc,visitall_ipcc,grid_ipcc,logistics_ipcc,spanner_ipcc,rovers_ipcc
+featurization: joint_chain_settle
+test_domains: miconic_ipcc@easy,miconic_ipcc@medium,miconic_ipcc@hard
+relaxed_plan: true
+goal_regression: true
