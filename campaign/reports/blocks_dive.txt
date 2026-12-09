@@ -89,7 +89,11 @@ Blocks deep dive, 2026-12-07 (analysis; logs/blocks_dive/). Why every model is ~
    - held out Logistics: 0 at every snapshot (goal fraction <= 0.11);    plain 0 / 0 / 0
    - held out Blocks:    best Val-ID 44% (e50), Val-OOD 8%, easy 2%, medium/hard 0;
                          plain best Val-ID 20%, Val-OOD 4%, bands 0
-   - Gripper, Visitall: sweeps running.
+   - held out Gripper:   Val-ID up to 30% (e300; plain best 2%), Val-OOD and
+                         all bands 0 (goal fraction up to 0.48 vs plain 0.13)
+   - held out Visitall:  WORSE. e100 (plain's selected epoch) 72 / 12 / 0 on
+                         easy/medium/hard vs plain 98 / 76 / 48; best snapshot
+                         e400 98 / 80 / 10.
    => The closure bit does not create zero-shot transfer where there was none.
       It helps Blocks only IN-DOMAIN. Not adopted (user's concern: it would have
       to enter every rung, and its 'settled = leave alone' bias is unsafe in
