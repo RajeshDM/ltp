@@ -1,0 +1,10 @@
+description: plan/graph fill for manyblocks_xl with the full relaxed-plan arm (settled flag + relaxed plan + goal regression; no training)
+base: _protocol.yaml
+expid: p4_collect_manyblocks_all3
+domains: manyblocks_xl
+featurization: joint_chain_settle
+test_domains: manyblocks_xl@val_ood
+max_pred_arity: 3
+max_action_arity: 6
+relaxed_plan: true
+goal_regression: true

@@ -1,0 +1,11 @@
+description: full relaxed-plan arm (settled flag + relaxed plan + goal regression, 2026-12-09, user), gripper held out, BIGGER data (training + test bands of the 7 training domains; 75% of states; training sidecars 123 GB, Miconic fold measured 160 GB RSS on 117 GB -> ~168 GB; share A40, 200 GB; never an in-domain number)
+base: _protocol.yaml
+expid: p4_loo_all3big_no_gripper
+domains: manyblocks_xl,logistics_xl,spanner_xl,visitall_xl,grid_xl,miconic_xl,rovers_xl
+featurization: joint_chain_settle
+test_domains: gripper_ipcc@easy,gripper_ipcc@medium,gripper_ipcc@hard
+epochs: 200
+checkpoint_every: 20
+train_state_fraction: 0.75
+relaxed_plan: true
+goal_regression: true

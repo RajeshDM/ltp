@@ -7,7 +7,8 @@
 # Appends its [collect] line to campaign/reports/p4_collect/<x>.txt.
 set -u
 cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/../..}" || exit 1
-source /nfs/hpc/share/mangannr/anaconda3/etc/profile.d/conda.sh && conda activate di_ltp_1
+# conda as in p4_train.sh (account 2: CAMPAIGN_ENV, CONDA_SH, PYTHONPATH from the submitter)
+source "${CONDA_SH:-/nfs/hpc/share/mangannr/anaconda3/etc/profile.d/conda.sh}" && conda activate "${CAMPAIGN_ENV:-di_ltp_1}"
 [ -n "${SLURM_JOB_ID:-}" ] || { echo "refusing outside SLURM"; exit 1; }
 grep -q "release 9" /etc/redhat-release || { echo "refusing on $(hostname): not el9 (FD does not run)"; exit 1; }
 X=${1:?short domain name, e.g. gripper}
