@@ -19,7 +19,11 @@ export GABAR_CONSTRAINED_DECODE=1 GABAR_BATCH_EVAL=1
 # relaxed-plan configs refuse to run otherwise (pyperplan ties follow hash order)
 grep -qE "^relaxed_plan: *true" configs/$CFG.yaml && export PYTHONHASHSEED=0
 mkdir -p logs/zs_progress
-export GABAR_GOAL_PROGRESS=logs/zs_progress/${CFG}_peek.jsonl
+# PEEK_SEED: a non-default seed's models (--seed; files get _s<seed>); PEEK_TAG:
+# the file/expid tag (default peek; all3_final.sh uses final)
+SFX=""; SEEDARG=""; [ -n "${PEEK_SEED:-}" ] && { SFX="_s$PEEK_SEED"; SEEDARG="--seed $PEEK_SEED"; }
+TAG=${CFG}${SFX}_${PEEK_TAG:-peek}
+export GABAR_GOAL_PROGRESS=logs/zs_progress/${TAG}.jsonl
 # Sharded (CLAUDE.md hazard 16): SHARDS concurrent processes, ~3 cores each,
 # no rollout workers - the forward pass dominates long rollouts on CPU.
 cores=$(python -c "import os;print(len(os.sched_getaffinity(0)))")
@@ -29,10 +33,10 @@ stamp=$(date +%Y%m%d_%H%M); start=$(date +%s)
 i=0; while read s k; do i=$((i+1))
   python main.py --config configs/$CFG.yaml --mode test --device cpu \
     --test-model-metrics periodic --test-epochs "$EPOCHS" --num-models-to-test $n \
-    --starting-test-number $s --num-test-problems $k \
-    --test-domains "$(echo ${SPLITS:-val_id,val_ood} | tr ',' '\n' | sed "s/^/${env}@/" | paste -sd,)" --expid ${CFG}_peek \
-    > logs/zs_progress/${CFG}_peek_${stamp}_s$i.log 2>&1 &
+    --starting-test-number $s --num-test-problems $k $SEEDARG \
+    --test-domains "$(echo ${SPLITS:-val_id,val_ood} | tr ',' '\n' | sed "s/^/${env}@/" | paste -sd,)" --expid ${TAG} \
+    > logs/zs_progress/${TAG}_${stamp}_s$i.log 2>&1 &
 done < <(python tools/shard_plan.py $N $SHARDS)
 wait
 echo "done ($CFG epochs $EPOCHS on $env, $SHARDS shards, $(( $(date +%s) - start )) s)"
-grep -l "Traceback" logs/zs_progress/${CFG}_peek_${stamp}_s*.log 2>/dev/null | head -3
+grep -l "Traceback" logs/zs_progress/${TAG}_${stamp}_s*.log 2>/dev/null | head -3

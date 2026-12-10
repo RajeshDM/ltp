@@ -75,14 +75,17 @@ def choose(cov, domains, loss=None):
     return tied[0], best
 
 
+LOG_OVERRIDE = None   # --log: a training log outside logs/<cfg>_mode_train*.log
+
+
 def domain_val_losses(root, cfg_name, domains, every=50):
     """{epoch: {domain: mean Val-OOD loss}} at snapshot epochs (multiples of
     `every`, > 0) from the config's newest training log: the `v` value of each
     domain on the `domain:` line printed after every `Epoch N/M loss:` line
     (teacher-forced cross-entropy on the expert path of the <dom>_val_ood
     problems, averaged per state)."""
-    logs = sorted(glob.glob(os.path.join(root, "logs", f"{cfg_name}_mode_train*.log")),
-                  key=os.path.getmtime)
+    logs = [LOG_OVERRIDE] if LOG_OVERRIDE else sorted(
+        glob.glob(os.path.join(root, "logs", f"{cfg_name}_mode_train*.log")), key=os.path.getmtime)
     out, epoch = {}, None
     if not logs:
         return out
@@ -144,8 +147,8 @@ def val_losses(root, cfg_name):
     """{epoch: Val-OOD loss} from the config's newest training log (the 'val'
     entry of each `Epoch N/M loss: {...}` line; with --val-protocol split it is
     the loss on the <dom>_val_ood problems, summed over batches)."""
-    logs = sorted(glob.glob(os.path.join(root, "logs", f"{cfg_name}_mode_train*.log")),
-                  key=os.path.getmtime)
+    logs = [LOG_OVERRIDE] if LOG_OVERRIDE else sorted(
+        glob.glob(os.path.join(root, "logs", f"{cfg_name}_mode_train*.log")), key=os.path.getmtime)
     out = {}
     if logs:
         with open(logs[-1], errors="replace") as f:
@@ -173,9 +176,13 @@ def main():
     ap.add_argument("--tiebreak", choices=["loss", "earliest"], default="earliest",
                     help="among snapshots with equal best coverage: lowest Val-OOD loss, "
                          "or earliest epoch")
+    ap.add_argument("--log", default="", help="read this training log instead of "
+                    "logs/<cfg>_mode_train*.log (e.g. logs/blocks_dive/train_all3_grid_s11.log)")
     ap.add_argument("--min-epochs", type=int, default=10,
                     help="snapshots that must have a number on every domain")
     args = ap.parse_args()
+    global LOG_OVERRIDE
+    LOG_OVERRIDE = args.log or None
     cfg = read_config(args.config)
     doms = train_domains(cfg)
     if args.val_domains:
