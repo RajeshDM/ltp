@@ -53,7 +53,10 @@ def _train(tag):
 
 def _results(paths):
     """{epoch: {split: [n, solved]}} from GABAR_GOAL_PROGRESS jsonl files."""
-    agg = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0]))
+    # [n, solved within 500 steps, solved at all, any rollout ran past 500]. Since
+    # 2026-12-10 the all3 configs run to 1000 steps; their first 500 are identical
+    # to a 500-step run, so the primary number stays the 500-step one.
+    agg = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0, 0, 0]))
     for p in paths:
         if not p or not os.path.exists(p):
             continue
@@ -69,9 +72,18 @@ def _results(paths):
             if sp is None:
                 continue
             c = agg[r["epoch"]][sp]
+            ok, steps = bool(r.get("success")), r.get("steps", 0)
             c[0] += 1
-            c[1] += bool(r.get("success"))
-    return {e: {s: round(100 * v[1] / v[0]) for s, v in d.items() if v[0]} for e, d in agg.items()}
+            c[1] += ok and steps <= 500
+            c[2] += ok
+            c[3] = c[3] or steps > 501
+    out = {}
+    for e, d in agg.items():
+        out[e] = {s: round(100 * v[1] / v[0]) for s, v in d.items() if v[0]}
+        long = {s: round(100 * v[2] / v[0]) for s, v in d.items() if v[0] and v[3]}
+        if long:
+            out[e]["cap1000"] = long
+    return out
 
 
 def _best(res, keys=("easy", "medium", "hard")):
@@ -131,7 +143,9 @@ def study_data():
 def _fmt(r):
     if not r:
         return "-"
-    return f"e{r['epoch']}: " + " ".join(f"{s}={r[s]}" for s in SPLITS if s in r)
+    c = r.get("cap1000", {})
+    return f"e{r['epoch']}: " + " ".join(f"{s}={r[s]}" + (f"({c[s]}@1k)" if s in c else "")
+                                         for s in SPLITS if s in r)
 
 
 if __name__ == "__main__":
