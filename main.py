@@ -1683,13 +1683,16 @@ if __name__ == "__main__":
                     cheating=_cheat_cols)
             elif is_zero_shot:
                 test_md = dict(graph_metadata)
+                test_md['allow_unknown_symbols'] = True
+            else:
+                test_md = graph_metadata
+            # after the chain above (2026-12-09: inserted inside it, these lines
+            # re-attached its `else`, so lifted evals without --goal-regression
+            # used the TRAINING metadata and union zero-shot lost allow_unknown)
             if _relaxed_plan.ENABLED and _feat in (('structural',) + tuple(_LIFTED_MODES)):
                 _relaxed_plan.add_rp_columns(test_md)
             if _relaxed_plan.GR_ENABLED and _feat in (('structural',) + tuple(_LIFTED_MODES)):
                 _relaxed_plan.add_gr_columns(test_md)
-                test_md['allow_unknown_symbols'] = True
-            else:
-                test_md = graph_metadata
 
             test_hypers = {**testing_hyperparameters, 'domain_name': display_name}
             config = PlannerConfig(
