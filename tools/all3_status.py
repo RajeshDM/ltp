@@ -98,7 +98,9 @@ def study_data():
                          "best": _best(res), "plain": PLAIN[d], "n_snapshots": len(res)})
     for d in FOLDS:
         tag = f"sd_all3_{d}"
-        res = _results([os.path.join(DIVE, f"eval_{tag}.jsonl"), os.path.join(ACCT2, f"eval_{tag}.jsonl")])
+        files = [os.path.join(DIVE, f"eval_{tag}.jsonl"), os.path.join(ACCT2, f"eval_{tag}.jsonl")]
+        v2 = [f.replace(".jsonl", "_v2.jsonl") for f in files]   # Gripper: single-robot bands (2026-12-09)
+        res = _results(v2 if d == "gripper" else files)
         last = max(res) if res else None
         rows.append({"kind": "single-domain", "domain": d, "seed": 10, "train": _train(tag),
                      "latest": ({"epoch": last, **res[last]} if last is not None else None),
