@@ -362,7 +362,21 @@ tools/all3_status.py               the full-representation study (2026-12-09:
                                    dashboard by campaign_dashboard.py (the
                                    'study' table). tools/all3_sync.sh copies
                                    account 2's logs + result jsonl (traces
-                                   stripped) to logs/blocks_dive/acct2/ first
+                                   stripped) to logs/blocks_dive/acct2/ first.
+                                   The all3 configs test with a 1000-STEP cap
+                                   (2026-12-10): a rollout's first 500 steps are
+                                   identical to a 500-step run (209/210 problems
+                                   same outcome and length), so all3_status
+                                   reports success within 500 steps as the
+                                   number and the 1000-step one beside it.
+                                   One record per (snapshot, problem); band
+                                   records of a since-rebuilt band are dropped.
+                                   campaign/jobs/all3_final.sh (afterany on each
+                                   fold's training job) evaluates only the final
+                                   snapshot and the loss rule's pick
+                                   (select_checkpoint --log <training log>) via
+                                   p4_peek.sh PEEK_TAG=final [PEEK_SEED=11] ->
+                                   logs/zs_progress/<cfg>[_s11]_final.jsonl
 campaign/jobs/zs_progress.sh       zero-shot failure analysis per LOO fold:
                                    all snapshots on the held-out domain's
                                    @val_id/@val_ood + the selected one on its

@@ -9,6 +9,7 @@ logs/blocks_dive/acct2/ by tools/all3_sync.sh (traces stripped).
 """
 import collections
 import json
+import sys
 import os
 import re
 
@@ -51,12 +52,35 @@ def _train(tag):
             "log_age_min": round(age)}
 
 
+_BANDS = None
+
+
+def _current_band_files():
+    """{'<dir>_test_<band>': {problem files}} from campaign/reports/splits_manifest.json."""
+    global _BANDS
+    if _BANDS is None:
+        _BANDS = {}
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            from build_splits import SPLITS as _SP
+            man = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
+                                              "campaign", "reports", "splits_manifest.json")))
+            for dom, splits in man.items():
+                for band in ("easy", "medium", "hard"):
+                    if dom in _SP and band in splits:
+                        _BANDS[f"{_SP[dom]['dir']}_test_{band}"] = {r["file"] for r in splits[band]}
+        except (OSError, ValueError, ImportError):
+            pass
+    return _BANDS
+
+
 def _results(paths):
     """{epoch: {split: [n, solved]}} from GABAR_GOAL_PROGRESS jsonl files."""
     # [n, solved within 500 steps, solved at all, any rollout ran past 500]. Since
     # 2026-12-10 the all3 configs run to 1000 steps; their first 500 are identical
     # to a 500-step run, so the primary number stays the 500-step one.
     agg = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0, 0, 0]))
+    recs = {}   # one record per (snapshot, problem): peeks, finals and requeued jobs overlap
     for p in paths:
         if not p or not os.path.exists(p):
             continue
@@ -67,16 +91,21 @@ def _results(paths):
                 r = json.loads(line)
             except ValueError:
                 continue
-            head = r.get("fname", "").split("/")[0]
-            sp = next((s for s in SPLITS if head.endswith(s)), None)
-            if sp is None:
-                continue
-            c = agg[r["epoch"]][sp]
-            ok, steps = bool(r.get("success")), r.get("steps", 0)
-            c[0] += 1
-            c[1] += ok and steps <= 500
-            c[2] += ok
-            c[3] = c[3] or steps > 501
+            recs[(r.get("epoch"), r.get("fname"))] = r
+    current = _current_band_files()
+    for r in recs.values():
+        head, _, fn = r.get("fname", "").partition("/")
+        sp = next((s for s in SPLITS if head.endswith(s)), None)
+        if sp is None:
+            continue
+        if head in current and fn.rsplit(".pddl", 1)[0] + ".pddl" not in current[head]:
+            continue   # a band since rebuilt (Gripper, 2026-12-09): not the current problem set
+        c = agg[r["epoch"]][sp]
+        ok, steps = bool(r.get("success")), r.get("steps", 0)
+        c[0] += 1
+        c[1] += ok and steps <= 500
+        c[2] += ok
+        c[3] = c[3] or steps > 501
     out = {}
     for e, d in agg.items():
         out[e] = {s: round(100 * v[1] / v[0]) for s, v in d.items() if v[0]}
@@ -101,8 +130,10 @@ def study_data():
         for seed, sfx in ((10, ""), (11, "_s11")):
             tag = f"all3_{d}{sfx}"
             sweep = [os.path.join(DIVE, f"zs_{tag}.jsonl"), os.path.join(ACCT2, f"zs_{tag}.jsonl")]
-            peek = ([os.path.join(ZSP, f"dive_loo_all3_no_{d}_peek.jsonl"),
-                     os.path.join(ACCT2, f"dive_loo_all3_no_{d}_peek.jsonl")] if seed == 10 else [])
+            # hourly peeks (seed 10) and the post-training candidates (all3_final.sh)
+            files = ([f"dive_loo_all3_no_{d}_peek.jsonl"] if seed == 10 else []) + \
+                [f"dive_loo_all3_no_{d}{sfx}_final.jsonl"]
+            peek = [os.path.join(b, f) for f in files for b in (ZSP, ACCT2)]
             res = _results(sweep + peek)
             last = max(res) if res else None
             rows.append({"kind": "held-out", "domain": d, "seed": seed, "train": _train(tag),
