@@ -3,7 +3,7 @@
 # its NEWEST snapshot on the held-out domain (Val-ID/Val-OOD and the test
 # bands, via p4_peek.sh) unless that epoch was already queued; then queue
 # itself again. Interim numbers only - no selection (C1).
-# Stops at UNTIL (default 2026-12-10T00:00) or when campaign/STOP_PEEK exists.
+# Stops at UNTIL (default 2026-12-14T00:00) or when campaign/STOP_PEEK exists.
 # Per account, for the folds whose models live there:
 #   sbatch -p share -c 1 --mem=2G -t 0:10:00 -J gadar-p4peekcycle -o logs/p4peekcycle_%j.out \
 #     campaign/jobs/p4_peek_cycle.sh p4_loo_jcbig_no_grid p4_loo_jcbig_no_logistics
@@ -16,7 +16,7 @@ source "$CONDA_SH" && conda activate "${CAMPAIGN_ENV:-di_ltp_1}"
 # 30+ min on 2026-12-07; dgx2 started them at once (per-user cap 100 CPUs).
 PART=${PART:-dgx2}
 RQ=""; [ "$PART" = preempt ] && RQ="--requeue"   # preempted peeks rerun
-INTERVAL=${INTERVAL:-2hours}; UNTIL=${UNTIL:-2026-12-10T00:00}
+INTERVAL=${INTERVAL:-2hours}; UNTIL=${UNTIL:-2026-12-14T00:00}
 [ -e campaign/STOP_PEEK ] && { echo "STOP_PEEK present, not continuing"; exit 0; }
 [ "$(date +%Y-%m-%dT%H:%M)" \> "$UNTIL" ] && { echo "past $UNTIL, not continuing"; exit 0; }
 mkdir -p logs/zs_progress
@@ -39,7 +39,7 @@ for d in glob.glob("models/MULTI-*"):
     if names != doms or seed_tag not in os.path.basename(d): continue
     # only the 'periodic' snapshots (every checkpoint_every epochs) are testable
     eps = [e for f in os.listdir(d) for m in [re.match(r"model_e(\d+)", f)] if m
-           for e in [int(m.group(1))] if e % int(cfg.get("checkpoint_every", 10)) == 0]
+           for e in [int(m.group(1))] if e > 0 and e % int(cfg.get("checkpoint_every", 10)) == 0]
     if eps and (best is None or os.path.getmtime(d) > best[0]): best = (os.path.getmtime(d), max(eps))
 print(best[1] if best else "")
 PY

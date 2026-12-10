@@ -947,10 +947,15 @@ if __name__ == "__main__":
 
     #if 'globals' in train_graphs_input[0]:
     #    args.num_global_features = train_graphs_input[0]['globals'][0].shape[-1]
+    _nf_before = graph_metadata.get('num_node_features')
     if _relaxed_plan.ENABLED:
         _relaxed_plan.add_rp_columns(graph_metadata)   # test-only startup builds no graph
     if _relaxed_plan.GR_ENABLED:
         _relaxed_plan.add_gr_columns(graph_metadata)
+    # The globals row is node-width; a test-only startup copied the width
+    # before these columns existed (training reads it from real graphs).
+    if graph_metadata.get('num_global_features') == _nf_before:
+        graph_metadata['num_global_features'] = graph_metadata['num_node_features']
     args.num_node_features_object = graph_metadata['num_node_features']
     args.num_edge_features_object = graph_metadata['num_edge_features']
     args.num_node_features = args.num_node_features_object
