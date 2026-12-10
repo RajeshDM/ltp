@@ -15,6 +15,7 @@ source "$CONDA_SH" && conda activate "${CAMPAIGN_ENV:-di_ltp_1}"
 # PART: share's partition-wide CPU cap (1350, all users) left peeks pending
 # 30+ min on 2026-12-07; dgx2 started them at once (per-user cap 100 CPUs).
 PART=${PART:-dgx2}
+RQ=""; [ "$PART" = preempt ] && RQ="--requeue"   # preempted peeks rerun
 INTERVAL=${INTERVAL:-2hours}; UNTIL=${UNTIL:-2026-12-10T00:00}
 [ -e campaign/STOP_PEEK ] && { echo "STOP_PEEK present, not continuing"; exit 0; }
 [ "$(date +%Y-%m-%dT%H:%M)" \> "$UNTIL" ] && { echo "past $UNTIL, not continuing"; exit 0; }
@@ -46,9 +47,9 @@ PY
   [ -n "$ep" ] || { echo "$CFG: no model directory"; continue; }
   done_f=logs/zs_progress/${CFG}_peek_queued.txt
   if grep -qx "$ep" "$done_f" 2>/dev/null; then echo "$CFG: e$ep already queued"; continue; fi
-  sbatch -p $PART -c ${PEEK_CPUS:-24} --mem=${PEEK_MEM:-96G} -t 2:00:00 -J gadar-p4peek -o logs/p4peek_%j.out \
+  sbatch $RQ -p $PART -c ${PEEK_CPUS:-24} --mem=${PEEK_MEM:-96G} -t 2:00:00 -J gadar-p4peek -o logs/p4peek_%j.out \
     campaign/jobs/p4_peek.sh "$CFG" "$ep" \
-  && SPLITS=easy,medium,hard sbatch -p $PART -c ${PEEK_CPUS:-24} --mem=${PEEK_MEM:-96G} -t 3:00:00 -J gadar-p4peek -o logs/p4peek_%j.out \
+  && SPLITS=easy,medium,hard sbatch $RQ -p $PART -c ${PEEK_CPUS:-24} --mem=${PEEK_MEM:-96G} -t 3:00:00 -J gadar-p4peek -o logs/p4peek_%j.out \
     campaign/jobs/p4_peek.sh "$CFG" "$ep" \
   && echo "$ep" >> "$done_f" && echo "$CFG: queued e$ep"
 done
