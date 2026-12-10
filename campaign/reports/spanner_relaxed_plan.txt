@@ -1,0 +1,24 @@
+Held-out Spanner and the relaxed-plan features (2026-12-10, analysis; C1/C5)
+
+Held-out Spanner, easy/medium/hard % (500 steps):
+  union (selected e150)                      100/100/100
+  plain GADAR joint_chain (selected e100)      2/0/0   (Val-OOD 0..72% across snapshots: unstable)
+  full representation (settle+rp+gr), seed 10  0/0/0 at every snapshot e50..e450, Val-ID 0 too
+  helpful-action rule (no learning)            0/0/0
+
+Why the full representation fails: every held-out rollout since e300 (1000/1000)
+ends early (median 11 steps, 8% of goals) in a state with no applicable action.
+Replaying the 1000-step traces (logs/blocks_dive/helpful_agree.py, e200, 12
+problems per band): the executed action is FF-helpful at 100% of steps, always
+the top proposal. Example (easy, 12 nuts): walk, walk, pickup_spanner, walk x4,
+tighten_nut at the gate -> 1/12 nuts, dead end. The delete relaxation never
+consumes a spanner (useable is deleted by tighten_nut) and ignores one-way
+links, so the relaxed plan picks up ONE spanner and heads for the gate. The
+zero-shot policy learned from seven other domains that helpful actions are
+nearly always right (held-out Miconic agreement 74-87%) and follows them into a
+dead end. In-domain (single-domain Spanner, full representation) it is 100/100/100:
+with Spanner data the model learns to override the bit.
+
+Union's 100%: Spanner shares only the predicate `at` with the training domains,
+so this is not name transfer; likely a structural bias (prefer pickup over walk
+when both apply) that suffices in Spanner. Not verified.
