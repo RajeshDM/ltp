@@ -16,6 +16,8 @@ CFG=${1:?config}; EPOCHS=${2:?comma-separated epochs}
 n=$(echo "$EPOCHS" | tr ',' '\n' | wc -l)
 env=$(python tools/zeroshot_domains.py configs/$CFG.yaml | cut -d, -f1 | cut -d@ -f1)
 export GABAR_CONSTRAINED_DECODE=1 GABAR_BATCH_EVAL=1
+# relaxed-plan configs refuse to run otherwise (pyperplan ties follow hash order)
+grep -qE "^relaxed_plan: *true" configs/$CFG.yaml && export PYTHONHASHSEED=0
 mkdir -p logs/zs_progress
 export GABAR_GOAL_PROGRESS=logs/zs_progress/${CFG}_peek.jsonl
 # Sharded (CLAUDE.md hazard 16): SHARDS concurrent processes, ~3 cores each,
