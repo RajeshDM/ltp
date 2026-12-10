@@ -410,7 +410,20 @@ tools/install_splits.py            the 2026-11 evaluation protocol's splits:
                                    records every file in
                                    campaign/reports/splits_manifest.json.
                                    main.py reads a split as `<dom>@<split>`
-                                   (ploi.test_utils.split_env_suffix)
+                                   (ploi.test_utils.split_env_suffix).
+                                   Gripper candidates must have ONE robot
+                                   (2026-12-09, user): the pool's 5-13-robot
+                                   problems were 12/50 easy and 25/50 medium,
+                                   so the bands measured agent count (1-robot
+                                   100%, multi-robot ~0% for every model).
+                                   tools/rebuild_gripper_bands.py generated
+                                   the replacements (run the generator on
+                                   cn-e03: it fails silently on some share
+                                   nodes, and LAMA does not run on cn-a22);
+                                   the old folders are *.old_<stamp>.
+                                   campaign/jobs/regripper.sh re-tests a p2
+                                   config's selected epoch on the new bands
+                                   into its _final dir
 tools/install_ext_domains.py       the six IPC-2023 learning-track domains we
                                    lack (childsnack, ferry, floortile,
                                    satellite, sokoban, transport) as EXTRA

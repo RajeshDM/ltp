@@ -66,6 +66,10 @@ def object_counts(path):
     return counts
 
 
+def robot_count(path):
+    return object_counts(path).get("robot", 0)
+
+
 def spanner_solvable(path):
     c = object_counts(path)
     return c["spanner"] >= c["nut"] > 0
@@ -83,6 +87,10 @@ def select(domain, split, cand_dir, count):
         # The original GABAR Spanner test set has 8 problems with 13 spanners
         # for 14 nuts, unsolvable by any policy (found 2026-11-28).
         files = [f for f in files if spanner_solvable(os.path.join(cand_dir, f))]
+    if domain == "gripper":
+        # one robot, like every training problem (2026-12-09, user): the
+        # complex_traning_data pool has 5-13 robots (tools/rebuild_gripper_bands.py)
+        files = [f for f in files if robot_count(os.path.join(cand_dir, f)) == 1]
     sized = [(size_of(domain, os.path.join(cand_dir, f)), f) for f in files]
     existing = {sf for sf in sized if not sf[1].startswith("pool_") and sf[1] in _existing_names(domain)}
     # Round-robin over sizes so the band is covered evenly; within a size,
