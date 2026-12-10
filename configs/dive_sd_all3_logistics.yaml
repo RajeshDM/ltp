@@ -6,3 +6,5 @@ featurization: joint_chain_settle
 test_domains: logistics_ipcc@easy,logistics_ipcc@medium,logistics_ipcc@hard
 relaxed_plan: true
 goal_regression: true
+# 1000-step cap (2026-12-10): the first 500 steps are identical, so the 500-step result is recovered from the same run (steps <= 500)
+max_plan_length: 1000
