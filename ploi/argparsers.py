@@ -587,6 +587,12 @@ def get_ploi_argument_parser():
              "gr_schema_enables) stay zero, in training (zeroed per batch) and at "
              "test (not written). Widths and caches unchanged. Keyed as 'rpe'.")
     parser.add_argument(
+        "--rp-dropout-nodes",
+        action="store_true",
+        help="With --rp-dropout: on the dropped graphs also hide the schema-node "
+             "bits (rp_schema_helpful, gr_schema_enables), i.e. all FF information "
+             "of that graph. Keyed as 'rpdn'.")
+    parser.add_argument(
         "--rp-dropout",
         type=float, default=0.0,
         help="Training only: per batch, hide the rp_helpful / gr_enables edge bits "

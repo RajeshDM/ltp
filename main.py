@@ -964,7 +964,9 @@ if __name__ == "__main__":
             'node_cols': ([_nfi[c] for c in ('rp_schema_helpful', 'gr_schema_enables') if c in _nfi]
                           if args.rp_edges_only else []),
             'edge_cols': [_efi[c] for c in ('rp_helpful', 'gr_enables') if c in _efi],
-            'p': float(args.rp_dropout or 0.0)}
+            'p': float(args.rp_dropout or 0.0),
+            'drop_node_cols': ([_nfi[c] for c in ('rp_schema_helpful', 'gr_schema_enables') if c in _nfi]
+                               if getattr(args, 'rp_dropout_nodes', False) else [])}
         if args.rp_edges_only:
             graph_metadata['rp_edges_only'] = True
         print(f"[rp] training hook {_te.RP_TRAIN_HOOK}")
@@ -1364,6 +1366,7 @@ if __name__ == "__main__":
             # graphs (2026-12-10). Defaulted away at 0.
             'rpe' : int(bool(getattr(args, 'rp_edges_only', False))),
             'rpd' : float(getattr(args, 'rp_dropout', 0.0) or 0.0),
+            'rpdn' : int(bool(getattr(args, 'rp_dropout_nodes', False))),
             'fx' : (_featurizer_version(
                         action_space, lifted=args.featurization in _LIFTED_MODES)
                     if (args.featurization == 'structural'
@@ -1378,7 +1381,7 @@ if __name__ == "__main__":
         if os.environ.get("GABAR_LEGACY_CKPT_KEY", "") == "1":
             for _legacy_drop in ('feat', 'nf', 'ef', 'l2', 'rs', 'gru', 'bs',
                                  'pw', 'gam', 'aug', 'amp', 'all', 'kp', 'ka',
-                                 'tp', 'fx', 'vp', 'sf', 'rp', 'gr', 'rpe', 'rpd'):
+                                 'tp', 'fx', 'vp', 'sf', 'rp', 'gr', 'rpe', 'rpd', 'rpdn'):
                 training_hyperparameters.pop(_legacy_drop, None)
             print("GABAR_LEGACY_CKPT_KEY=1: using the pre-featurization "
                   "checkpoint key (old model directories)")
@@ -1409,6 +1412,7 @@ if __name__ == "__main__":
             'gr' : 0,
             'rpe' : 0,
             'rpd' : 0.0,
+            'rpdn' : 0,
         }
         _assert_key_covers_variation(args, training_hyperparameters)
 

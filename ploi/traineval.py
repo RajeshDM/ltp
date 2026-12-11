@@ -483,6 +483,9 @@ def _apply_rp_hook(batch_data, train):
         keep = (torch.rand(n_graphs, device=node_graph.device) >= h['p']).to(store.edge_attr.dtype)
         keep_e = keep[node_graph[store.edge_index[0]]]
         store.edge_attr[:, h['edge_cols']] = store.edge_attr[:, h['edge_cols']] * keep_e[:, None]
+        if h.get('drop_node_cols'):
+            x = batch_data['node'].x
+            x[:, h['drop_node_cols']] = x[:, h['drop_node_cols']] * keep[node_graph].to(x.dtype)[:, None]
 
 
 def train_model_graphnetwork_ltp_batch_allows_both(model, datasets,
