@@ -17,3 +17,10 @@ no consistent preference between "pick" and "drop" in a room, so it oscillates; 
 monitor breaks the exact loops at the cost of many wasted steps. Same family as Blocks
 (goals built, then undone): the zero-shot policy does not treat achieved goal atoms as
 something to keep.
+
+The settled flag IS used: in rooms holding both delivered and undelivered balls (5270
+picks), the policy picks a delivered one 19% of the time vs 49% at random. The dominant
+waste (57% of drops back where the ball was picked) involves undelivered balls, which
+neither the settled flag nor a "deletes an achieved goal" bit addresses. The goal-protect
+runs (--goal-protect, dive_loo_all3g_*) were launched 2026-12-11 08:45 and cancelled at
+09:00 for that reason; the flag stays in the code, keyed 'gp', off by default.
