@@ -524,6 +524,11 @@ if __name__ == "__main__":
     # Apply run-mode overrides (toy/sweep/spot) before anything else
     from ploi.run_modes import apply_run_mode
     apply_run_mode(args)
+    # Resume-after-preemption alone, without the rest of --run-mode spot (which
+    # also turns on AMP and early stopping): save the full training state every
+    # epoch to get_spot_checkpoint_path (+ GABAR_SPOT_TAG) and resume from it.
+    if os.environ.get("GABAR_SPOT_RESUME") == "1":
+        args.spot_resume = True
 
     # Seed RNG
     set_seed(args)
