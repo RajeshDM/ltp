@@ -587,6 +587,12 @@ def get_ploi_argument_parser():
              "gr_schema_enables) stay zero, in training (zeroed per batch) and at "
              "test (not written). Widths and caches unchanged. Keyed as 'rpe'.")
     parser.add_argument(
+        "--goal-protect",
+        action="store_true",
+        help="Per-slot edge bit gp_deletes_goal on the applicable groundings that "
+             "delete a goal atom true in the state (undo an achieved goal). Keyed "
+             "as 'gp'; caches get '_gp'.")
+    parser.add_argument(
         "--rp-dropout-nodes",
         action="store_true",
         help="With --rp-dropout: on the dropped graphs also hide the schema-node "

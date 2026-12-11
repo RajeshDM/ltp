@@ -1,0 +1,12 @@
+description: Full representation plus a per-slot bit on groundings that undo an achieved goal atom (2026-12-11 goal-protect), rovers held out
+base: _protocol.yaml
+expid: dive_loo_all3g_no_rovers
+domains: manyblocks_ipcc_big,gripper_ipcc,miconic_ipcc,visitall_ipcc,grid_ipcc,logistics_ipcc,spanner_ipcc
+featurization: joint_chain_settle
+test_domains: rovers_ipcc@easy,rovers_ipcc@medium,rovers_ipcc@hard
+max_action_arity: 6
+relaxed_plan: true
+goal_regression: true
+# 1000-step cap (2026-12-10): the first 500 steps are identical, so the 500-step result is recovered from the same run (steps <= 500)
+max_plan_length: 1000
+goal_protect: true

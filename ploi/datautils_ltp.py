@@ -259,6 +259,8 @@ def _state_to_graph_ltp(state,action_space=None,all_groundings=None,
         _rpm.add_rp_columns(graph_metadata)
     if _rpm.GR_ENABLED and not graph_metadata.get('goal_regression'):
         _rpm.add_gr_columns(graph_metadata)
+    if _rpm.GP_ENABLED and not graph_metadata.get('goal_protect'):
+        _rpm.add_gp_columns(graph_metadata)
     _node_feature_to_index = graph_metadata['node_feature_to_index']
     _edge_feature_to_index = graph_metadata['edge_feature_to_index']
     _num_node_features = graph_metadata['num_node_features']
@@ -481,6 +483,34 @@ def _state_to_graph_ltp(state,action_space=None,all_groundings=None,
         _rp_slots = {(h[0], pos, o) for h in _helpful for pos, o in enumerate(h[1:])}
         _rp_col = _edge_feature_to_index['rp_helpful']
 
+    # --goal-protect: slots of the applicable groundings that delete a goal
+    # atom true in this state (ploi/relaxed_plan.py GP_*).
+    _gp_slots = None
+    if graph_metadata.get('goal_protect'):
+        from ploi.structural import op_literals as _op_literals
+        from ploi.lifted_layer import _positive_predicate as _pos_pred
+        _sat_goals = {(g.predicate.name, tuple(g.variables))
+                      for g in _sorted_goal if g in state.literals}
+        _gp_slots = set()
+        if _sat_goals:
+            for _gnd in (all_groundings or []):
+                try:
+                    _op = action_space[_gnd.predicate]
+                except (KeyError, TypeError):
+                    continue
+                _bind = dict(zip(list(getattr(_op, "params", [])), _gnd.variables))
+                for _lit in _op_literals(getattr(_op, "effects", None)):
+                    if not getattr(_lit, "is_anti", False):
+                        continue
+                    _key = (_pos_pred(_lit).name,
+                            tuple(_bind.get(v, v) for v in getattr(_lit, "variables", [])))
+                    if _key in _sat_goals:
+                        _sch = str(_gnd.predicate.name).lower()
+                        _gp_slots.update((_sch, _p, str(_o).split(':')[0].lower())
+                                         for _p, _o in enumerate(_gnd.variables))
+                        break
+        _gp_col = _edge_feature_to_index['gp_deletes_goal']
+
     all_edge_features_stack = [_EdgeSlice(_num_edge_features)
                                for _ in range(max_action_arity)]
     all_edge_features = all_edge_features_stack[0]
@@ -583,6 +613,12 @@ def _state_to_graph_ltp(state,action_space=None,all_groundings=None,
                     _oi = objects_to_node[object]
                     all_edge_features_stack[position][action_index, _oi, _gr_col] = 1
                     all_edge_features_stack[position][_oi, action_index, _gr_col] = 1
+                if _gp_slots and (
+                        str(action.name).lower(), position,
+                        str(object).split(':')[0].lower()) in _gp_slots:
+                    _oi = objects_to_node[object]
+                    all_edge_features_stack[position][action_index, _oi, _gp_col] = 1
+                    all_edge_features_stack[position][_oi, action_index, _gp_col] = 1
 
     # Grounded effect edges ('eff' component, #6): each applicable
     # grounding's add effects hitting an unsatisfied goal atom / delete
@@ -1977,6 +2013,8 @@ def process_pddl_to_graphs(train_env_name, planner, num_train_problems, args, cr
         cache_tag = cache_tag + _rpm.CACHE_TAG   # never reuse rp-less sidecars
     if _rpm.GR_ENABLED and _rpm.GR_CACHE_TAG not in cache_tag:
         cache_tag = cache_tag + _rpm.GR_CACHE_TAG
+    if _rpm.GP_ENABLED and _rpm.GP_CACHE_TAG not in cache_tag:
+        cache_tag = cache_tag + _rpm.GP_CACHE_TAG
     # Initialize parameters
     max_files_per_batch = getattr(args, 'max_file_open', 50)
     

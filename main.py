@@ -476,6 +476,7 @@ if __name__ == "__main__":
     from ploi import relaxed_plan as _relaxed_plan
     _relaxed_plan.ENABLED = bool(getattr(args, 'relaxed_plan', False))
     _relaxed_plan.GR_ENABLED = bool(getattr(args, 'goal_regression', False))
+    _relaxed_plan.GP_ENABLED = bool(getattr(args, 'goal_protect', False))
     if args.use_gpu and not torch.cuda.is_available():
         args.use_gpu = False   # GPU-less node: the model would pin cuda:0 internally
 
@@ -957,6 +958,8 @@ if __name__ == "__main__":
         _relaxed_plan.add_rp_columns(graph_metadata)   # test-only startup builds no graph
     if _relaxed_plan.GR_ENABLED:
         _relaxed_plan.add_gr_columns(graph_metadata)
+    if _relaxed_plan.GP_ENABLED:
+        _relaxed_plan.add_gp_columns(graph_metadata)
     if getattr(args, 'rp_edges_only', False) or getattr(args, 'rp_dropout', 0.0):
         from ploi import traineval as _te
         _nfi, _efi = graph_metadata['node_feature_to_index'], graph_metadata['edge_feature_to_index']
@@ -1367,6 +1370,7 @@ if __name__ == "__main__":
             'rpe' : int(bool(getattr(args, 'rp_edges_only', False))),
             'rpd' : float(getattr(args, 'rp_dropout', 0.0) or 0.0),
             'rpdn' : int(bool(getattr(args, 'rp_dropout_nodes', False))),
+            'gp' : int(bool(getattr(args, 'goal_protect', False))),
             'fx' : (_featurizer_version(
                         action_space, lifted=args.featurization in _LIFTED_MODES)
                     if (args.featurization == 'structural'
@@ -1381,7 +1385,7 @@ if __name__ == "__main__":
         if os.environ.get("GABAR_LEGACY_CKPT_KEY", "") == "1":
             for _legacy_drop in ('feat', 'nf', 'ef', 'l2', 'rs', 'gru', 'bs',
                                  'pw', 'gam', 'aug', 'amp', 'all', 'kp', 'ka',
-                                 'tp', 'fx', 'vp', 'sf', 'rp', 'gr', 'rpe', 'rpd', 'rpdn'):
+                                 'tp', 'fx', 'vp', 'sf', 'rp', 'gr', 'rpe', 'rpd', 'rpdn', 'gp'):
                 training_hyperparameters.pop(_legacy_drop, None)
             print("GABAR_LEGACY_CKPT_KEY=1: using the pre-featurization "
                   "checkpoint key (old model directories)")
@@ -1413,6 +1417,7 @@ if __name__ == "__main__":
             'rpe' : 0,
             'rpd' : 0.0,
             'rpdn' : 0,
+            'gp' : 0,
         }
         _assert_key_covers_variation(args, training_hyperparameters)
 
@@ -1719,6 +1724,8 @@ if __name__ == "__main__":
                 _relaxed_plan.add_rp_columns(test_md)
             if _relaxed_plan.GR_ENABLED and _feat in (('structural',) + tuple(_LIFTED_MODES)):
                 _relaxed_plan.add_gr_columns(test_md)
+            if _relaxed_plan.GP_ENABLED and _feat in (('structural',) + tuple(_LIFTED_MODES)):
+                _relaxed_plan.add_gp_columns(test_md)
             if getattr(args, 'rp_edges_only', False):
                 test_md['rp_edges_only'] = True   # featurizer writes no schema-node bits
 

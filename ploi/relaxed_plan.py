@@ -159,6 +159,23 @@ GR_EDGE_COLUMNS = ("gr_enables",)
 GR_CACHE_TAG = "_gr"
 
 
+# --goal-protect (2026-12-11): per-slot edge bit on the applicable groundings
+# whose delete effects include a goal atom that is TRUE now - "this action undoes
+# an achieved goal". Computed from the operators alone (no pyperplan).
+GP_ENABLED = False
+GP_EDGE_COLUMNS = ("gp_deletes_goal",)
+GP_CACHE_TAG = "_gp"
+
+
+def add_gp_columns(md):
+    for cls in GP_EDGE_COLUMNS:
+        if cls not in md["edge_feature_to_index"]:
+            md["edge_feature_to_index"][cls] = md["num_edge_features"]
+            md["num_edge_features"] += 1
+    md["goal_protect"] = True
+    return md
+
+
 def add_gr_columns(md):
     for cls in GR_NODE_COLUMNS:
         if cls not in md["node_feature_to_index"]:
