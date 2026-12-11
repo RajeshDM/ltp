@@ -37,6 +37,10 @@ best = None
 for d in glob.glob("models/MULTI-*"):
     names = {n.lower() for n in os.path.basename(d)[6:].split("_seed")[0].split("-")}
     if names != doms or seed_tag not in os.path.basename(d): continue
+    # MODEL_REQUIRE=a,b: only model directories whose names contain these (a
+    # variant sharing the domain set and seed, e.g. _rpe1_); without it, skip them
+    req = [x for x in os.environ.get("MODEL_REQUIRE", "").split(",") if x]
+    if not all(x in os.path.basename(d) for x in req) or ("_rpe1_" in d and "_rpe1_" not in req): continue
     # only the 'periodic' snapshots (every checkpoint_every epochs) are testable
     eps = [e for f in os.listdir(d) for m in [re.match(r"model_e(\d+)", f)] if m
            for e in [int(m.group(1))] if e > 0 and e % int(cfg.get("checkpoint_every", 10)) == 0]
