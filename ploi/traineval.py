@@ -508,6 +508,12 @@ def train_model_graphnetwork_ltp_batch_allows_both(model, datasets,
     if use_gpu:
         model = model.cuda()
         device = "cuda:0"
+        # A resumed optimizer (GABAR_SPOT_RESUME) was loaded while the model was
+        # still on the CPU, so its state tensors are there: move them along.
+        for _st in optimizer.state.values():
+            for _k, _v in _st.items():
+                if torch.is_tensor(_v):
+                    _st[_k] = _v.cuda()
         if criterion is not None:
             criterion = criterion.cuda()
     else:
