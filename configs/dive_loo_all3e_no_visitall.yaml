@@ -1,4 +1,4 @@
-description: Full representation with FF information on edges only and hidden on 50% of training graphs (2026-12-10, user: the helpful bit overpowers), visitall held out
+description: Full representation with FF information on edges only and hidden on 50% of training graphs (2026-12-10; the helpful bit overpowered zero-shot), visitall held out
 base: _protocol.yaml
 expid: dive_loo_all3e_no_visitall
 domains: manyblocks_ipcc_big,gripper_ipcc,miconic_ipcc,grid_ipcc,logistics_ipcc,spanner_ipcc,rovers_ipcc
