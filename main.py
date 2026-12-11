@@ -952,6 +952,17 @@ if __name__ == "__main__":
         _relaxed_plan.add_rp_columns(graph_metadata)   # test-only startup builds no graph
     if _relaxed_plan.GR_ENABLED:
         _relaxed_plan.add_gr_columns(graph_metadata)
+    if getattr(args, 'rp_edges_only', False) or getattr(args, 'rp_dropout', 0.0):
+        from ploi import traineval as _te
+        _nfi, _efi = graph_metadata['node_feature_to_index'], graph_metadata['edge_feature_to_index']
+        _te.RP_TRAIN_HOOK = {
+            'node_cols': ([_nfi[c] for c in ('rp_schema_helpful', 'gr_schema_enables') if c in _nfi]
+                          if args.rp_edges_only else []),
+            'edge_cols': [_efi[c] for c in ('rp_helpful', 'gr_enables') if c in _efi],
+            'p': float(args.rp_dropout or 0.0)}
+        if args.rp_edges_only:
+            graph_metadata['rp_edges_only'] = True
+        print(f"[rp] training hook {_te.RP_TRAIN_HOOK}")
     # The globals row is node-width; a test-only startup copied the width
     # before these columns existed (training reads it from real graphs).
     if graph_metadata.get('num_global_features') == _nf_before:
@@ -1344,6 +1355,10 @@ if __name__ == "__main__":
             # 2026-12-09). Defaulted away at 0: existing directories unchanged.
             'rp' : int(bool(getattr(args, 'relaxed_plan', False))),
             'gr' : int(bool(getattr(args, 'goal_regression', False))),
+            # FF information on edges only / hidden on a fraction of training
+            # graphs (2026-12-10). Defaulted away at 0.
+            'rpe' : int(bool(getattr(args, 'rp_edges_only', False))),
+            'rpd' : float(getattr(args, 'rp_dropout', 0.0) or 0.0),
             'fx' : (_featurizer_version(
                         action_space, lifted=args.featurization in _LIFTED_MODES)
                     if (args.featurization == 'structural'
@@ -1358,7 +1373,7 @@ if __name__ == "__main__":
         if os.environ.get("GABAR_LEGACY_CKPT_KEY", "") == "1":
             for _legacy_drop in ('feat', 'nf', 'ef', 'l2', 'rs', 'gru', 'bs',
                                  'pw', 'gam', 'aug', 'amp', 'all', 'kp', 'ka',
-                                 'tp', 'fx', 'vp', 'sf', 'rp', 'gr'):
+                                 'tp', 'fx', 'vp', 'sf', 'rp', 'gr', 'rpe', 'rpd'):
                 training_hyperparameters.pop(_legacy_drop, None)
             print("GABAR_LEGACY_CKPT_KEY=1: using the pre-featurization "
                   "checkpoint key (old model directories)")
@@ -1387,6 +1402,8 @@ if __name__ == "__main__":
             'sf' : 1.0,
             'rp' : 0,
             'gr' : 0,
+            'rpe' : 0,
+            'rpd' : 0.0,
         }
         _assert_key_covers_variation(args, training_hyperparameters)
 
@@ -1693,6 +1710,8 @@ if __name__ == "__main__":
                 _relaxed_plan.add_rp_columns(test_md)
             if _relaxed_plan.GR_ENABLED and _feat in (('structural',) + tuple(_LIFTED_MODES)):
                 _relaxed_plan.add_gr_columns(test_md)
+            if getattr(args, 'rp_edges_only', False):
+                test_md['rp_edges_only'] = True   # featurizer writes no schema-node bits
 
             test_hypers = {**testing_hyperparameters, 'domain_name': display_name}
             config = PlannerConfig(

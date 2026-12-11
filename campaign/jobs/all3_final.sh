@@ -23,13 +23,15 @@ def load(name):
     if b:
         m = load(b[:-5] if b.endswith(".yaml") else b); m.update(c); return m
     return c
+REQ = tuple(x for x in os.environ.get("MODEL_REQUIRE", "").split(",") if x)
 cfg = load(sys.argv[1]); tag = f"_seed{sys.argv[2]}_"; every = int(cfg.get("checkpoint_every", 10))
 doms = {d.split(":")[0].lower() for d in (cfg["domains"] if isinstance(cfg["domains"], list) else cfg["domains"].split(","))}
 best = None
 for d in glob.glob("models/MULTI-*"):
     b = os.path.basename(d)
     if {n.lower() for n in b[6:].split("_seed")[0].split("-")} != doms or tag not in b \
-            or not all(k in b for k in ("featjoint_chain_settle", "_gr1_", "_rp1_")):
+            or not all(k in b for k in ("featjoint_chain_settle", "_gr1_", "_rp1_") + REQ) \
+            or ("_rpe1_" in b and "_rpe1_" not in REQ):   # edges-only runs only when asked (MODEL_REQUIRE)
         continue
     eps = [int(m.group(1)) for f in os.listdir(d) for m in [re.match(r"model_e(\d+)", f)] if m]
     eps = [e for e in eps if e > 0 and e % every == 0]

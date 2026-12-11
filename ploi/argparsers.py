@@ -580,6 +580,19 @@ def get_ploi_argument_parser():
              "predicates than any training domain.")
 
     parser.add_argument(
+        "--rp-edges-only",
+        action="store_true",
+        help="Relaxed-plan / goal-regression information on the per-slot "
+             "schema-object edges only: the schema-node bits (rp_schema_helpful, "
+             "gr_schema_enables) stay zero, in training (zeroed per batch) and at "
+             "test (not written). Widths and caches unchanged. Keyed as 'rpe'.")
+    parser.add_argument(
+        "--rp-dropout",
+        type=float, default=0.0,
+        help="Training only: per batch, hide the rp_helpful / gr_enables edge bits "
+             "of this fraction of the graphs (resampled every batch), so the policy "
+             "cannot rely on FF alone. Keyed as 'rpd'.")
+    parser.add_argument(
         "--goal-regression",
         action="store_true",
         help="One step of grounded goal regression in every state graph: "

@@ -466,6 +466,25 @@ def train_model_graphnetwork_ltp_batch(model, datasets,
         time_elapsed // 60, time_elapsed % 60), flush=True)
 
 
+# --rp-edges-only / --rp-dropout (main.py sets this): {'node_cols': [...],
+# 'edge_cols': [...], 'p': float}. Applied to each collated batch, whose tensors
+# are fresh copies, so the cached training graphs are never modified.
+RP_TRAIN_HOOK = None
+
+
+def _apply_rp_hook(batch_data, train):
+    h = RP_TRAIN_HOOK
+    if h.get('node_cols'):
+        batch_data['node'].x[:, h['node_cols']] = 0
+    if train and h.get('p', 0) > 0 and h.get('edge_cols'):
+        store = batch_data['node', 'sends', 'node']
+        node_graph = batch_data['node'].batch
+        n_graphs = int(node_graph.max()) + 1 if node_graph.numel() else 0
+        keep = (torch.rand(n_graphs, device=node_graph.device) >= h['p']).to(store.edge_attr.dtype)
+        keep_e = keep[node_graph[store.edge_index[0]]]
+        store.edge_attr[:, h['edge_cols']] = store.edge_attr[:, h['edge_cols']] * keep_e[:, None]
+
+
 def train_model_graphnetwork_ltp_batch_allows_both(model, datasets,
                                  #dataloaders,
                                    criterion, optimizer, use_gpu, print_iter=10,
@@ -542,6 +561,8 @@ def train_model_graphnetwork_ltp_batch_allows_both(model, datasets,
             for i,batch_data in enumerate(datasets[phase]):
                 optimizer.zero_grad()
                 batch_data = batch_data.to(device)
+                if RP_TRAIN_HOOK:
+                    _apply_rp_hook(batch_data, train=(phase == 'train'))
 
                 with torch.amp.autocast(device_type, dtype=_amp_dtype, enabled=use_amp):
                     if ablation == "main_val" :

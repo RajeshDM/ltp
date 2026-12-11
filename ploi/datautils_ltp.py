@@ -463,7 +463,7 @@ def _state_to_graph_ltp(state,action_space=None,all_groundings=None,
         _N = _node_feature_to_index
         _en_schemas = {h[0] for h in _enables}
         for _ai, _a in enumerate(all_actions):
-            if str(_a.name).lower() in _en_schemas:
+            if str(_a.name).lower() in _en_schemas and not graph_metadata.get('rp_edges_only'):
                 input_node_features[_ai + n_non_action_nodes, _N['gr_schema_enables']] = 1
         _gr_slots = {(h[0], pos, o) for h in _enables for pos, o in enumerate(h[1:])}
         _gr_col = _edge_feature_to_index['gr_enables']
@@ -471,7 +471,7 @@ def _state_to_graph_ltp(state,action_space=None,all_groundings=None,
         _N = _node_feature_to_index
         _helpful_schemas = {h[0] for h in _helpful}
         for _ai, _a in enumerate(all_actions):
-            if str(_a.name).lower() in _helpful_schemas:
+            if str(_a.name).lower() in _helpful_schemas and not graph_metadata.get('rp_edges_only'):
                 input_node_features[_ai + n_non_action_nodes, _N['rp_schema_helpful']] = 1
         for _g, _w in zip(_sorted_goal, goal_literals):
             _d = _gdist.get(_rpm._key(_g.predicate.name, _g.variables))
