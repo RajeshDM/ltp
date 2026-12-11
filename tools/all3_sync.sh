@@ -14,8 +14,8 @@ with tarfile.open(fileobj=buf, mode='w') as t:
     for p in glob.glob('logs/blocks_dive/train_*all3*.log'):
         t.add(p, arcname=os.path.basename(p))
     pats = ['logs/blocks_dive/zs_*all3*.jsonl', 'logs/blocks_dive/eval_*all3*.jsonl',
-            'logs/zs_progress/dive_loo_all3_no_*_peek.jsonl',
-            'logs/zs_progress/dive_loo_all3_no_*_final.jsonl']
+            'logs/zs_progress/dive_loo_all3*_no_*_peek.jsonl',
+            'logs/zs_progress/dive_loo_all3*_no_*_final.jsonl']
     for p in [q for pat in pats for q in glob.glob(pat)]:
         out = []
         for line in open(p, errors='replace'):
