@@ -148,7 +148,10 @@ def subset_graphs(graphs, fraction=None, max_count=None, seed=42):
 
 def get_spot_checkpoint_path(domain):
     """Return the path for the spot-mode latest checkpoint."""
-    return os.path.join("cache", "results", domain, "latest_checkpoint.pt")
+    # GABAR_SPOT_TAG separates runs that share a training-domain set (e.g. two
+    # featurizations of the same fold), which would otherwise resume each other.
+    return os.path.join("cache", "results", domain + os.environ.get("GABAR_SPOT_TAG", ""),
+                        "latest_checkpoint.pt")
 
 
 def save_spot_checkpoint(path, model, optimizer, epoch):
