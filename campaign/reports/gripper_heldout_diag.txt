@@ -24,3 +24,13 @@ waste (57% of drops back where the ball was picked) involves undelivered balls, 
 neither the settled flag nor a "deletes an achieved goal" bit addresses. The goal-protect
 runs (--goal-protect, dive_loo_all3g_*) were launched 2026-12-11 08:45 and cancelled at
 09:00 for that reason; the flag stays in the code, keyed 'gp', off by default.
+
+2026-12-11 20:20 - Gripper + Transport (dive_loo_all3x_no_gripper) erodes with training:
+  e50: 11/12 easy solved, picks of an already-delivered ball 24%, 6.1 steps per delivery
+  e250: 2/12 solved, picks of an already-delivered ball 44% (2299 "deliveries" for 456 goals)
+  The settled-flag avoidance is learned early and eroded by later training: re-delivery loops.
+  So the goal-protect bit is NOT redundant once training runs long; dive_loo_all3tg_{gripper,
+  manyblocks,logistics} (+ Transport + --goal-protect) launched.
+Logistics + Transport e250: Val-ID 12/12, easy 3/12; failed runs spend 69% of actions flying
+  airplanes, executed = top proposal only 45% (revisit-guard forced): airplane shuttling; 43% of
+  goals reached.
