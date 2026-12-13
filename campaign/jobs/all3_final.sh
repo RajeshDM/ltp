@@ -16,7 +16,7 @@ CONDA_SH=${CONDA_SH:-/nfs/hpc/share/mangannr/anaconda3/etc/profile.d/conda.sh}
 source "$CONDA_SH" && conda activate "${CAMPAIGN_ENV:-di_ltp_1}"
 CFG=${1:?config}; SEED=${2:?seed}; LOG=${3:?training log}
 final=$(python - "$CFG" "$SEED" <<'PY'
-import sys, os, re, glob, yaml
+import sys, os, re, glob, yaml, hashlib
 def load(name):
     c = yaml.safe_load(open(f"configs/{name}.yaml")) or {}
     b = c.pop("base", None)
@@ -26,10 +26,13 @@ def load(name):
 REQ = tuple(x for x in os.environ.get("MODEL_REQUIRE", "").split(",") if x)
 cfg = load(sys.argv[1]); tag = f"_seed{sys.argv[2]}_"; every = int(cfg.get("checkpoint_every", 10))
 doms = {d.split(":")[0].lower() for d in (cfg["domains"] if isinstance(cfg["domains"], list) else cfg["domains"].split(","))}
+dl = [d.split(":")[0] for d in (cfg["domains"] if isinstance(cfg["domains"], list) else cfg["domains"].split(","))]
+env = "MULTI-" + "-".join(x[0].upper() + x[1:] for x in dl)   # ModelManager hashes names past 255 bytes
+hashed = f"MULTI{env.count('-')}-" + hashlib.sha1(env.encode()).hexdigest()[:12] + "_seed"
 best = None
-for d in glob.glob("models/MULTI-*"):
+for d in glob.glob("models/MULTI*"):
     b = os.path.basename(d)
-    if {n.lower() for n in b[6:].split("_seed")[0].split("-")} != doms or tag not in b \
+    if not b.startswith(hashed) and {n.lower() for n in b[6:].split("_seed")[0].split("-")} != doms or tag not in b \
             or not all(k in b for k in ("featjoint_chain_settle", "_gr1_", "_rp1_") + REQ) \
             or ("_rpe1_" in b and "_rpe1_" not in REQ):   # edges-only runs only when asked (MODEL_REQUIRE)
         continue
