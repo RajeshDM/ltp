@@ -120,9 +120,9 @@ def main():
     # training domains' hard bands (needs all seven).
     rungs = [("union", r"\union{}", "p2_loo_union_no_"), ("structural", r"\gstruct{}", "p2_lad_structural_no_"),
              ("joint_lite", r"\glift{}", "p2_lad_joint_lite_no_"), ("joint", r"\gbind{}", "p2_lad_joint_no_"),
-             ("jc", r"\textbf{\gadar{}}", "p2_loo_jc_no_"), ("nb", r"\gadar{} $-$ binding", "p2_lad_jc_no_bind_no_"),
-             ("nc", r"\gadar{} $-$ chain", "p2_lad_jc_no_chain_no_"), ("ne", r"\gadar{} $-$ effect edges", "p2_lad_jc_no_eff_no_"),
-             ("ng", r"\gadar{} $-$ goal features", "p2_lad_jc_no_goal_no_")]
+             ("jc", r"\textbf{\gchain{}}", "p2_loo_jc_no_"), ("nb", r"\gchain{} $-$ binding", "p2_lad_jc_no_bind_no_"),
+             ("nc", r"\gchain{} $-$ chain", "p2_lad_jc_no_chain_no_"), ("ne", r"\gchain{} $-$ effect edges", "p2_lad_jc_no_eff_no_"),
+             ("ng", r"\gchain{} $-$ goal features", "p2_lad_jc_no_goal_no_")]
     lad = []
     for key, label, prefix in rungs:
         row, ids = [label], []
@@ -136,7 +136,7 @@ def main():
         row.append(cell(sum(idv) / len(idv)) if len(idv) == len(LADDER_FOLDS) else TODO)
         if key == "jc":
             lad.append(row)
-            lad.append([r"\midrule \multicolumn{5}{@{}l}{\emph{Removing one component from \gadar{}:}}"])
+            lad.append([r"\midrule \multicolumn{5}{@{}l}{\emph{Removing one component from \gchain{}:}}"])
             continue
         lad.append(row)
     write(os.path.join(args.out, "ladder.tex"), lad)
@@ -144,7 +144,7 @@ def main():
     typ = []
     for d, name in (("grid", "Grid"), ("logistics", "Logistics")):
         for sysname, sd, ty in (("GABAR", f"p2_sd_gabar_{d}", f"p2_typed_gabar_{d}"),
-                                (r"\gadar{}", f"p2_sd_jc_{d}", f"p2_typed_jc_{d}")):
+                                (r"\gchain{}", f"p2_sd_jc_{d}", f"p2_typed_jc_{d}")):
             a, t = results(sd, ok), results(ty, ok)
             # the typed twin's results key under the plain domain name too
             # (results() keeps the part of "Grid_typed_ipcc" before "_")

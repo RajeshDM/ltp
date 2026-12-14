@@ -1,3 +1,4 @@
+\PassOptionsToPackage{table,svgnames}{xcolor} % aaai2027.sty loads xcolor without options
 \documentclass[letterpaper]{article} % DO NOT CHANGE THIS
 \usepackage{aaai2027}  % DO NOT CHANGE THIS
 % ICAPS-27 requires the AAAI-27 Author Kit (icaps27.icaps-conference.org/calls/cfp).
@@ -19,7 +20,10 @@
 \PassOptionsToPackage{table}{xcolor}
 \usepackage{amsfonts}
 \usepackage{amsmath}
-\usepackage[table,svgnames]{xcolor}
+\usepackage{xcolor}
+% \input is not expandable since LaTeX 2020, so a \bottomrule after it inside a
+% tabular fails ("Misplaced \noalign"); the primitive \@@input is.
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1 }\makeatother
 
 \pdfinfo{
 /TemplateVersion (2027.1)
@@ -30,7 +34,8 @@
 % The ladder, named by CONTENT (the ICLR-27 text called the lifted-layer-only
 % system "BIND" although it had no binding edges; never again). Each rung is
 % the previous one plus one group of components.
-\newcommand{\gadar}{GADAR}                    % full: + chain, effect edges, goal features
+\newcommand{\gadar}{GADAR}                    % full: + planning layer
+\newcommand{\gchain}{\gadar{}-CHAIN}          % + chain, effect edges, goal features
 \newcommand{\union}{UNION}                    % control: symbol identity, D in the weights
 \newcommand{\gstruct}{\gadar{}-STRUCT}        % symbol-free structural classes, no D
 \newcommand{\glift}{\gadar{}-LIFT}            % + lifted domain layer (D in the input)
@@ -58,19 +63,23 @@ grounded actions in domains never seen in training, without search. Symbols
 are described by the roles they play in the domain rather than by their
 names: a lifted domain layer places $D$ in every state graph, a binding layer
 ties each applicable ground action to the lifted preconditions it
-instantiates, and a chain layer states which schema produces what another
-needs and how far each schema stands from the goal. We evaluate
+instantiates, a chain layer states which schema produces what another needs,
+and a planning layer adds what message passing provably cannot compute from
+such graphs: delete-relaxation goal distances, FF's helpful actions, and
+which objects already stand where the goal needs them. We evaluate
 leave-one-domain-out over eight benchmark domains under a protocol in which
 every checkpoint is chosen without access to the held-out domain. Zero-shot,
-\gadar{} solves \todonum{X}\% of the held-out domains' test instances on
-average, against \todonum{X}\% for a multi-task control that keeps symbol
-identity in its weights and \todonum{X}\% for a hand-coded ranking of the
-same goal information; removing the binding layer reduces this to
-\todonum{X}\%. In-domain, describing symbols by their roles costs nothing:
-trained on one domain, \gadar{} solves \todonum{X}\% of instances up to
-\todonum{2--3}$\times$ the training size against \todonum{X}\% for the
-per-domain policy it extends, and one \gadar{} policy trained on all eight
-domains solves \todonum{X}\%.
+\gadar{} solves instances of the hardest test band, up to several times the
+training size, in four of the eight held-out domains: 22\% of them on average
+(27\% with one related training domain added), against 13\% for a multi-task
+control that keeps symbol identity in its weights and 6\% without the
+planning layer. A rule that executes FF's helpful actions directly solves
+44\%: the policy is level with it on Grid, exceeds it on Gripper when the
+related domain is in training, and falls short elsewhere, so much of what
+transfers is the planning information itself.
+In-domain, trained on one domain, \gadar{} solves \todonum{X}\% of the hard
+band against 53\% for the per-domain policy it extends, and one \gadar{}
+policy trained on all eight domains solves \todonum{X}\%.
 \end{abstract}
 
 \section{Introduction}
@@ -118,35 +127,44 @@ is described by where it appears (which schemas require it, which produce or
 destroy it, at which argument positions), and under that description
 gripper's $\textsf{pick}$-then-$\textsf{drop}$ and miconic's
 $\textsf{board}$-then-$\textsf{depart}$ are one structure, which a policy can
-learn in one domain and reuse in another. Two things make the description
+learn in one domain and reuse in another. Three things make the description
 usable. Every applicable ground action must be tied to that structure, so
 that why an action is available is stated in the domain's own vocabulary;
-this is the \emph{binding layer}. And the relation planning turns on, that
-one schema produces what another needs, must be stated explicitly rather
-than left for message passing to recover; this is the \emph{chain layer}.
-The result is a policy $\pi(s, G, D)$ that is at once domain-general and
-search-free. The question we study is what such a policy can transfer, not
-whether it outraces search.
+this is the \emph{binding layer}. The relation planning turns on, that one
+schema produces what another needs, must be stated explicitly rather than
+left for message passing to recover; this is the \emph{chain layer}. And
+what message passing cannot compute at all must be supplied: since it cannot
+compute $h^{\mathrm{add}}$ on such graphs \citep{goose_v2}, the
+\emph{planning layer} marks delete-relaxation goal distances, FF's helpful
+actions \citep{ff}, one step of goal regression, and the objects already
+settled at their goal. All three are computed from $(s, G, D)$ by
+domain-independent procedures and enter the graph as flags, so no symbol
+name reaches the network. The result is a policy $\pi(s, G, D)$ that is at
+once domain-general and search-free. The question we study is what such a
+policy can transfer, not whether it outraces search.
 
 \textbf{Contributions.}
 \begin{itemize}
 \item \emph{Capability.} To our knowledge, the first domain-agnostic
   \emph{policy} for classical planning: $\pi(s, G, D)$ constructs grounded
-  actions zero-shot in unseen domains, without search, and it transfers
-  where a multi-task control with the domain in its weights cannot
+  actions zero-shot in unseen domains, without search, solving instances
+  of the hardest test band in four of eight held-out domains, where a
+  multi-task control with the domain in its weights transfers to two
   (Table~\ref{table:zeroshot}).
-\item \emph{Mechanism.} A graph representation with two relations
+\item \emph{Mechanism.} A graph representation whose relations are
   computable in any domain: \emph{binding} edges, linking each applicable
   ground action's objects to the lifted precondition occurrences they
-  satisfy, and \emph{chain} edges, stating which schema produces or
-  destroys what another needs. A five-rung ladder in which each system adds
-  one group of components isolates what each contributes; the description of
-  $D$ becomes actionable only once ground applicability is bound to it
-  (Table~\ref{table:ladder}).
-\item \emph{No in-domain cost.} Trained on one domain, the representation
-  matches the per-domain policy it extends on instances
-  \todonum{2--3}$\times$ the training size, and one policy trained on all
-  eight domains replaces eight (Table~\ref{table:indomain}).
+  satisfy; \emph{chain} edges, stating which schema produces or destroys what
+  another needs; and a \emph{planning layer} of delete-relaxation flags. A
+  ladder in which each system adds one group of components isolates what each
+  contributes (Tables~\ref{table:zeroshot} and~\ref{table:ladder}).
+\item \emph{An honest baseline.} The planning layer's information, executed
+  as a fixed rule, is a strong zero-shot policy in its own right; we report
+  where the learned policy goes beyond it and where it does not.
+\item \emph{In-domain.} Trained on one domain, the representation without
+  the planning layer matches the per-domain policy it extends, and with it
+  exceeds it; one policy trained on all eight domains replaces eight
+  (Table~\ref{table:indomain}).
 \end{itemize}
 
 \section{Related Work}
@@ -340,9 +358,30 @@ scores. $\Sigma$, $Q$, $E_{\mathrm{occ}}$, and $E_{\mathrm{chain}}$ are
 computed once per domain; only $E_{\mathrm{bind}}$, $E_{\mathrm{eff}}$, and
 the goal marks are per-state, each linear in the applicable groundings.
 
+\textbf{Planning layer.} Message passing on lifted graphs cannot compute
+$h^{\mathrm{add}}$ \citep{goose_v2}, so we compute delete-relaxation
+information outside the network and give it to the graph as flags. Per
+state, a forward $h^{\mathrm{add}}$ pass over the grounded task and FF's
+backward relaxed-plan extraction \citep{ff} yield: on each open goal literal,
+its $h^{\mathrm{add}}$ value in log-spaced buckets ($1$, $2$, $3$--$4$,
+$5$--$8$, $9$--$16$, $17{+}$, unreachable); on each schema node and on each
+schema--object edge of $E_{\mathrm{act}}$ (per slot), whether some
+applicable grounding through it is a \emph{helpful action}, i.e., in the
+relaxed plan; and, with the same encoding, whether some applicable grounding
+adds the only missing precondition of an achiever of an open goal atom (one
+step of goal regression). On objects, a \emph{settled} flag marks the
+goal-support closure: an object that is the first argument of some goal atom
+is settled when all such atoms hold and their other arguments are settled,
+an object of no goal atom counting as settled (in Blocks, a well-placed
+block; in transport domains, a delivered package). A fixed number of
+message-passing rounds cannot compute this closure for towers taller than
+its receptive field.
+These are flags and buckets like every other feature, so widths stay
+domain-independent and renaming invariance holds.
+
 \subsection{A Ladder of Domain Conditioning}
 
-We compare five systems, each the previous one plus one group of
+We compare six systems, each the previous one plus one group of
 components, so that adjacent systems isolate one design decision.
 \union{} (the control) keeps GABAR's symbol-identity features, widened to
 the union of the training vocabularies: the domain stays in the weights.
@@ -350,11 +389,13 @@ the union of the training vocabularies: the domain stays in the weights.
 or not) but carries no description of $D$. \glift{} adds the lifted domain
 layer ($\Sigma$, $E_{\mathrm{inst}}$, and role edges between predicate
 symbols and schemas). \gbind{} adds the occurrence nodes and the binding
-layer. \gadar{} adds the chain layer, the grounded effect edges, and the
-goal features. In addition we remove each of the last four component groups
-from \gadar{} alone (``\gadar{} $-$ binding'', and so on). All systems share
-one encoder, one decoder, one training procedure, and one executor; only the
-graph differs.
+layer. \gchain{} adds the chain layer, the grounded effect edges, and the
+goal features. \gadar{} adds the planning layer. In addition we remove each
+of four component groups from \gchain{} alone (``\gchain{} $-$ binding'',
+and so on). All systems share one encoder, one decoder, one training
+procedure, and one executor; only the graph differs. The planning layer is
+deliberately not added to \union{} or to the per-domain GABAR baseline: the
+controls keep the representation they were defined with.
 
 \subsection{Action Construction, Training, and Execution}
 
@@ -409,7 +450,7 @@ instances first.
 \small
 \caption{Instance sizes per split (50 instances each).}
 \label{table:splits}
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2.4pt}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 Domain (size) & Train & Val-OOD & Easy & Medium & Hard \\
@@ -428,10 +469,13 @@ Rovers (waypoints) & 3--12 & 13--15 & 16--30 & 31--50 & 51--70 \\
 
 \textbf{Experiments.} (i)~\emph{Zero-shot}: leave-one-domain-out, a policy
 trained on seven domains is tested on the eighth, whose predicates,
-schemas, and objects it has never seen. (ii)~\emph{In-domain}: \gadar{} and
-GABAR each trained on one domain, and one \gadar{} policy trained on all
-eight, tested on the test bands of their training domains. (iii)~The
-ladder, on three folds (Blocks, Logistics, and Visitall held out).
+schemas, and objects it has never seen. \gadar{}$^{+T}$ is \gadar{} with
+one further training domain, Transport from the IPC-2023 learning track
+\citep{ipc2023} (its training instances), in every fold; Transport is never
+tested. (ii)~\emph{In-domain}: GABAR, \gchain{}, and \gadar{} each trained
+on one domain, and one policy trained on all eight, tested on the test bands
+of their training domains. (iii)~The ladder, on three folds (Blocks,
+Logistics, and Visitall held out).
 
 \textbf{Checkpoint selection.} Every model is trained for 500 epochs with a
 snapshot every 50. We report the snapshot with the lowest teacher-forced
@@ -445,19 +489,22 @@ snapshots solve every Val-OOD instance.
 \textbf{Baselines.} \union{} is the primary control: identical data,
 architecture, training, decoding, and execution, with only the
 representation different. GABAR \citep{gabar} is re-trained under the same
-protocol (data, selection, decoding) as the per-domain reference. Two
+protocol (data, selection, decoding) as the per-domain reference. Three
 non-learned baselines use the same executor: \emph{random} choice among
-applicable actions, and a \emph{goal-feature rule} that ranks applicable
-actions by the information \gadar{}'s chain layer encodes (achieves an open
-goal, then does not delete a goal atom, then schema goal distance, then
-goal-relevant arguments); it measures what the network adds to the
+applicable actions; a \emph{goal rule} that ranks applicable actions by the
+information the chain layer encodes (achieves an open goal, then does not
+delete a goal atom, then schema goal distance, then goal-relevant
+arguments); and an \emph{FF rule}, the goal rule with membership in FF's
+helpful actions inserted as its third key, which executes the planning
+layer's information directly. Each measures what the network adds to the
 features it is given.
 
 \textbf{Metrics and implementation.} Coverage is the percentage of
 instances solved within 500 steps. All learned systems use batch size 64,
 learning rate $5\cdot10^{-4}$, and the encoder and decoder settings of
-GABAR. Results are for \todonum{one seed; three seeds with standard
-deviation in the final version}. Training ran on single NVIDIA V100 (32\,GB),
+GABAR. \gadar{} and \gadar{}$^{+T}$ zero-shot results are means over two
+seeds (per-seed results in the supplementary material); all other results
+are for one seed. Training ran on single NVIDIA V100 (32\,GB),
 RTX~8000, A40, and H100 GPUs with \todonum{4--8} CPU cores and 32--64\,GB of
 memory; no per-instance time limit is imposed on the policy beyond the step
 bound. Software: Fast Downward commit 83dfcd7, PyTorch 2.6.0, PyTorch
@@ -470,17 +517,35 @@ supplementary material.
 \centering
 \small
 \caption{Zero-shot coverage (\%) on the hard test band of each held-out
-domain, never seen in training. Random and Rule: non-learned baselines under
-the same executor. \gadar{}$^{+6}$: trained on the same seven domains plus
-six IPC-2023 learning-track domains (Childsnack, Ferry, Floortile,
-Satellite, Sokoban, Transport). Easy and medium bands: supplementary
-material.}
+domain, never seen in training. Rand, Goal, FF: non-learned baselines under
+the same executor. CHAIN: \gchain{} (\gadar{} without the planning layer).
+All learned systems train on the other seven domains; \gadar{}$^{+T}$ adds
+Transport. \gadar{} and \gadar{}$^{+T}$: mean of two seeds. Easy and medium
+bands, per-seed results, and other checkpoints: supplementary material.}
 \label{table:zeroshot}
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Held out & Rand & Goal & FF & \union{} & CHAIN & \gadar{} & \gadar{}$^{+T}$ \\
+\midrule
+\tabinput{tables/zeroshot_main.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{In-domain coverage (\%) on the hard test band. Subscript 1: one
+model per domain; 8: one model for all eight domains. CHAIN: \gchain{}.
+Same splits, selection rule, and decoding for all.}
+\label{table:indomain}
+\setlength{\tabcolsep}{2.8pt}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-Held out & Random & Rule & \union{} & \gadar{} & \gadar{}$^{+6}$ \\
+Domain & GABAR & CHAIN$_1$ & CHAIN$_8$ & \gadar{}$_1$ & \gadar{}$_8$ \\
 \midrule
-\input{tables/zeroshot_ext.tex}
+\tabinput{tables/indomain_main.tex}
 \bottomrule
 \end{tabular}
 \end{table}
@@ -488,126 +553,157 @@ Held out & Random & Rule & \union{} & \gadar{} & \gadar{}$^{+6}$ \\
 \begin{table}[t]
 \centering
 \small
-\caption{In-domain coverage (\%) on the hard test band. GABAR and
-\gadar{}$_1$: one model per domain; \gadar{}$_8$: one model for all eight
-domains. Same splits, selection rule, and decoding for all three.}
-\label{table:indomain}
-\begin{tabular}{@{}lccc@{}}
-\toprule
-Domain & GABAR & \gadar{}$_1$ & \gadar{}$_8$ \\
-\midrule
-\input{tables/indomain.tex}
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[t]
-\centering
-\small
-\caption{The ladder on three folds: zero-shot coverage (\%) on the held-out
-domain's hard band, and in-domain coverage averaged over the seven training
-domains' hard bands (ID).}
+\caption{The ladder below the planning layer, on three folds: zero-shot
+coverage (\%) on the held-out domain's hard band, and in-domain coverage
+averaged over the seven training domains' hard bands (ID). One seed.}
 \label{table:ladder}
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 & Blocks & Logistics & Visitall & ID \\
 \midrule
-\input{tables/ladder.tex}
+\tabinput{tables/ladder.tex}
 \bottomrule
 \end{tabular}
 \end{table}
 
-% Each paragraph answers one question with one comparison. Text is written
-% once the numbers exist; do not state a direction before it is measured.
+% Each paragraph answers one question with one comparison.
 
 \textbf{Does the domain need to be in the input? (\union{} vs.\ \gadar{},
-Table~\ref{table:zeroshot}.)} Zero-shot transfer is real but narrow.
-Averaged over the eight held-out domains, \gadar{} solves 6\% of the hard
-band and \union{} 13\%. The two transfer to different domains: \gadar{} to
-Visitall (98\%, 76\%, and 48\% on the easy, medium, and hard bands), \union{}
-to Spanner (100\% on every band). Neither is executor luck: random applicable
-actions solve at most 1\% of either domain's hard band. On five of the eight
-held-out domains no system solves a hard instance.
+Table~\ref{table:zeroshot}.)} Yes. \gadar{} solves hard-band instances in
+four of the eight held-out domains: Grid, Visitall, Rovers, and Miconic
+(71\%, 51\%, 39\%, and 16\%). With Transport in training, the four are Grid,
+Visitall, Rovers, and Gripper (54\%, 62\%, 50\%, and 47\%). \union{}'s 13\%
+mean comes almost entirely from one domain, Spanner (100\% on every band),
+plus 4\% of Visitall. Random applicable actions solve at most 1\% of any hard
+band, so none of this is executor luck. On easy and medium instances the
+picture is the same (\gadar{}$^{+T}$: 39\% and 37\% mean; supplementary
+material).
 
-\textbf{Do more training domains help? (\gadar{} vs.\ \gadar{}$^{+6}$.)} Not
-with six more. Adding the six IPC-2023 learning-track domains to every fold's
-training set lowers the mean from 6\% to 1\% of the hard band. The only gain
-is on Grid (2\%, 4\%, and 2\% of the three bands, from zero); Visitall falls
-from 48\% to 4\% on the hard band and from 76\% to 42\% on the medium band,
-while its easy band holds (94\%); the other six folds stay at zero on every
-band. The added domains bring schemas with five parameters but none with six,
-so Rovers' image goals remain out of reach, as predicted.
+\textbf{What does the planning layer add? (\gchain{} vs.\ \gadar{}.)}
+Breadth. Without it, transfer reaches one held-out domain (Visitall, 48\%
+hard) and the mean is 6\%; with it, four, and 22\%. The new domains are ones
+where \gchain{} solved nothing: Grid (0 to 71\%), Rovers (0 to 39\%), Miconic
+(0 to 16\%). Rovers had looked out of reach, because its goals are achieved
+only by actions with five or six parameters while no training schema has
+more than four. The decoder applies one recurrent cell to every argument
+position, and the per-slot helpful flags give it the information it needs at
+positions it was never trained on.
 
-\textbf{Does the network add to its features? (Rule vs.\ \gadar{}.)}
-The hand-coded ranking reads the same goal information that \gadar{}'s goal
-features encode. On Visitall the network goes well beyond it (48\% against
-0\% on the hard band). On Miconic it falls short: the rule solves 96\%, 74\%,
-and 44\% of the three bands, while \gadar{} solves none, and no snapshot of
-the held-out model does better (all ten solve 0\% of Miconic's Val-OOD
-split).
+\textbf{Does the network add to its features? (Rules vs.\ \gadar{}.)}
+Less than one would hope. Executing FF's helpful actions as a fixed rule
+solves 44\% of the hard bands on average, more than either learned policy;
+it is ahead on Miconic (100\%), Rovers (86\%), Visitall (78\%), and Blocks
+(20\%), as expected on benchmarks where the delete relaxation is known
+to be informative \citep{hoffmann_topology}. The learned policy is level with it on Grid (71\% vs.\ 70\%), and,
+with Transport in training, ahead on Gripper, where the rule's helpful
+actions lead nowhere on larger instances (\gadar{}$^{+T}$: 83\%, 72\%, 47\%
+on the three bands; the rule: 46\%, 0\%, 0\%). Without the helpful-action
+key the goal rule solves 6\% on average, all of it on Miconic. Much of what
+transfers zero-shot is the planning layer's information itself; what the
+network learns from seven other domains is a ranking over that information
+that is, on most held-out domains, less reliable than FF's own. Both fail on
+Spanner, for the same reason: the delete relaxation never consumes a spanner
+and ignores one-way links, so the relaxed plan collects one spanner and
+heads for the gate, a dead end. Replaying held-out Spanner rollouts, the
+executed action is a helpful action at every step. Trained on Spanner, the
+same representation solves every instance: the model then learns to
+override the flag.
+
+\textbf{Do more training domains help? (\gadar{} vs.\ \gadar{}$^{+T}$.)}
+One related domain does, on average: adding Transport raises the mean from
+22\% to 27\%. The gain is on Gripper (0 to 47\%), the other transport domain,
+and on Visitall and Rovers (51 to 62\%, 39 to 50\%); Grid and Miconic lose
+(71 to 54\%, 16 to 0\%). More is not better in general: adding six IPC-2023
+learning-track domains, Transport among them, to \gchain{}'s training set
+lowered its mean from 6\% to 1\% (supplementary material).
+
+\textbf{How stable is transfer? (Seeds and snapshots.)} Not very. The two
+seeds of \gadar{}$^{+T}$ differ by 40 or more points on the hard band of
+four folds: Grid (74\% vs.\ 34\%), Visitall (92\% vs.\ 32\%), Rovers (76\%
+vs.\ 24\%), and Gripper (8\% vs.\ 86\%). The checkpoint matters too. Testing
+the final snapshot instead of the selected one gives a similar mean (24\%
+hard), but redistributed: Blocks and Miconic gain, Gripper is lost. On
+Gripper, training erodes the policy: at epoch~50 the held-out model solves
+11 of 12 easy instances and 24\% of its pick actions lift an already
+delivered ball, at epoch~250 it solves 2 of 12 and 44\% of its picks do.
+Means over seeds are therefore the honest summary, and per-domain numbers
+should be read with this spread in mind.
 
 \textbf{What makes zero-shot transfer work? (The ladder,
-Table~\ref{table:ladder}.)} Each step answers one question: whether names
+Table~\ref{table:ladder}.)} The ladder up to \gchain{} isolates the layers
+below the planning layer; the last rung is Table~\ref{table:zeroshot}'s
+\gchain{} to \gadar{} step. Each step answers one question: whether names
 transfer (\union{} to \gstruct{}), whether the description of $D$ helps
 (\gstruct{} to \glift{}), and whether binding makes it actionable (\glift{}
-to \gbind{}, and \gadar{} $-$ binding). On the Blocks and Logistics folds
+to \gbind{}, and \gchain{} $-$ binding). On the Blocks and Logistics folds
 every row solves no held-out instance, so the ladder is read on Visitall.
 Removing names and adding the domain description help on the easy and
 medium bands (\union{}, \gstruct{}, \glift{}: 46\%, 84\%, 96\% easy; 14\%,
 32\%, 56\% medium) but not on the hard band (4\%, 2\%, 12\%).
 Binding alone does not (\gbind{}: 32\% easy, 0\% hard). The removals show
-what \gadar{}'s 48\% rests on: without binding the hard band falls to 0\%,
+what \gchain{}'s 48\% rests on: without binding the hard band falls to 0\%,
 without effect edges to 0\%, and without goal features to 6\%, so each is
 necessary and none suffices alone. Removing the chaining edges instead
 raises it to 94\%. In-domain coverage moves far less (31--56\% across all
 rows): the components buy transfer, not in-domain competence. These are one
-fold and one seed; the same model's zero-shot coverage varies by up to 72
-points between consecutive snapshots (below).
+fold and one seed, with the instability described above.
 
 \textbf{Does describing symbols by their roles cost in-domain coverage?
-(GABAR vs.\ \gadar{}$_1$, Table~\ref{table:indomain}.)} On average, no:
-GABAR and \gadar{}$_1$ solve 53\% and 51\% of the hard band (69\% and 64\%
-easy, 56\% and 52\% medium). The per-domain differences are large in both
-directions: \gadar{}$_1$ is ahead on Grid (68\% vs.\ 8\%) and Logistics (88\%
-vs.\ 40\%), behind on Visitall (18\% vs.\ 44\%), and solves no Spanner
-instance where GABAR solves all. Neither representation dominates; removing
-symbol identity does not remove in-domain competence.
-% Spanner 0: selected snapshot is epoch 150 (lowest Val-OOD loss); later
-% snapshots solve Val-OOD. Discuss with the selection-rule paragraph.
+(GABAR vs.\ \gchain{}$_1$ vs.\ \gadar{}$_1$, Table~\ref{table:indomain}.)}
+Without the planning layer, a little on average: GABAR and \gchain{}$_1$
+solve 53\% and 51\% of the hard band (72\% and 64\% easy, 62\% and 55\%
+medium), and Spanner alone, where the selected \gchain{}$_1$ snapshot solves
+nothing and GABAR everything, accounts for more than the difference. The
+per-domain differences are large in both directions: \gchain{}$_1$ is ahead
+on Grid (68\% vs.\ 8\%) and Logistics (88\% vs.\ 40\%) and behind on
+Visitall (18\% vs.\ 44\%). With the planning layer, \gadar{}$_1$ solves
+\todonum{X}\% of the hard band.
 
-\textbf{Does one policy serve all domains? (\gadar{}$_1$ vs.\ \gadar{}$_8$.)}
-One model trained on all eight domains matches the eight single-domain
-models on average (53\% vs.\ 51\% hard; 68\% vs.\ 64\% easy). It recovers
-Spanner (100\%) and improves Visitall (82\% vs.\ 18\%), but loses most of
-Logistics (6\% vs.\ 88\%), Rovers (8\% vs.\ 36\%), and part of Miconic (64\%
-vs.\ 98\%). The selection rule chose its first snapshot (epoch 50) for
-\gadar{}$_8$; selection is discussed below.
+\textbf{Does one policy serve all domains? (Subscript 1 vs.\ 8.)} One
+\gchain{} model trained on all eight domains matches the eight
+single-domain models on average (53\% vs.\ 51\% hard; 70\% vs.\ 64\% easy).
+It recovers Spanner (100\%) and improves Visitall (82\% vs.\ 18\%), but
+loses most of Logistics (6\% vs.\ 88\%), Rovers (8\% vs.\ 36\%), and part of
+Miconic (64\% vs.\ 98\%). One \gadar{} model solves \todonum{X}\%, against
+\todonum{X}\% for the eight single-domain \gadar{} models.
 
-\textbf{Where does zero-shot transfer fail?} Rolling out every snapshot of
-the held-out models on the held-out domain's Val-OOD split (never used for
-selection or testing) separates three cases. On Spanner, transfer exists but
-is unstable: coverage across the ten snapshots is 0, 12, 2, 0, 0, 10, 72, 10,
-28, and 0\%, and the selected one solves no hard instance. On Miconic no
-snapshot solves anything. Rovers fails by construction: its goals are
-reached only by \textsc{communicate} actions with five or six parameters,
-while no domain in that fold's training set has a schema with more than four,
-so the decoder never learns to fill those positions.
+\textbf{Where does zero-shot transfer fail?} Three held-out domains stay
+near zero for every learned system and seed. Spanner is the relaxation dead
+end described above. Blocks is a transfer failure, not a representation
+one: trained on Blocks, the same representation solves 98\% of the hard band
+(the settled flag makes well-placedness, which message passing cannot
+compute for tall towers, a feature), but held out, only some unselected
+snapshots solve small instances (the final snapshot of one seed: 76\% easy,
+6\% hard). Logistics is not solved within
+500 steps; at 1000 steps one seed solves 13 of 150 test instances, with plans
+6--15 times LAMA's length, and in failed runs 69\% of actions fly airplanes
+back and forth. The FF rule solves no Logistics instance either.
 
 \textbf{Limitations.} The representation covers STRIPS with types and
 negative preconditions. Conditional effects (e.g., Caldera), quantified
 conditions, and equality constraints are outside it; so are action schemas
 beyond the decoder's argument cap (Organic Synthesis has schemas with up
-to 31 parameters). Grounding is per visited state, not per task,
-but its cost grows with the number of applicable actions.
+to 31 parameters). Grounding is per visited state, not per task, and the
+planning layer adds a relaxed-plan computation per state; both grow with the
+number of ground actions. The planning layer inherits the delete
+relaxation's blind spots (Spanner). Zero-shot results are two seeds with
+large spread between them, and the in-domain and ladder results are one.
 
 \section{Conclusion}
 
-\todonum{Write once the results are in.} \gadar{} is a policy for classical
-planning that takes the domain description as input and constructs grounded
-actions in domains never seen in training, without search. Few-shot
-adaptation, lifted successor generation, richer PDDL fragments, and
-probabilistic settings remain future work.
+\gadar{} is a policy for classical planning that takes the domain
+description as input and constructs grounded actions in domains never seen
+in training, without search. Describing symbols by their roles, binding
+ground applicability to the lifted description, and supplying
+delete-relaxation information as flags lets one policy solve instances
+several times its training size in four of eight held-out domains, where a
+control with the domain in its weights transfers to two. The planning
+layer's information, executed as a fixed rule, is stronger still on most
+of these domains. A cross-domain policy is now possible; making it
+reliably better than the heuristic information it is given, and stable
+across seeds, is the next problem. Few-shot adaptation, lifted successor
+generation, and richer PDDL fragments are natural extensions.
 
 \bibliography{references}
 

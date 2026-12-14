@@ -74,8 +74,9 @@ def _current_band_files():
     return _BANDS
 
 
-def _results(paths):
-    """{epoch: {split: [n, solved]}} from GABAR_GOAL_PROGRESS jsonl files."""
+def _results(paths, min_n=1):
+    """{epoch: {split: % solved}} from GABAR_GOAL_PROGRESS jsonl files. A split with
+    fewer than min_n problems (a band still being evaluated) is left out."""
     # [n, solved within 500 steps, solved at all, any rollout ran past 500]. Since
     # 2026-12-10 the all3 configs run to 1000 steps; their first 500 are identical
     # to a 500-step run, so the primary number stays the 500-step one.
@@ -108,7 +109,7 @@ def _results(paths):
         c[3] = c[3] or steps > 501
     out = {}
     for e, d in agg.items():
-        out[e] = {s: round(100 * v[1] / v[0]) for s, v in d.items() if v[0]}
+        out[e] = {s: round(100 * v[1] / v[0]) for s, v in d.items() if v[0] >= min_n}
         long = {s: round(100 * v[2] / v[0]) for s, v in d.items() if v[0] and v[3]}
         if long:
             out[e]["cap1000"] = long

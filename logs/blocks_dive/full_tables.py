@@ -1,53 +1,71 @@
-"""Held-out table rows for the full representation + Transport (C1): two-seed mean
-per band, the FF helpful-action rule and plain GADAR, for each checkpoint rule
-(final snapshot / loss rule) and step cap (500 / 1000).
-Writes ICAPS27/tables/zeroshot_full_<rule>_<cap>.tex (row bodies, like
-tools/paper_tables.py) and prints them.
+"""Paper tables for the full representation (GADAR = lifted + binding + chain +
+planning layer; C1). Two training sets: the seven suite domains (configs
+dive_loo_all3_*) and the seven plus Transport (dive_loo_all3t_*, all3x for the
+Gripper/Logistics seed-10 folds: same configuration). Seeds 10 and 11.
+
+Writes (row bodies, like tools/paper_tables.py):
+  ICAPS27/tables/zeroshot_main.tex       hard band: Rand, Goal rule, FF rule,
+                                         UNION, GADAR-CHAIN (from zeroshot_ext.tex),
+                                         GADAR, GADAR+T (2-seed means, loss rule, 500 steps)
+  ICAPS27/tables/zeroshot_full_<variant>_<rule>_<cap>.tex
+                                         easy/medium/hard: 2-seed mean | seed 10 | seed 11 | FF rule
+Reads logs/blocks_dive/finals_now.txt (tools/all3_finals.py output).
 
 500-step numbers for the FF rule are read from its 1000-step run when no 500-step
 run exists: the executor is deterministic, so a 1000-step rollout's first 500 steps
 are the 500-step rollout (success within 500 steps = success with length <= 500).
 """
-import glob, json, re
+import glob, json, re, subprocess
 
-DOMS = [("grid", "Grid", "grid_ipcc"), ("visitall", "Visitall", "visitall_ipcc"),
-        ("rovers", "Rovers", "rovers_ipcc"), ("gripper", "Gripper", "gripper_ipcc"),
-        ("manyblocks", "Blocks", "manyblocks_ipcc_big"), ("miconic", "Miconic", "miconic_ipcc"),
-        ("logistics", "Logistics", "logistics_ipcc"), ("spanner", "Spanner", "spanner_ipcc")]
-PLAIN = {"visitall": (98, 76, 48)}  # plain GADAR (joint_chain), p2 protocol; 0 elsewhere
+DOMS = [("manyblocks", "Blocks", "manyblocks_ipcc_big"), ("gripper", "Gripper", "gripper_ipcc"),
+        ("miconic", "Miconic", "miconic_ipcc"), ("visitall", "Visitall", "visitall_ipcc"),
+        ("grid", "Grid", "grid_ipcc"), ("logistics", "Logistics", "logistics_ipcc"),
+        ("spanner", "Spanner", "spanner_ipcc"), ("rovers", "Rovers", "rovers_ipcc")]   # zeroshot_ext.tex order
 BANDS = ("easy", "medium", "hard")
+T = "ICAPS27/tables/"
 
 
-def learned():
-    R, v = {}, None
-    for l in open("logs/blocks_dive/finals_now.txt"):
-        if l.startswith("=="):
-            v = l.split()[1]; continue
+def finals(prefix):
+    out = subprocess.run(["python", "tools/all3_finals.py", prefix], stdout=subprocess.PIPE,
+                         universal_newlines=True).stdout
+    R = {}
+    for l in out.splitlines():
         m = re.match(r"(\w+)\s+s(\d+)\s+e(\d+)\s+val \S+\s+bands500 (\S+)\s+bands1000 (\S+)", l)
         if m:
-            R.setdefault((v, m[1], m[2]), []).append((int(m[3]), m[4], m[5]))
+            R.setdefault((m[1], m[2]), []).append((int(m[3]), m[4], m[5]))
     return R
 
 
-def pick(R, d, s):
-    # Gripper/Logistics seed 10 trained as all3x (Transport only): same configuration
-    for v in (["all3x", "all3t"] if d in ("gripper", "logistics") else ["all3t"]):
-        r = R.get((v, d, s))
-        if r and (v == "all3t" or s == "10" or not R.get(("all3t", d, s))):
-            return sorted(r)
+ALL3, ALL3T, ALL3X = finals("dive_loo_all3"), finals("dive_loo_all3t"), finals("dive_loo_all3x")
+
+
+def runs(variant, d, s):
+    """Sorted [(epoch, bands500, bands1000)]: first = loss-rule pick, last = final."""
+    if variant == "all3":
+        return sorted(ALL3[(d, s)])
+    r = ALL3T.get((d, s)) or ALL3X.get((d, s))
+    return sorted(r)
 
 
 def nums(t):
     return [int(re.sub(r"\[.*", "", x)) for x in t.split("/")]
 
 
+def cell(variant, d, rule, cap):
+    out = []
+    for s in ("10", "11"):
+        r = runs(variant, d, s)
+        e = r[-1] if rule == "final" else r[0]
+        out.append(nums(e[1] if cap == 500 else e[2]))
+    return [round((a + b) / 2) for a, b in zip(*out)], out[0], out[1]
+
+
 def ff(dom, cap):
     out = []
     for b in BANDS:
-        f500 = f"logs/blocks_dive/rule_helpful_{dom}.json"
-        f1000 = f"logs/blocks_dive/rule_helpful_{dom}_cap1000.json"
         pp = None
-        for f in ([f500] if cap == 500 else []) + [f1000]:
+        for f in ([f"logs/blocks_dive/rule_helpful_{dom}.json"] if cap == 500 else []) + \
+                 [f"logs/blocks_dive/rule_helpful_{dom}_cap1000.json"]:
             try:
                 e = json.load(open(f)).get(f"{dom.capitalize()}@{b}")
             except FileNotFoundError:
@@ -57,32 +75,86 @@ def ff(dom, cap):
         if pp is None:  # sharded run (Logistics medium/hard at 1000)
             pp = [p for f in glob.glob(f"logs/blocks_dive/shards/rule_helpful_{dom}_{b}_cap1000_*.json")
                   for e in json.load(open(f)).values() for p in e["per_problem"]]
-        if not pp:
-            out.append(None); continue
         ok = sum(1 for p in pp if p["success_rate"] > 0 and min(p["plan_lengths"] or [10**9]) <= cap)
         out.append(round(100 * ok / len(pp)))
     return out
 
 
-R = learned()
-for rule in ("final", "loss"):
-    for cap in (500, 1000):
-        rows, means = [], []
-        for d, name, dom in DOMS:
-            a, b = pick(R, d, "10"), pick(R, d, "11")
-            i = -1 if rule == "final" else 0
-            k = 1 if cap == 500 else 2
-            m = [round((x + y) / 2) for x, y in zip(nums(a[i][k]), nums(b[i][k]))]
-            f = ff(dom, cap)
-            g = PLAIN.get(d, (0, 0, 0))
-            means.append(m)
-            cell = lambda x: "--" if x is None else str(x)
-            rows.append(f"{name} & " + " & ".join(map(str, m)) + " & " + " & ".join(map(cell, f))
-                        + " & " + " & ".join(map(str, g)) + r" \\")
-        avg = [round(sum(c) / len(c)) for c in zip(*means)]
-        rows.append(r"\midrule Mean & " + " & ".join(map(str, avg)) + r" & & & & & & \\")
-        body = (f"% GENERATED by logs/blocks_dive/full_tables.py - rule={rule}, cap={cap}.\n"
-                "% cols: ours (2-seed mean) easy med hard | FF rule easy med hard | plain GADAR easy med hard\n"
-                + "\n".join(rows) + "\n")
-        open(f"ICAPS27/tables/zeroshot_full_{rule}_{cap}.tex", "w").write(body)
-        print(f"== {rule} {cap}\n{body}")
+def j(xs):
+    return " & ".join(map(str, xs))
+
+
+HDR = "% GENERATED by logs/blocks_dive/full_tables.py - do not edit by hand.\n"
+
+# main table: hard band
+ext = {l.split("&")[0].strip(): [int(x) for x in re.findall(r"\d+", l.split("&", 1)[1])]
+       for l in open(T + "zeroshot_ext.tex") if "&" in l and "Mean" not in l}
+rows, cols = [], []
+for d, name, dom in DOMS:
+    rand, goal, union, chain = ext[name][0], ext[name][1], ext[name][2], ext[name][3]
+    vals = [rand, goal, ff(dom, 500)[2], union, chain,
+            cell("all3", d, "loss", 500)[0][2], cell("all3t", d, "loss", 500)[0][2]]
+    cols.append(vals)
+    rows.append(f"{name} & {j(vals)} \\\\")
+rows.append(r"\midrule Mean & " + j([round(sum(c) / len(c)) for c in zip(*cols)]) + r" \\")
+open(T + "zeroshot_main.tex", "w").write(HDR + "\n".join(rows) + "\n")
+print("== main (hard)\n" + "\n".join(rows))
+
+for variant in ("all3", "all3t"):
+    for rule in ("loss", "final"):
+        for cap in (500, 1000):
+            rows, means = [], []
+            for d, name, dom in DOMS:
+                m, a, b = cell(variant, d, rule, cap)
+                means.append(m)
+                rows.append(f"{name} & {j(m)} & {j(a)} & {j(b)} & {j(ff(dom, cap))} \\\\")
+            rows.append(r"\midrule Mean & " + j([round(sum(c) / len(c)) for c in zip(*means)])
+                        + r" & & & & & & & & & \\")
+            open(T + f"zeroshot_full_{variant}_{rule}_{cap}.tex", "w").write(HDR + "\n".join(rows) + "\n")
+            print(f"== {variant} {rule} {cap}\n" + "\n".join(rows))
+
+# In-domain (Table 2): GABAR, GADAR-CHAIN_1, GADAR-CHAIN_8 from tools/paper_tables.py's
+# indomain.tex, + GADAR_1 (dive_sd_all3_<d>) and GADAR_8 (dive_all8_all3) at their
+# LOSS-RULE snapshots (tools/select_checkpoint.py --log <training log>), seed 10.
+import os, sys
+sys.path.insert(0, "tools")
+import all3_status as S
+SD_PICK = {"grid": 50, "gripper": 50, "logistics": 50, "manyblocks": 150, "miconic": 100,
+           "rovers": 100, "spanner": 50, "visitall": 50}
+ALL8_PICK = 50
+
+
+def band_res(files, epoch):
+    r = S._results(files, min_n=50).get(epoch)   # complete bands only
+    return [r.get(b) if r else None for b in BANDS]
+
+
+def fmt(x):
+    return r"\todonum{?}" if x is None else str(x)
+
+
+for bi, band in enumerate(BANDS):
+    src = {"hard": T + "indomain.tex", "easy": T + "easy/indomain.tex", "medium": T + "medium/indomain.tex"}[band]
+    old = {l.split("&")[0].strip(): [int(x) for x in re.findall(r"\d+", l.split("&", 1)[1])]
+           for l in open(src) if "&" in l and "Mean" not in l}
+    # paper_tables.py's in-domain tables (2026-11-28) predate the single-robot Gripper
+    # bands (2026-12-09); the re-tests (cache/results/p2_sd_gabar_gripper_final,
+    # p2_sd_jc_gripper_final, p2_all8_jc_final, *_20261209_*.json) solve every band.
+    old["Gripper"] = [100, 100, 100]
+    rows, cols = [], []
+    for d, name, dom in DOMS:
+        tag = f"sd_all3_{d}"
+        files = [os.path.join(S.DIVE, f"eval_{tag}.jsonl"), os.path.join(S.ACCT2, f"eval_{tag}.jsonl")]
+        if d == "gripper":
+            files = [f.replace(".jsonl", "_v2.jsonl") for f in files]
+        g1 = band_res(files, SD_PICK[d])[bi]
+        g8 = band_res([os.path.join(S.DIVE, f"eval_all8_all3_{dom}.jsonl")], ALL8_PICK)[bi]
+        v = old[name] + [g1, g8]
+        cols.append(v)
+        rows.append(f"{name} & " + " & ".join(map(fmt, v)) + r" \\")
+    means = [fmt(None if any(x is None for x in c) else round(sum(c) / len(c))) for c in zip(*cols)]
+    rows.append(r"\midrule Mean & " + " & ".join(means) + r" \\")
+    out = {"hard": T + "indomain_main.tex", "easy": T + "easy/indomain_main.tex",
+           "medium": T + "medium/indomain_main.tex"}[band]
+    open(out, "w").write(HDR + "\n".join(rows) + "\n")
+    print(f"== in-domain {band}\n" + "\n".join(rows))

@@ -1,3 +1,4 @@
+\PassOptionsToPackage{table,svgnames}{xcolor} % aaai2027.sty loads xcolor without options
 \documentclass[letterpaper]{article} % DO NOT CHANGE THIS
 \usepackage{aaai2027}  % DO NOT CHANGE THIS
 % Supplementary material for the ICAPS-27 submission (separate PDF, anonymized,
@@ -19,13 +20,15 @@
 \PassOptionsToPackage{table}{xcolor}
 \usepackage{amsfonts}
 \usepackage{amsmath}
-\usepackage[table,svgnames]{xcolor}
+\usepackage{xcolor}
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1 }\makeatother % \input breaks \bottomrule in a tabular
 \pdfinfo{
 /TemplateVersion (2027.1)
 }
 \setcounter{secnumdepth}{1}
 
 \newcommand{\gadar}{GADAR}
+\newcommand{\gchain}{\gadar{}-CHAIN}
 \newcommand{\union}{UNION}
 \newcommand{\gstruct}{\gadar{}-STRUCT}
 \newcommand{\glift}{\gadar{}-LIFT}
@@ -54,9 +57,9 @@ groundings and open goal atoms. The rungs of the ladder are prefixes of this
 procedure: \union{} runs lines 1--3 with symbol-identity features in place of
 $X$; \gstruct{} runs lines 1--3 with structural classes; \glift{} adds lines
 4--5 without occurrence nodes, linking predicate symbols directly to schemas;
-\gbind{} runs lines 1--7; \gadar{} runs all of it. The ``\gadar{} $-$ $c$''
-ablations run everything except the lines of component $c$, at \gadar{}'s
-feature widths.
+\gbind{} runs lines 1--7; \gchain{} runs lines 1--10 and 12; \gadar{} runs
+all of it. The ``\gchain{} $-$ $c$'' ablations run lines 1--10 and 12 except
+the lines of component $c$, at \gchain{}'s feature widths.
 
 \begin{algorithm}[t]
 \caption{Construction of the \gadar{} graph for $(s, G, D)$}
@@ -86,6 +89,10 @@ feature widths.
 \STATE compute $\mathrm{gdist}(a)$ by breadth-first search over
   \textit{enables} from the schemas adding a goal predicate; mark objects in
   open goal atoms
+\STATE planning layer: $h^{\mathrm{add}}$ and FF's relaxed plan from $s$;
+  bucket $h^{\mathrm{add}}$ on open goal literals; flag schema nodes and
+  $E_{\mathrm{act}}$ slots of helpful and of goal-regression groundings; flag
+  settled objects
 \STATE emit $X$, $R$ as indicator vectors; widths depend only on the arity
   caps $(k_p, k_a)$
 \end{algorithmic}
@@ -103,6 +110,23 @@ and dominates re-featurization on large instances. A one-effect schema
 (pddlgym stores its effect as a single literal rather than a conjunction) and
 a negative precondition each need explicit handling; an audit tool recomputes
 every edge from the PDDL text and compares it with the graph.
+
+\textbf{Planning layer.} Line 11 grounds the task once per problem
+(pyperplan's grounder and its $h^{\mathrm{add}}$/FF implementation) and, per
+state, runs the forward $h^{\mathrm{add}}$ pass and FF's backward relaxed-plan
+extraction. An open goal literal gets one of seven bucket flags for its
+$h^{\mathrm{add}}$ value ($1$, $2$, $3$--$4$, $5$--$8$, $9$--$16$, $17{+}$,
+unreachable). A ground action is \emph{helpful} if it is applicable and in the
+relaxed plan; it is a \emph{regression} action if it adds the only false
+precondition of some action that adds an open goal atom. A schema node is
+flagged if any of its applicable groundings is, and a schema--object edge of
+slot $j$ if some flagged grounding puts that object at slot $j$. An object is
+\emph{settled} if it is the first argument of some goal atom, every such atom
+holds, and their other arguments are settled (objects of no goal atom count as
+settled; cycles count as settled). All are flags, so the representation stays
+invariant to renaming. FF breaks ties between equally good achievers in the
+order of an internal hash; we fix the hash seed so that graphs are
+reproducible.
 
 \section{Encoder, Decoding, and Training}
 
@@ -146,7 +170,7 @@ labelled states from their LAMA-first plans.}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-Domain & Train problems & Train states & Val-ID states & Val-OOD states \\
+Domain & Problems & States & Val-ID & Val-OOD \\
 \midrule
 Blocks     & 200 & 4{,}216 & 1{,}088 & 1{,}718 \\
 Gripper    & 147 & 7{,}287 & 2{,}454 & 4{,}981 \\
@@ -185,7 +209,7 @@ training or validation state.
 \toprule
 Setting & Value \\
 \midrule
-Message-passing rounds / width / heads & 9 / 64 / 1 \\
+Rounds / width / heads & 9 / 64 / 1 \\
 MLP layers per block; global node & 2; on \\
 GRU layers & 3 \\
 Beam: schemas, objects per slot & 2, 3 \\
@@ -193,8 +217,8 @@ Optimizer, learning rate & Adam, $5\cdot10^{-4}$ \\
 Batch size, epochs & 64, 500 (all systems) \\
 Dropout, weight decay & 0, 0 \\
 Snapshots & every 50 epochs (10 per run) \\
-Execution bound & 500 steps \\
-Training plans & Fast Downward \texttt{lama-first} \\
+Execution bound (steps) & 500 (also 1000) \\
+Training plans & FD \texttt{lama-first} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -217,36 +241,218 @@ visited state, the executor samples among the other applicable proposals,
 seeded per problem so the outcome does not depend on the order in which an
 evaluation harness interleaves problems; a rollout with no applicable
 proposal fails. The random baseline chooses uniformly among applicable
-actions under the same executor (3 rollouts per instance); the goal-feature
-rule ranks applicable actions by the information \gadar{}'s chain layer
-encodes.
+actions under the same executor (3 rollouts per instance); the goal rule
+ranks applicable actions by the information the chain layer encodes (achieves
+an open goal atom, then deletes no true goal atom, then schema goal distance,
+then the number of goal-relevant arguments, ties at random); the FF rule
+inserts membership in FF's helpful actions as the third key. The full
+representation and the FF rule were also run with a 1000-step bound. The
+executor is deterministic given the problem, so the first 500 steps of a
+1000-step rollout are the 500-step rollout, and 500-step coverage is read off
+the same runs.
+
+\textbf{Transport.} \gadar{}$^{+T}$ adds the Transport domain of the IPC-2023
+learning track to every fold's training set: 79 of its training instances
+(every fifth held out as Val-ID; Val-OOD is its 20 smallest test instances).
+No Transport instance is ever tested. The same domain was one of six
+IPC-2023 domains (with Childsnack, Ferry, Floortile, Satellite, and Sokoban)
+added to \gchain{}'s training set in Table~\ref{tab:ext}.
 
 \section{Results on Every Band}
+
+\textbf{Zero-shot, without the planning layer.} Table~\ref{tab:zs_em} gives
+the easy and medium bands of the main paper's Table~2 for the systems
+without the planning layer, and Table~\ref{tab:ext} the effect of six more
+training domains on \gchain{}.
 
 \begin{table}[t]
 \small
 \centering
 \caption{Zero-shot coverage (\%) on the easy and medium bands of each held-out
-domain (hard band: main paper).}
+domain (hard band: main paper). Goal: the goal rule. CHAIN: \gchain{}.}
+\label{tab:zs_em}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lcccc|cccc@{}}
 \toprule
 & \multicolumn{4}{c|}{Easy} & \multicolumn{4}{c}{Medium} \\
-Held out & Rand & Rule & \union{} & \gadar{} & Rand & Rule & \union{} & \gadar{} \\
+Held out & Rand & Goal & \union{} & CHAIN & Rand & Goal & \union{} & CHAIN \\
 \midrule
-\input{tables/zeroshot_easy_medium.tex}
+\tabinput{tables/zeroshot_easy_medium.tex}
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{table}[t]
 \small
 \centering
-\caption{In-domain coverage (\%), easy band.}
-\begin{tabular}{@{}lccc@{}}
+\caption{Zero-shot coverage (\%), hard band. CHAIN$^{+6}$: \gchain{} trained
+on the same seven domains plus six IPC-2023 learning-track domains
+(Childsnack, Ferry, Floortile, Satellite, Sokoban, Transport).}
+\label{tab:ext}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
 \toprule
-Domain & GABAR & \gadar{}$_1$ & \gadar{}$_8$ \\
+Held out & Rand & Goal & \union{} & CHAIN & CHAIN$^{+6}$ \\
 \midrule
-\input{tables/easy/indomain.tex}
+\tabinput{tables/zeroshot_ext.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Zero-shot, full representation.} Tables~\ref{tab:full_all3t_loss_500}
+to~\ref{tab:full_all3_final_1000} report \gadar{} and \gadar{}$^{+T}$ per seed
+and band, at the selected snapshot (the paper's rule) and at the final one,
+with 500 and 1000 steps, beside the FF rule under the same bound. Three
+readings. First, the two seeds often disagree by more than the difference
+between systems. Second, the final snapshot is not better on average than
+the selected one but different: it gains Blocks and Miconic and loses
+Gripper, where longer training erodes the held-out policy's avoidance of
+delivered balls. Third, doubling the step bound adds more for the learned
+policy (\gadar{}$^{+T}$, selected: 27\% to 38\% hard) than for the FF rule (44\%
+to 51\%), because the policy's failures are mostly slow rather than stuck,
+except on Spanner, where both reach a dead end within a few steps, and
+Logistics, where the policy shuttles airplanes: at 1000 steps it solves a few
+instances with plans 6--15 times LAMA's length.
+
+\begin{table*}[t]
+\small
+\centering
+\caption{Zero-shot coverage (\%) on the easy (E), medium (M), and hard (H) bands. \gadar{}$^{+T}$, selected snapshot, 500 steps: the numbers behind the main paper's last column, per seed and band.}
+\label{tab:full_all3t_loss_500}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l|ccc|ccc|ccc|ccc@{}}
+\toprule
+& \multicolumn{3}{c|}{Mean of seeds} & \multicolumn{3}{c|}{Seed 10} & \multicolumn{3}{c|}{Seed 11} & \multicolumn{3}{c}{FF rule} \\
+Held out & E & M & H & E & M & H & E & M & H & E & M & H \\
+\midrule
+\tabinput{tables/zeroshot_full_all3t_loss_500.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+\begin{table*}[t]
+\small
+\centering
+\caption{Zero-shot coverage (\%) on the easy (E), medium (M), and hard (H) bands. \gadar{} (seven training domains), selected snapshot, 500 steps.}
+\label{tab:full_all3_loss_500}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l|ccc|ccc|ccc|ccc@{}}
+\toprule
+& \multicolumn{3}{c|}{Mean of seeds} & \multicolumn{3}{c|}{Seed 10} & \multicolumn{3}{c|}{Seed 11} & \multicolumn{3}{c}{FF rule} \\
+Held out & E & M & H & E & M & H & E & M & H & E & M & H \\
+\midrule
+\tabinput{tables/zeroshot_full_all3_loss_500.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+\begin{table*}[t]
+\small
+\centering
+\caption{Zero-shot coverage (\%) on the easy (E), medium (M), and hard (H) bands. \gadar{}$^{+T}$, final snapshot (epoch 500, or the last one saved), 500 steps.}
+\label{tab:full_all3t_final_500}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l|ccc|ccc|ccc|ccc@{}}
+\toprule
+& \multicolumn{3}{c|}{Mean of seeds} & \multicolumn{3}{c|}{Seed 10} & \multicolumn{3}{c|}{Seed 11} & \multicolumn{3}{c}{FF rule} \\
+Held out & E & M & H & E & M & H & E & M & H & E & M & H \\
+\midrule
+\tabinput{tables/zeroshot_full_all3t_final_500.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+\begin{table*}[t]
+\small
+\centering
+\caption{Zero-shot coverage (\%) on the easy (E), medium (M), and hard (H) bands. \gadar{}, final snapshot, 500 steps.}
+\label{tab:full_all3_final_500}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l|ccc|ccc|ccc|ccc@{}}
+\toprule
+& \multicolumn{3}{c|}{Mean of seeds} & \multicolumn{3}{c|}{Seed 10} & \multicolumn{3}{c|}{Seed 11} & \multicolumn{3}{c}{FF rule} \\
+Held out & E & M & H & E & M & H & E & M & H & E & M & H \\
+\midrule
+\tabinput{tables/zeroshot_full_all3_final_500.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+\begin{table*}[t]
+\small
+\centering
+\caption{Zero-shot coverage (\%) on the easy (E), medium (M), and hard (H) bands. \gadar{}$^{+T}$, selected snapshot, 1000 steps.}
+\label{tab:full_all3t_loss_1000}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l|ccc|ccc|ccc|ccc@{}}
+\toprule
+& \multicolumn{3}{c|}{Mean of seeds} & \multicolumn{3}{c|}{Seed 10} & \multicolumn{3}{c|}{Seed 11} & \multicolumn{3}{c}{FF rule} \\
+Held out & E & M & H & E & M & H & E & M & H & E & M & H \\
+\midrule
+\tabinput{tables/zeroshot_full_all3t_loss_1000.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+\begin{table*}[t]
+\small
+\centering
+\caption{Zero-shot coverage (\%) on the easy (E), medium (M), and hard (H) bands. \gadar{}, selected snapshot, 1000 steps.}
+\label{tab:full_all3_loss_1000}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l|ccc|ccc|ccc|ccc@{}}
+\toprule
+& \multicolumn{3}{c|}{Mean of seeds} & \multicolumn{3}{c|}{Seed 10} & \multicolumn{3}{c|}{Seed 11} & \multicolumn{3}{c}{FF rule} \\
+Held out & E & M & H & E & M & H & E & M & H & E & M & H \\
+\midrule
+\tabinput{tables/zeroshot_full_all3_loss_1000.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+\begin{table*}[t]
+\small
+\centering
+\caption{Zero-shot coverage (\%) on the easy (E), medium (M), and hard (H) bands. \gadar{}$^{+T}$, final snapshot, 1000 steps.}
+\label{tab:full_all3t_final_1000}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l|ccc|ccc|ccc|ccc@{}}
+\toprule
+& \multicolumn{3}{c|}{Mean of seeds} & \multicolumn{3}{c|}{Seed 10} & \multicolumn{3}{c|}{Seed 11} & \multicolumn{3}{c}{FF rule} \\
+Held out & E & M & H & E & M & H & E & M & H & E & M & H \\
+\midrule
+\tabinput{tables/zeroshot_full_all3t_final_1000.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+\begin{table*}[t]
+\small
+\centering
+\caption{Zero-shot coverage (\%) on the easy (E), medium (M), and hard (H) bands. \gadar{}, final snapshot, 1000 steps.}
+\label{tab:full_all3_final_1000}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l|ccc|ccc|ccc|ccc@{}}
+\toprule
+& \multicolumn{3}{c|}{Mean of seeds} & \multicolumn{3}{c|}{Seed 10} & \multicolumn{3}{c|}{Seed 11} & \multicolumn{3}{c}{FF rule} \\
+Held out & E & M & H & E & M & H & E & M & H & E & M & H \\
+\midrule
+\tabinput{tables/zeroshot_full_all3_final_1000.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{In-domain.} Tables~\ref{tab:id_easy} and~\ref{tab:id_medium} give
+the easy and medium bands of the main paper's Table~3. Gripper's bands were
+rebuilt with single-robot instances after the main experiments (the earlier
+bands mixed in 5--13-robot instances, so they measured agent count rather
+than size); every in-domain model was re-tested on the rebuilt bands.
+
+\begin{table}[t]
+\small
+\centering
+\caption{In-domain coverage (\%), easy band.}
+\label{tab:id_easy}
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Domain & GABAR & CHAIN$_1$ & CHAIN$_8$ & \gadar{}$_1$ & \gadar{}$_8$ \\
+\midrule
+\tabinput{tables/easy/indomain_main.tex}
 \bottomrule
 \end{tabular}
 \end{table}
@@ -255,11 +461,13 @@ Domain & GABAR & \gadar{}$_1$ & \gadar{}$_8$ \\
 \small
 \centering
 \caption{In-domain coverage (\%), medium band.}
-\begin{tabular}{@{}lccc@{}}
+\label{tab:id_medium}
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lccccc@{}}
 \toprule
-Domain & GABAR & \gadar{}$_1$ & \gadar{}$_8$ \\
+Domain & GABAR & CHAIN$_1$ & CHAIN$_8$ & \gadar{}$_1$ & \gadar{}$_8$ \\
 \midrule
-\input{tables/medium/indomain.tex}
+\tabinput{tables/medium/indomain_main.tex}
 \bottomrule
 \end{tabular}
 \end{table}
@@ -279,14 +487,15 @@ each spelling.
 \caption{Coverage (\%) on the original (predicate-typed) and typed spellings.}
 \label{tab:typed}
 \setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lccc|ccc@{}}
 \toprule
 & \multicolumn{3}{c|}{Original} & \multicolumn{3}{c}{Typed twin} \\
 & Easy & Med. & Hard & Easy & Med. & Hard \\
 \midrule
-\input{tables/typed.tex}
+\tabinput{tables/typed.tex}
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \section{Renaming Invariance}
