@@ -283,7 +283,10 @@ def main():
               f"{args.proposals or 'all'}, monitor={args.monitor} ===")
 
         per_problem = []
-        bar = tqdm(range(n), desc=f"{key:32s}", unit="prob")
+        shard = os.environ.get("GABAR_RULE_SHARD")  # "k/K": problems with idx % K == k only
+        idxs = [i for i in range(n) if not shard
+                or i % int(shard.split("/")[1]) == int(shard.split("/")[0])]
+        bar = tqdm(idxs, desc=f"{key:32s}", unit="prob")
         for idx in bar:
             rate, lengths, secs = run_problem(
                 env, idx, args.max_plan_length, args.rollouts, args.seed,
@@ -296,7 +299,7 @@ def main():
             bar.set_postfix(cov=f"{cov:.1f}%")
         bar.close()
 
-        coverage = 100 * sum(p["success_rate"] for p in per_problem) / n
+        coverage = 100 * sum(p["success_rate"] for p in per_problem) / len(per_problem)
         all_lengths = [l for p in per_problem for l in p["plan_lengths"]]
         avg_len = sum(all_lengths) / len(all_lengths) if all_lengths else None
         results[key] = {
