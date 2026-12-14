@@ -115,7 +115,8 @@ for variant in ("all3", "all3t"):
 
 # In-domain (Table 2): GABAR, GADAR-CHAIN_1, GADAR-CHAIN_8 from tools/paper_tables.py's
 # indomain.tex, + GADAR_1 (dive_sd_all3_<d>) and GADAR_8 (dive_all8_all3) at their
-# LOSS-RULE snapshots (tools/select_checkpoint.py --log <training log>), seed 10.
+# LOSS-RULE snapshots (tools/select_checkpoint.py --log <training log>); GADAR_1 = mean of
+# seeds 10 and 11, GADAR_8 seed 10.
 import os, sys
 sys.path.insert(0, "tools")
 import all3_status as S
@@ -148,6 +149,11 @@ for bi, band in enumerate(BANDS):
         if d == "gripper":
             files = [f.replace(".jsonl", "_v2.jsonl") for f in files]
         g1 = band_res(files, SD_PICK[d])[bi]
+        # seed 11 (eval_losspick.sh: one file per domain, holding only its loss-rule pick)
+        f11 = [os.path.join(S.DIVE, f"eval_{tag}_s11.jsonl"), os.path.join(S.ACCT2, f"eval_{tag}_s11.jsonl")]
+        r11 = S._results(f11, min_n=50)
+        g1b = next(iter(r11.values())).get(band) if len(r11) == 1 else None
+        g1 = None if g1 is None or g1b is None else round((g1 + g1b) / 2)   # 2-seed mean
         g8 = band_res([os.path.join(S.DIVE, f"eval_all8_all3_{dom}.jsonl")], ALL8_PICK)[bi]
         v = old[name] + [g1, g8]
         cols.append(v)

@@ -76,7 +76,7 @@ eight domains. A multi-task control that keeps symbol identities in its
 weights solves 13\%, and \gadar{} without the delete-relaxation features 6\%.
 A fixed rule that follows FF's helpful actions solves 44\%: the learned
 policy matches it on Grid and exceeds it on Gripper, but stays below it on
-the other domains. Trained on one domain, \gadar{} solves 77\% of the
+the other domains. Trained on one domain, \gadar{} solves 81\% of the
 largest test instances, against 53\% for GABAR, the per-domain policy it
 extends; one \gadar{} policy trained on all eight domains solves 72\%.
 \end{abstract}
@@ -535,9 +535,9 @@ features it is given.
 \textbf{Metrics and implementation.} Coverage is the percentage of
 instances solved within 500 steps. All learned systems use batch size 64,
 learning rate $5\cdot10^{-4}$, and the encoder and decoder settings of
-GABAR. \gadar{} and \gadar{}$^{+T}$ zero-shot results are means over two
-seeds (per-seed results in the supplementary material); all other results
-are for one seed. Training ran on single NVIDIA V100 (32\,GB),
+GABAR. \gadar{} and \gadar{}$^{+T}$ zero-shot results and single-domain
+\gadar{} results are means over two seeds (per-seed results in the
+supplementary material); all other results are for one seed. Training ran on single NVIDIA V100 (32\,GB),
 RTX~8000, A40, and H100 GPUs with 4--8 CPU cores and 32--64\,GB of
 memory; no per-instance time limit is imposed on the policy beyond the step
 bound. Software: Fast Downward commit 83dfcd7, PyTorch 2.6.0, PyTorch
@@ -571,6 +571,7 @@ Held out & Rand & Goal & FF & \union{} & CHAIN & \gadar{} & \gadar{}$^{+T}$ \\
 \small
 \caption{In-domain coverage (\%) on the hard test band. Subscript 1: one
 model per domain; 8: one model for all eight domains. CHAIN: \gchain{}.
+\gadar{}$_1$: mean of two seeds.
 Same splits, selection rule, and decoding for all.}
 \label{table:indomain}
 \setlength{\tabcolsep}{2.8pt}
@@ -687,20 +688,27 @@ more than the difference: the selected \gchain{}$_1$ checkpoint solves no
 Spanner instance, GABAR all of them. Per-domain differences are large in
 both directions: \gchain{}$_1$ is ahead on Grid (68\% vs.\ 8\%) and
 Logistics (88\% vs.\ 40\%) and behind on Visitall (18\% vs.\ 44\%). With the
-delete-relaxation features, \gadar{}$_1$ solves 77\% of the hard band (91\%
-easy, 83\% medium). It is ahead of GABAR on Blocks (82\% vs.\ 0\%), Grid
-(76\% vs.\ 8\%), Logistics (72\% vs.\ 40\%), and Rovers (70\% vs.\ 34\%),
-and behind on Visitall (14\% vs.\ 44\%). One \gchain{} model trained on all eight domains matches the eight
+delete-relaxation features, \gadar{}$_1$ solves 81\% of the hard band (93\%
+easy, 86\% medium; mean of two seeds). It is ahead of GABAR on Blocks (90\%
+vs.\ 0\%), Grid (83\% vs.\ 8\%), Logistics (79\% vs.\ 40\%), and Rovers
+(79\% vs.\ 34\%), and behind on Visitall (15\% vs.\ 44\%). One \gchain{} model trained on all eight domains matches the eight
 single-domain models on average (53\% vs.\ 51\% hard; 70\% vs.\ 64\% easy);
 it recovers Spanner (100\%) and improves Visitall (82\% vs.\ 18\%), but loses
 most of Logistics (6\% vs.\ 88\%) and Rovers (8\% vs.\ 36\%). One \gadar{}
 model trained on all eight domains solves 72\% (84\% easy, 82\% medium),
-against 77\% for the eight single-domain \gadar{} models: it loses Blocks
-(0\% vs.\ 82\%) and gains Visitall (60\% vs.\ 14\%). Our GABAR numbers
+against 81\% for the eight single-domain \gadar{} models: it loses Blocks
+(0\% vs.\ 90\%) and gains Visitall (60\% vs.\ 15\%). Our GABAR numbers
 are lower than those published \citep{gabar}. The test instances differ
 (ours are larger), and we have not separated how much of the gap comes from
 the instances and how much from the training pipeline; all learned systems
 here share one pipeline, the same splits, checkpoint rule, and step bound.
+Suboptimal training plans are not the cause: trained on optimal plans
+(Fast Downward with LM-cut) instead of LAMA-first plans, GABAR solves fewer
+hard instances (Logistics 0\%, Rovers 10\%, against 40\% and 34\%), while
+\gadar{}$_1$ is unchanged or better (Logistics 78\%, Rovers 86\%, against
+72\% and 70\% for the same seed). LM-cut fails on many validation
+instances within 300\,s, so these runs select their checkpoint by
+validation loss against LAMA-first plans.
 
 \textbf{Remaining failures.} Three held-out domains remain near zero for
 every learned system and seed. Spanner is the dead end of the delete
@@ -720,7 +728,7 @@ conditions, and equality constraints are outside it; so are action schemas
 beyond the decoder's argument cap (Organic Synthesis has schemas with up
 to 31 parameters). Grounding is per visited state, not per task, and the delete-relaxation features add a relaxed-plan computation per state; both grow with the
 number of ground actions. These features inherit the delete relaxation's blind spots (Spanner). Zero-shot results are two seeds with
-large spread between them, and the in-domain and ladder results are one.
+a large spread between them; the ladder and most in-domain results are one.
 
 \section{Conclusion}
 
