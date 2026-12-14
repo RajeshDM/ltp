@@ -377,6 +377,21 @@ tools/all3_status.py               the full-representation study (2026-12-09:
                                    (select_checkpoint --log <training log>) via
                                    p4_peek.sh PEEK_TAG=final [PEEK_SEED=11] ->
                                    logs/zs_progress/<cfg>[_s11]_final.jsonl
+logs/blocks_dive/full_tables.py    the ICAPS-27 paper's tables for the full
+                                   representation (GADAR = joint_chain_settle +
+                                   relaxed plan + goal regression; the old
+                                   joint_chain system is GADAR-CHAIN, macro
+                                   \gchain, in paper_tables.py's ladder/typed
+                                   rows): zeroshot_main.tex (hard band, 2-seed
+                                   means, loss rule, 500 steps), zeroshot_full_
+                                   <all3|all3t>_<loss|final>_<500|1000>.tex
+                                   (per seed + FF rule) and indomain_main.tex
+                                   (+ easy/, medium/). In-domain GADAR cells read
+                                   the loss-rule snapshot's eval_sd_all3_* /
+                                   eval_all8_all3_* records, COMPLETE bands only
+                                   (all3_status._results(min_n=50): a band still
+                                   being evaluated otherwise reads as a
+                                   percentage of the problems done so far)
 campaign/jobs/zs_progress.sh       zero-shot failure analysis per LOO fold:
                                    all snapshots on the held-out domain's
                                    @val_id/@val_ood + the selected one on its
