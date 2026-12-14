@@ -89,7 +89,7 @@ the lines of component $c$, at \gchain{}'s feature widths.
 \STATE compute $\mathrm{gdist}(a)$ by breadth-first search over
   \textit{enables} from the schemas adding a goal predicate; mark objects in
   open goal atoms
-\STATE planning layer: $h^{\mathrm{add}}$ and FF's relaxed plan from $s$;
+\STATE delete-relaxation features: $h^{\mathrm{add}}$ and FF's relaxed plan from $s$;
   bucket $h^{\mathrm{add}}$ on open goal literals; flag schema nodes and
   $E_{\mathrm{act}}$ slots of helpful and of goal-regression groundings; flag
   settled objects
@@ -111,7 +111,7 @@ and dominates re-featurization on large instances. A one-effect schema
 a negative precondition each need explicit handling; an audit tool recomputes
 every edge from the PDDL text and compares it with the graph.
 
-\textbf{Planning layer.} Line 11 grounds the task once per problem
+\textbf{Delete-relaxation features.} Line 11 grounds the task once per problem
 (pyperplan's grounder and its $h^{\mathrm{add}}$/FF implementation) and, per
 state, runs the forward $h^{\mathrm{add}}$ pass and FF's backward relaxed-plan
 extraction. An open goal literal gets one of seven bucket flags for its
@@ -156,7 +156,7 @@ features rather than chains of index nodes; occurrence nodes carrying exact
 argument-to-slot pairs) and in purpose. A heuristic graph supports one number
 read from a global embedding, so the LLG has no ground actions and no
 applicability information. A policy graph must contain the decoder's targets
-and the evidence for scoring them; the binding layer supplies it in $D$'s own
+and the evidence for scoring them; binding edges supply it in $D$'s own
 vocabulary.
 
 \section{Data and Splits}
@@ -242,7 +242,7 @@ seeded per problem so the outcome does not depend on the order in which an
 evaluation harness interleaves problems; a rollout with no applicable
 proposal fails. The random baseline chooses uniformly among applicable
 actions under the same executor (3 rollouts per instance); the goal rule
-ranks applicable actions by the information the chain layer encodes (achieves
+ranks applicable actions by the information the chain edges and goal features encode (achieves
 an open goal atom, then deletes no true goal atom, then schema goal distance,
 then the number of goal-relevant arguments, ties at random); the FF rule
 inserts membership in FF's helpful actions as the third key. The full
@@ -260,9 +260,9 @@ added to \gchain{}'s training set in Table~\ref{tab:ext}.
 
 \section{Results on Every Band}
 
-\textbf{Zero-shot, without the planning layer.} Table~\ref{tab:zs_em} gives
+\textbf{Zero-shot, without the delete-relaxation features.} Table~\ref{tab:zs_em} gives
 the easy and medium bands of the main paper's Table~2 for the systems
-without the planning layer, and Table~\ref{tab:ext} the effect of six more
+without the delete-relaxation features, and Table~\ref{tab:ext} the effect of six more
 training domains on \gchain{}.
 
 \begin{table}[t]
@@ -303,17 +303,18 @@ Held out & Rand & Goal & \union{} & CHAIN & CHAIN$^{+6}$ \\
 \textbf{Zero-shot, full representation.} Tables~\ref{tab:full_all3t_loss_500}
 to~\ref{tab:full_all3_final_1000} report \gadar{} and \gadar{}$^{+T}$ per seed
 and band, at the selected snapshot (the paper's rule) and at the final one,
-with 500 and 1000 steps, beside the FF rule under the same bound. Three
-readings. First, the two seeds often disagree by more than the difference
-between systems. Second, the final snapshot is not better on average than
-the selected one but different: it gains Blocks and Miconic and loses
-Gripper, where longer training erodes the held-out policy's avoidance of
-delivered balls. Third, doubling the step bound adds more for the learned
-policy (\gadar{}$^{+T}$, selected: 27\% to 38\% hard) than for the FF rule (44\%
-to 51\%), because the policy's failures are mostly slow rather than stuck,
-except on Spanner, where both reach a dead end within a few steps, and
-Logistics, where the policy shuttles airplanes: at 1000 steps it solves a few
-instances with plans 6--15 times LAMA's length.
+with 500 and 1000 steps, beside the FF rule under the same bound. The two
+seeds often differ by more than the systems do. The final checkpoint is not
+better on average than the selected one, but its results are distributed
+differently: Blocks and Miconic improve and Gripper drops, because with
+longer training the held-out policy increasingly picks up balls that are
+already delivered. Doubling the step bound helps the learned policy more
+(\gadar{}$^{+T}$, selected checkpoint: 27\% to 38\% of the hard band) than
+the FF rule (44\% to 51\%), because most of the policy's failures are slow
+rather than stuck. The exceptions are Spanner, where both reach a dead end
+within a few steps, and Logistics, where the policy flies airplanes back and
+forth; at 1000 steps it solves a few Logistics instances, with plans 6 to 15
+times longer than LAMA's.
 
 \begin{table*}[t]
 \small
@@ -479,7 +480,11 @@ declare PDDL types. We built typed twins of both domains (types declared,
 type facts removed from the initial state, every other fact unchanged) and
 verified on seeded rollouts that every state has the same applicable actions
 in both spellings. Table~\ref{tab:typed} compares models trained and tested on
-each spelling.
+each spelling. The results are not the same. On the hard band, \gchain{}
+solves far fewer instances on the typed spelling (Grid 20\% vs.\ 68\%,
+Logistics 0\% vs.\ 88\%); GABAR solves more on typed Grid (22\% vs.\ 8\%)
+and fewer on typed Logistics (4\% vs.\ 40\%). We have not identified the cause; the
+main paper reports the original spellings.
 
 \begin{table}[t]
 \small
