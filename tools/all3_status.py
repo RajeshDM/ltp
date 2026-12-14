@@ -110,7 +110,7 @@ def _results(paths, min_n=1):
     out = {}
     for e, d in agg.items():
         out[e] = {s: round(100 * v[1] / v[0]) for s, v in d.items() if v[0] >= min_n}
-        long = {s: round(100 * v[2] / v[0]) for s, v in d.items() if v[0] and v[3]}
+        long = {s: round(100 * v[2] / v[0]) for s, v in d.items() if v[0] >= min_n and v[3]}
         if long:
             out[e]["cap1000"] = long
     return out
