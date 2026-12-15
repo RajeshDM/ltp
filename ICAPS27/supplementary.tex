@@ -438,7 +438,8 @@ Held out & E & M & H & E & M & H & E & M & H & E & M & H \\
 \end{table*}
 
 \textbf{In-domain.} Tables~\ref{tab:id_easy} and~\ref{tab:id_medium} give
-the easy and medium bands of the main paper's Table~3. Gripper's bands were
+the easy and medium bands of the main paper's Table~3, and
+Table~\ref{tab:id_seeds} the two seeds of the single-domain \gadar{} models. Gripper's bands were
 rebuilt with single-robot instances after the main experiments (the earlier
 bands mixed in 5--13-robot instances, so they measured agent count rather
 than size); every in-domain model was re-tested on the rebuilt bands.
@@ -469,6 +470,30 @@ Domain & GABAR & CHAIN$_1$ & CHAIN$_8$ & \gadar{}$_1$ & \gadar{}$_8$ \\
 Domain & GABAR & CHAIN$_1$ & CHAIN$_8$ & \gadar{}$_1$ & \gadar{}$_8$ \\
 \midrule
 \tabinput{tables/medium/indomain_main.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\small
+\centering
+\caption{In-domain coverage (\%) of the single-domain \gadar{} models per
+seed; the main paper reports their mean.}
+\label{tab:id_seeds}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l|ccc|ccc@{}}
+\toprule
+& \multicolumn{3}{c|}{Seed 10} & \multicolumn{3}{c}{Seed 11} \\
+Domain & E & M & H & E & M & H \\
+\midrule
+Blocks & 100 & 98 & 82 & 100 & 100 & 98 \\
+Gripper & 100 & 100 & 100 & 100 & 100 & 100 \\
+Miconic & 100 & 100 & 100 & 100 & 100 & 100 \\
+Visitall & 86 & 28 & 14 & 94 & 68 & 16 \\
+Grid & 92 & 84 & 76 & 98 & 90 & 90 \\
+Logistics & 100 & 90 & 72 & 90 & 88 & 86 \\
+Spanner & 100 & 100 & 100 & 100 & 100 & 100 \\
+Rovers & 52 & 64 & 70 & 70 & 72 & 88 \\
 \bottomrule
 \end{tabular}
 \end{table}

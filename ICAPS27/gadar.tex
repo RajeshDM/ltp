@@ -75,8 +75,8 @@ one related training domain added) and solves some of them in four of the
 eight domains. A multi-task control that keeps symbol identities in its
 weights solves 13\%, and \gadar{} without the delete-relaxation features 6\%.
 A fixed rule that follows FF's helpful actions solves 44\%: the learned
-policy matches it on Grid and exceeds it on Gripper, but stays below it on
-the other domains. Trained on one domain, \gadar{} solves 81\% of the
+policy matches it on Grid, exceeds it on Gripper only when the related
+domain is in training, and never exceeds it elsewhere. Trained on one domain, \gadar{} solves 81\% of the
 largest test instances, against 53\% for GABAR, the per-domain policy it
 extends; one \gadar{} policy trained on all eight domains solves 72\%.
 \end{abstract}
@@ -163,8 +163,9 @@ enter the graph as binary features, so no symbol name reaches the network.
   (Tables~\ref{table:zeroshot} and~\ref{table:ladder}).
 \item A comparison with non-learned rules under the same execution
   procedure. A rule that follows FF's helpful actions is a strong policy on
-  unseen domains; the learned policy matches or exceeds it on two of the
-  eight (Grid and Gripper).
+  unseen domains; the learned policy matches it on Grid and exceeds it on
+  Gripper when a related domain is added to training, and is below it on
+  average.
 \item In-domain results: trained on one domain, the representation without
   the delete-relaxation features performs like GABAR on average, and with
   them better; one policy trained on all eight domains replaces eight
@@ -190,10 +191,10 @@ inputs, and we adopt their structural features and lifted domain graphs.
 They differ in output: a heuristic leaves action selection to search, which stays in the planning loop. \citet{goose_v2} prove an
 expressiveness limitation of message passing on the LLG and name lifted
 policy learning as open; binding edges add the ground applicability the
-LLG lacks. We do not compare with learned heuristics. Every test instance
-in our splits is solved by LAMA-first within 600\,s by construction, so
-search with a strong heuristic solves all of them; the question here is
-whether a policy without search transfers.
+LLG lacks. We do not compare with learned heuristics. Outside Spanner, every
+test instance in our splits is solved by LAMA-first within 600\,s by
+construction, so search with a strong heuristic solves them; the question
+here is whether a policy without search transfers.
 
 \textbf{Learned policies for planning.} Generalized policy learning aims at
 policies that transfer across instances of a domain \citep{approx_Policy_iter,
@@ -702,18 +703,22 @@ are lower than those published \citep{gabar}. The test instances differ
 (ours are larger), and we have not separated how much of the gap comes from
 the instances and how much from the training pipeline; all learned systems
 here share one pipeline, the same splits, checkpoint rule, and step bound.
-Suboptimal training plans are not the cause: trained on optimal plans
-(Fast Downward with LM-cut) instead of LAMA-first plans, GABAR solves fewer
-hard instances (Logistics 0\%, Rovers 10\%, against 40\% and 34\%), while
-\gadar{}$_1$ is unchanged or better (Logistics 78\%, Rovers 86\%, against
-72\% and 70\% for the same seed). LM-cut fails on many validation
-instances within 300\,s, so these runs select their checkpoint by
-validation loss against LAMA-first plans.
+We also trained on optimal plans (Fast Downward with LM-cut) instead of
+LAMA-first plans, with one seed on two domains. On Rovers, where LM-cut
+solves all 312 training instances, GABAR solves 10\% of the hard band
+(34\% with LAMA-first plans) and \gadar{}$_1$ 86\% (70\%). On Logistics,
+LM-cut solves only 107 of the 156 training instances, so plan quality and
+training-set size change together: GABAR solves 0\% at the selected
+checkpoint and 22\% at the final one (40\%), and \gadar{}$_1$ 78\% (72\%).
+Optimal plans thus do not raise GABAR's coverage in our pipeline. These runs
+select their checkpoint by validation loss against LAMA-first plans, since
+LM-cut times out on larger validation instances.
 
-\textbf{Remaining failures.} Three held-out domains remain near zero for
-every learned system and seed. Spanner is the dead end of the delete
+\textbf{Remaining failures.} On three held-out domains \gadar{} and
+\gadar{}$^{+T}$ solve no hard instance at the selected checkpoint, with
+either seed. Spanner is the dead end of the delete
 relaxation described above. Blocks fails in transfer but not in
-representation: trained on Blocks, \gadar{} solves 82\% of the hard band,
+representation: trained on Blocks, \gadar{} solves 90\% of the hard band,
 helped by the settled-object feature, which message passing cannot compute
 for tall towers; held out, only some checkpoints that the rule does not
 select solve small instances (the final checkpoint of one seed: 76\% easy,
