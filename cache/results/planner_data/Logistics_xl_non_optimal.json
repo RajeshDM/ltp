@@ -1,0 +1,106 @@
+{
+    "logistics_xl_val_band/ve_pfile_a-1_c-16_s-2_p-18_t-16_v113842.pddl": [
+        125,
+        0.7257447242736816
+    ],
+    "logistics_xl_val_band/ve_pfile_a-1_c-16_s-2_p-20_t-16_v471253.pddl": [
+        123,
+        0.6692142486572266
+    ],
+    "logistics_xl_val_band/ve_pfile_a-1_c-18_s-2_p-13_t-18_v728758.pddl": [
+        69,
+        0.6540861129760742
+    ],
+    "logistics_xl_val_band/ve_pfile_a-1_c-18_s-2_p-13_t-18_v923657.pddl": [
+        94,
+        0.5616273880004883
+    ],
+    "logistics_xl_val_band/ve_pfile_a-2_c-19_s-2_p-21_t-19_v200091.pddl": [
+        122,
+        0.918140172958374
+    ],
+    "logistics_xl_val_band/ve_pfile_a-2_c-19_s-2_p-22_t-19_v411738.pddl": [
+        155,
+        1.0609898567199707
+    ],
+    "logistics_xl_val_band/vh_pfile_a-1_c-26_s-2_p-13_t-26_v900490.pddl": [
+        97,
+        0.7760307788848877
+    ],
+    "logistics_xl_val_band/vh_pfile_a-1_c-26_s-2_p-14_t-26_v177984.pddl": [
+        91,
+        0.7660567760467529
+    ],
+    "logistics_xl_val_band/vm_pfile_a-1_c-22_s-2_p-10_t-22_v206628.pddl": [
+        76,
+        0.5441379547119141
+    ],
+    "logistics_xl_val_band/vm_pfile_a-1_c-22_s-2_p-10_t-22_v265964.pddl": [
+        59,
+        0.482424259185791
+    ],
+    "logistics_xl_val_band/vm_pfile_a-1_c-24_s-2_p-11_t-24_v300497.pddl": [
+        70,
+        0.5558700561523438
+    ],
+    "logistics_xl_val_band/vm_pfile_a-1_c-24_s-2_p-14_t-24_v500936.pddl": [
+        104,
+        0.8631956577301025
+    ],
+    "logistics_xl_val_band/vm_pfile_a-2_c-23_s-2_p-24_t-23_v418111.pddl": [
+        179,
+        1.3566083908081055
+    ],
+    "logistics_xl_val_band/vm_pfile_a-2_c-25_s-2_p-21_t-25_v866215.pddl": [
+        130,
+        1.143052339553833
+    ],
+    "logistics_xl_val_band/vm_pfile_a-2_c-25_s-2_p-23_t-25_v602565.pddl": [
+        169,
+        1.7755324840545654
+    ],
+    "logistics_xl_val_band/vm_pfile_a-2_c-21_s-2_p-10_t-21_v236240.pddl": [
+        71,
+        0.5579648017883301
+    ],
+    "logistics_xl_val_band/vm_pfile_a-2_c-21_s-2_p-10_t-21_v356308.pddl": [
+        68,
+        0.5602316856384277
+    ],
+    "logistics_xl_val_band/vm_pfile_a-2_c-23_s-2_p-18_t-23_v773939.pddl": [
+        124,
+        1.0427734851837158
+    ],
+    "logistics_xl_val_band/vh_pfile_a-2_c-27_s-2_p-21_t-27_v905661.pddl": [
+        139,
+        1.4777770042419434
+    ],
+    "logistics_xl_val_band/vh_pfile_a-2_c-27_s-2_p-24_t-27_v292134.pddl": [
+        171,
+        2.3033056259155273
+    ],
+    "logistics_xl_val_band/vh_pfile_a-2_c-29_s-2_p-23_t-29_v885917.pddl": [
+        167,
+        2.1209230422973633
+    ],
+    "logistics_xl_val_band/vh_pfile_a-2_c-29_s-2_p-24_t-29_v176569.pddl": [
+        169,
+        1.8417229652404785
+    ],
+    "logistics_xl_val_band/ve_pfile_a-1_c-20_s-2_p-11_t-20_v282402.pddl": [
+        79,
+        0.5882947444915771
+    ],
+    "logistics_xl_val_band/ve_pfile_a-1_c-20_s-2_p-13_t-20_v616391.pddl": [
+        93,
+        0.734133243560791
+    ],
+    "logistics_xl_val_band/ve_pfile_a-2_c-17_s-2_p-13_t-17_v369995.pddl": [
+        86,
+        0.5964052677154541
+    ],
+    "logistics_xl_val_band/ve_pfile_a-2_c-17_s-2_p-15_t-17_v342513.pddl": [
+        103,
+        0.995124340057373
+    ]
+}

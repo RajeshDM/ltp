@@ -1642,5 +1642,1805 @@
     "manyblocks_ipcc_big_test/blocks39_task49.pddl": [
         150,
         0.31646013259887695
+    ],
+    "manyblocks_ipcc_big/blocks06_task01.pddl": [
+        32,
+        0.35303664207458496
+    ],
+    "manyblocks_ipcc_big/blocks06_task02.pddl": [
+        10,
+        0.23025846481323242
+    ],
+    "manyblocks_ipcc_big/blocks06_task03.pddl": [
+        8,
+        0.2279980182647705
+    ],
+    "manyblocks_ipcc_big/blocks06_task04.pddl": [
+        16,
+        0.23031210899353027
+    ],
+    "manyblocks_ipcc_big/blocks06_task05.pddl": [
+        18,
+        0.23348045349121094
+    ],
+    "manyblocks_ipcc_big/blocks06_task06.pddl": [
+        12,
+        0.23153305053710938
+    ],
+    "manyblocks_ipcc_big/blocks06_task07.pddl": [
+        18,
+        0.2307264804840088
+    ],
+    "manyblocks_ipcc_big/blocks06_task08.pddl": [
+        10,
+        0.23232483863830566
+    ],
+    "manyblocks_ipcc_big/blocks06_task09.pddl": [
+        14,
+        0.22913742065429688
+    ],
+    "manyblocks_ipcc_big/blocks06_task10.pddl": [
+        6,
+        0.2318711280822754
+    ],
+    "manyblocks_ipcc_big/blocks06_task100.pddl": [
+        26,
+        0.23194479942321777
+    ],
+    "manyblocks_ipcc_big/blocks06_task11.pddl": [
+        18,
+        0.23056244850158691
+    ],
+    "manyblocks_ipcc_big/blocks06_task12.pddl": [
+        18,
+        0.23145723342895508
+    ],
+    "manyblocks_ipcc_big/blocks06_task13.pddl": [
+        20,
+        0.24516940116882324
+    ],
+    "manyblocks_ipcc_big/blocks06_task14.pddl": [
+        16,
+        0.2358541488647461
+    ],
+    "manyblocks_ipcc_big/blocks06_task15.pddl": [
+        14,
+        0.23218560218811035
+    ],
+    "manyblocks_ipcc_big/blocks06_task16.pddl": [
+        14,
+        0.2284388542175293
+    ],
+    "manyblocks_ipcc_big/blocks06_task17.pddl": [
+        14,
+        0.23044610023498535
+    ],
+    "manyblocks_ipcc_big/blocks06_task18.pddl": [
+        22,
+        0.2253434658050537
+    ],
+    "manyblocks_ipcc_big/blocks06_task19.pddl": [
+        10,
+        0.23467659950256348
+    ],
+    "manyblocks_ipcc_big/blocks06_task20.pddl": [
+        14,
+        0.2332158088684082
+    ],
+    "manyblocks_ipcc_big/blocks06_task21.pddl": [
+        14,
+        0.2323312759399414
+    ],
+    "manyblocks_ipcc_big/blocks06_task22.pddl": [
+        12,
+        0.2326338291168213
+    ],
+    "manyblocks_ipcc_big/blocks06_task23.pddl": [
+        14,
+        0.22911834716796875
+    ],
+    "manyblocks_ipcc_big/blocks06_task24.pddl": [
+        12,
+        0.23360610008239746
+    ],
+    "manyblocks_ipcc_big/blocks06_task25.pddl": [
+        18,
+        0.23296093940734863
+    ],
+    "manyblocks_ipcc_big/blocks06_task26.pddl": [
+        10,
+        0.23153066635131836
+    ],
+    "manyblocks_ipcc_big/blocks06_task27.pddl": [
+        14,
+        0.23068737983703613
+    ],
+    "manyblocks_ipcc_big/blocks06_task28.pddl": [
+        8,
+        0.22338247299194336
+    ],
+    "manyblocks_ipcc_big/blocks06_task29.pddl": [
+        10,
+        0.2288196086883545
+    ],
+    "manyblocks_ipcc_big/blocks06_task30.pddl": [
+        16,
+        0.22622013092041016
+    ],
+    "manyblocks_ipcc_big/blocks06_task81.pddl": [
+        10,
+        0.2237076759338379
+    ],
+    "manyblocks_ipcc_big/blocks06_task82.pddl": [
+        12,
+        0.22954583168029785
+    ],
+    "manyblocks_ipcc_big/blocks06_task83.pddl": [
+        12,
+        0.2291407585144043
+    ],
+    "manyblocks_ipcc_big/blocks06_task84.pddl": [
+        8,
+        0.23130536079406738
+    ],
+    "manyblocks_ipcc_big/blocks06_task85.pddl": [
+        18,
+        0.24318671226501465
+    ],
+    "manyblocks_ipcc_big/blocks06_task86.pddl": [
+        8,
+        0.24172067642211914
+    ],
+    "manyblocks_ipcc_big/blocks06_task87.pddl": [
+        16,
+        0.23254060745239258
+    ],
+    "manyblocks_ipcc_big/blocks06_task88.pddl": [
+        20,
+        0.23191380500793457
+    ],
+    "manyblocks_ipcc_big/blocks06_task89.pddl": [
+        14,
+        0.23686838150024414
+    ],
+    "manyblocks_ipcc_big/blocks06_task90.pddl": [
+        12,
+        0.2336263656616211
+    ],
+    "manyblocks_ipcc_big/blocks06_task91.pddl": [
+        10,
+        0.2317337989807129
+    ],
+    "manyblocks_ipcc_big/blocks06_task92.pddl": [
+        12,
+        0.33997559547424316
+    ],
+    "manyblocks_ipcc_big/blocks06_task93.pddl": [
+        12,
+        0.23821735382080078
+    ],
+    "manyblocks_ipcc_big/blocks06_task94.pddl": [
+        20,
+        0.24020123481750488
+    ],
+    "manyblocks_ipcc_big/blocks06_task95.pddl": [
+        12,
+        0.2376084327697754
+    ],
+    "manyblocks_ipcc_big/blocks06_task96.pddl": [
+        22,
+        0.23533940315246582
+    ],
+    "manyblocks_ipcc_big/blocks06_task97.pddl": [
+        12,
+        0.23908042907714844
+    ],
+    "manyblocks_ipcc_big/blocks06_task98.pddl": [
+        8,
+        0.23446416854858398
+    ],
+    "manyblocks_ipcc_big/blocks06_task99.pddl": [
+        20,
+        0.23857712745666504
+    ],
+    "manyblocks_ipcc_big/blocks07_task01.pddl": [
+        36,
+        0.23862624168395996
+    ],
+    "manyblocks_ipcc_big/blocks07_task02.pddl": [
+        12,
+        0.23723578453063965
+    ],
+    "manyblocks_ipcc_big/blocks07_task03.pddl": [
+        18,
+        0.24262428283691406
+    ],
+    "manyblocks_ipcc_big/blocks07_task04.pddl": [
+        24,
+        0.23920941352844238
+    ],
+    "manyblocks_ipcc_big/blocks07_task05.pddl": [
+        12,
+        0.2408907413482666
+    ],
+    "manyblocks_ipcc_big/blocks07_task06.pddl": [
+        22,
+        0.23955917358398438
+    ],
+    "manyblocks_ipcc_big/blocks07_task07.pddl": [
+        16,
+        0.25400519371032715
+    ],
+    "manyblocks_ipcc_big/blocks07_task08.pddl": [
+        16,
+        0.24177789688110352
+    ],
+    "manyblocks_ipcc_big/blocks07_task09.pddl": [
+        18,
+        0.24355530738830566
+    ],
+    "manyblocks_ipcc_big/blocks07_task10.pddl": [
+        26,
+        0.2448279857635498
+    ],
+    "manyblocks_ipcc_big/blocks07_task100.pddl": [
+        30,
+        0.24213457107543945
+    ],
+    "manyblocks_ipcc_big/blocks07_task11.pddl": [
+        16,
+        0.23970770835876465
+    ],
+    "manyblocks_ipcc_big/blocks07_task12.pddl": [
+        36,
+        0.24439263343811035
+    ],
+    "manyblocks_ipcc_big/blocks07_task13.pddl": [
+        16,
+        0.2397921085357666
+    ],
+    "manyblocks_ipcc_big/blocks07_task14.pddl": [
+        20,
+        0.24265360832214355
+    ],
+    "manyblocks_ipcc_big/blocks07_task15.pddl": [
+        28,
+        0.2420368194580078
+    ],
+    "manyblocks_ipcc_big/blocks07_task16.pddl": [
+        18,
+        0.24236392974853516
+    ],
+    "manyblocks_ipcc_big/blocks07_task17.pddl": [
+        20,
+        0.2422330379486084
+    ],
+    "manyblocks_ipcc_big/blocks07_task18.pddl": [
+        16,
+        0.23609566688537598
+    ],
+    "manyblocks_ipcc_big/blocks07_task19.pddl": [
+        14,
+        0.23868417739868164
+    ],
+    "manyblocks_ipcc_big/blocks07_task20.pddl": [
+        18,
+        0.24277710914611816
+    ],
+    "manyblocks_ipcc_big/blocks07_task21.pddl": [
+        18,
+        0.23839211463928223
+    ],
+    "manyblocks_ipcc_big/blocks07_task22.pddl": [
+        38,
+        0.2410140037536621
+    ],
+    "manyblocks_ipcc_big/blocks07_task23.pddl": [
+        14,
+        0.2366619110107422
+    ],
+    "manyblocks_ipcc_big/blocks07_task24.pddl": [
+        22,
+        0.2423086166381836
+    ],
+    "manyblocks_ipcc_big/blocks07_task25.pddl": [
+        28,
+        0.2419724464416504
+    ],
+    "manyblocks_ipcc_big/blocks07_task26.pddl": [
+        20,
+        0.2384953498840332
+    ],
+    "manyblocks_ipcc_big/blocks07_task27.pddl": [
+        28,
+        0.23836326599121094
+    ],
+    "manyblocks_ipcc_big/blocks07_task28.pddl": [
+        16,
+        0.24910306930541992
+    ],
+    "manyblocks_ipcc_big/blocks07_task29.pddl": [
+        18,
+        0.25589585304260254
+    ],
+    "manyblocks_ipcc_big/blocks07_task30.pddl": [
+        30,
+        0.24232721328735352
+    ],
+    "manyblocks_ipcc_big/blocks07_task81.pddl": [
+        18,
+        0.23975181579589844
+    ],
+    "manyblocks_ipcc_big/blocks07_task82.pddl": [
+        14,
+        0.24102044105529785
+    ],
+    "manyblocks_ipcc_big/blocks07_task83.pddl": [
+        20,
+        0.24110198020935059
+    ],
+    "manyblocks_ipcc_big/blocks07_task84.pddl": [
+        20,
+        0.24128150939941406
+    ],
+    "manyblocks_ipcc_big/blocks07_task85.pddl": [
+        26,
+        0.49512290954589844
+    ],
+    "manyblocks_ipcc_big/blocks07_task86.pddl": [
+        18,
+        0.24802207946777344
+    ],
+    "manyblocks_ipcc_big/blocks07_task87.pddl": [
+        16,
+        0.24107623100280762
+    ],
+    "manyblocks_ipcc_big/blocks07_task88.pddl": [
+        18,
+        0.24142885208129883
+    ],
+    "manyblocks_ipcc_big/blocks07_task89.pddl": [
+        24,
+        0.24494719505310059
+    ],
+    "manyblocks_ipcc_big/blocks07_task90.pddl": [
+        16,
+        0.24182438850402832
+    ],
+    "manyblocks_ipcc_big/blocks07_task91.pddl": [
+        14,
+        0.24314522743225098
+    ],
+    "manyblocks_ipcc_big/blocks07_task92.pddl": [
+        18,
+        0.24259138107299805
+    ],
+    "manyblocks_ipcc_big/blocks07_task93.pddl": [
+        24,
+        0.24038100242614746
+    ],
+    "manyblocks_ipcc_big/blocks07_task94.pddl": [
+        12,
+        0.24297022819519043
+    ],
+    "manyblocks_ipcc_big/blocks07_task95.pddl": [
+        10,
+        0.24297022819519043
+    ],
+    "manyblocks_ipcc_big/blocks07_task96.pddl": [
+        14,
+        0.23984670639038086
+    ],
+    "manyblocks_ipcc_big/blocks07_task97.pddl": [
+        20,
+        0.24150562286376953
+    ],
+    "manyblocks_ipcc_big/blocks07_task98.pddl": [
+        20,
+        0.2410447597503662
+    ],
+    "manyblocks_ipcc_big/blocks07_task99.pddl": [
+        12,
+        0.25666308403015137
+    ],
+    "manyblocks_ipcc_big/blocks08_task01.pddl": [
+        32,
+        0.24854826927185059
+    ],
+    "manyblocks_ipcc_big/blocks08_task02.pddl": [
+        20,
+        0.24311113357543945
+    ],
+    "manyblocks_ipcc_big/blocks08_task03.pddl": [
+        22,
+        0.24248719215393066
+    ],
+    "manyblocks_ipcc_big/blocks08_task04.pddl": [
+        24,
+        0.2431638240814209
+    ],
+    "manyblocks_ipcc_big/blocks08_task05.pddl": [
+        20,
+        0.24601221084594727
+    ],
+    "manyblocks_ipcc_big/blocks08_task06.pddl": [
+        20,
+        0.24413228034973145
+    ],
+    "manyblocks_ipcc_big/blocks08_task07.pddl": [
+        14,
+        0.24210572242736816
+    ],
+    "manyblocks_ipcc_big/blocks08_task08.pddl": [
+        26,
+        0.243851900100708
+    ],
+    "manyblocks_ipcc_big/blocks08_task09.pddl": [
+        18,
+        0.24231386184692383
+    ],
+    "manyblocks_ipcc_big/blocks08_task10.pddl": [
+        20,
+        0.24631881713867188
+    ],
+    "manyblocks_ipcc_big/blocks08_task100.pddl": [
+        16,
+        0.24996352195739746
+    ],
+    "manyblocks_ipcc_big/blocks08_task11.pddl": [
+        24,
+        0.24382376670837402
+    ],
+    "manyblocks_ipcc_big/blocks08_task12.pddl": [
+        26,
+        0.24544787406921387
+    ],
+    "manyblocks_ipcc_big/blocks08_task13.pddl": [
+        24,
+        0.24516701698303223
+    ],
+    "manyblocks_ipcc_big/blocks08_task14.pddl": [
+        28,
+        0.2510197162628174
+    ],
+    "manyblocks_ipcc_big/blocks08_task15.pddl": [
+        18,
+        0.24585962295532227
+    ],
+    "manyblocks_ipcc_big/blocks08_task16.pddl": [
+        16,
+        0.24426865577697754
+    ],
+    "manyblocks_ipcc_big/blocks08_task17.pddl": [
+        18,
+        0.24570679664611816
+    ],
+    "manyblocks_ipcc_big/blocks08_task18.pddl": [
+        44,
+        0.24670767784118652
+    ],
+    "manyblocks_ipcc_big/blocks08_task19.pddl": [
+        18,
+        0.24645280838012695
+    ],
+    "manyblocks_ipcc_big/blocks08_task20.pddl": [
+        26,
+        0.24686670303344727
+    ],
+    "manyblocks_ipcc_big/blocks08_task21.pddl": [
+        16,
+        0.248809814453125
+    ],
+    "manyblocks_ipcc_big/blocks08_task22.pddl": [
+        22,
+        0.2578873634338379
+    ],
+    "manyblocks_ipcc_big/blocks08_task23.pddl": [
+        44,
+        0.2458040714263916
+    ],
+    "manyblocks_ipcc_big/blocks08_task24.pddl": [
+        14,
+        0.2460765838623047
+    ],
+    "manyblocks_ipcc_big/blocks08_task25.pddl": [
+        20,
+        0.24741673469543457
+    ],
+    "manyblocks_ipcc_big/blocks08_task26.pddl": [
+        24,
+        0.24584555625915527
+    ],
+    "manyblocks_ipcc_big/blocks08_task27.pddl": [
+        30,
+        0.2632172107696533
+    ],
+    "manyblocks_ipcc_big/blocks08_task28.pddl": [
+        20,
+        0.3343620300292969
+    ],
+    "manyblocks_ipcc_big/blocks08_task29.pddl": [
+        22,
+        0.24906110763549805
+    ],
+    "manyblocks_ipcc_big/blocks08_task30.pddl": [
+        22,
+        0.24492669105529785
+    ],
+    "manyblocks_ipcc_big/blocks08_task81.pddl": [
+        22,
+        0.24301528930664062
+    ],
+    "manyblocks_ipcc_big/blocks08_task82.pddl": [
+        26,
+        0.24694538116455078
+    ],
+    "manyblocks_ipcc_big/blocks08_task83.pddl": [
+        18,
+        0.24201750755310059
+    ],
+    "manyblocks_ipcc_big/blocks08_task84.pddl": [
+        24,
+        0.24556517601013184
+    ],
+    "manyblocks_ipcc_big/blocks08_task85.pddl": [
+        20,
+        0.2435626983642578
+    ],
+    "manyblocks_ipcc_big/blocks08_task86.pddl": [
+        14,
+        0.24140405654907227
+    ],
+    "manyblocks_ipcc_big/blocks08_task87.pddl": [
+        28,
+        0.2467026710510254
+    ],
+    "manyblocks_ipcc_big/blocks08_task88.pddl": [
+        30,
+        0.24320411682128906
+    ],
+    "manyblocks_ipcc_big/blocks08_task89.pddl": [
+        18,
+        0.24308562278747559
+    ],
+    "manyblocks_ipcc_big/blocks08_task90.pddl": [
+        18,
+        0.24277377128601074
+    ],
+    "manyblocks_ipcc_big/blocks08_task91.pddl": [
+        10,
+        0.23805928230285645
+    ],
+    "manyblocks_ipcc_big/blocks08_task92.pddl": [
+        18,
+        0.256317138671875
+    ],
+    "manyblocks_ipcc_big/blocks08_task93.pddl": [
+        36,
+        0.24450922012329102
+    ],
+    "manyblocks_ipcc_big/blocks08_task94.pddl": [
+        22,
+        0.24761056900024414
+    ],
+    "manyblocks_ipcc_big/blocks08_task95.pddl": [
+        28,
+        0.2451462745666504
+    ],
+    "manyblocks_ipcc_big/blocks08_task96.pddl": [
+        22,
+        0.24586105346679688
+    ],
+    "manyblocks_ipcc_big/blocks08_task97.pddl": [
+        22,
+        0.24616122245788574
+    ],
+    "manyblocks_ipcc_big/blocks08_task98.pddl": [
+        22,
+        0.24379611015319824
+    ],
+    "manyblocks_ipcc_big/blocks08_task99.pddl": [
+        22,
+        0.2442793846130371
+    ],
+    "manyblocks_ipcc_big/blocks09_task01.pddl": [
+        44,
+        0.25089001655578613
+    ],
+    "manyblocks_ipcc_big/blocks09_task02.pddl": [
+        20,
+        0.24378156661987305
+    ],
+    "manyblocks_ipcc_big/blocks09_task03.pddl": [
+        26,
+        0.24933624267578125
+    ],
+    "manyblocks_ipcc_big/blocks09_task04.pddl": [
+        28,
+        0.24978852272033691
+    ],
+    "manyblocks_ipcc_big/blocks09_task05.pddl": [
+        16,
+        0.2477128505706787
+    ],
+    "manyblocks_ipcc_big/blocks09_task06.pddl": [
+        22,
+        0.24805951118469238
+    ],
+    "manyblocks_ipcc_big/blocks09_task07.pddl": [
+        18,
+        0.24558186531066895
+    ],
+    "manyblocks_ipcc_big/blocks09_task08.pddl": [
+        18,
+        0.24942684173583984
+    ],
+    "manyblocks_ipcc_big/blocks09_task09.pddl": [
+        28,
+        0.24886536598205566
+    ],
+    "manyblocks_ipcc_big/blocks09_task10.pddl": [
+        22,
+        0.2473282814025879
+    ],
+    "manyblocks_ipcc_big/blocks09_task100.pddl": [
+        24,
+        0.24909329414367676
+    ],
+    "manyblocks_ipcc_big/blocks09_task11.pddl": [
+        22,
+        0.2467787265777588
+    ],
+    "manyblocks_ipcc_big/blocks09_task12.pddl": [
+        22,
+        0.24773025512695312
+    ],
+    "manyblocks_ipcc_big/blocks09_task13.pddl": [
+        48,
+        0.2504234313964844
+    ],
+    "manyblocks_ipcc_big/blocks09_task14.pddl": [
+        30,
+        0.2573089599609375
+    ],
+    "manyblocks_ipcc_big/blocks09_task15.pddl": [
+        18,
+        0.2657287120819092
+    ],
+    "manyblocks_ipcc_big/blocks09_task16.pddl": [
+        30,
+        0.2473907470703125
+    ],
+    "manyblocks_ipcc_big/blocks09_task17.pddl": [
+        40,
+        0.2499241828918457
+    ],
+    "manyblocks_ipcc_big/blocks09_task18.pddl": [
+        16,
+        0.24888849258422852
+    ],
+    "manyblocks_ipcc_big/blocks09_task19.pddl": [
+        18,
+        0.2501046657562256
+    ],
+    "manyblocks_ipcc_big/blocks09_task20.pddl": [
+        42,
+        0.2561042308807373
+    ],
+    "manyblocks_ipcc_big/blocks09_task21.pddl": [
+        28,
+        0.3419063091278076
+    ],
+    "manyblocks_ipcc_big/blocks09_task22.pddl": [
+        20,
+        0.24538946151733398
+    ],
+    "manyblocks_ipcc_big/blocks09_task23.pddl": [
+        30,
+        0.2444615364074707
+    ],
+    "manyblocks_ipcc_big/blocks09_task24.pddl": [
+        30,
+        0.24996113777160645
+    ],
+    "manyblocks_ipcc_big/blocks09_task25.pddl": [
+        22,
+        0.24181437492370605
+    ],
+    "manyblocks_ipcc_big/blocks09_task26.pddl": [
+        32,
+        0.2456798553466797
+    ],
+    "manyblocks_ipcc_big/blocks09_task27.pddl": [
+        36,
+        0.24577856063842773
+    ],
+    "manyblocks_ipcc_big/blocks09_task28.pddl": [
+        48,
+        0.2509925365447998
+    ],
+    "manyblocks_ipcc_big/blocks09_task29.pddl": [
+        36,
+        0.24881529808044434
+    ],
+    "manyblocks_ipcc_big/blocks09_task30.pddl": [
+        38,
+        0.2508370876312256
+    ],
+    "manyblocks_ipcc_big/blocks09_task81.pddl": [
+        28,
+        0.24380731582641602
+    ],
+    "manyblocks_ipcc_big/blocks09_task82.pddl": [
+        28,
+        0.24389243125915527
+    ],
+    "manyblocks_ipcc_big/blocks09_task83.pddl": [
+        28,
+        0.24790740013122559
+    ],
+    "manyblocks_ipcc_big/blocks09_task84.pddl": [
+        24,
+        0.24881196022033691
+    ],
+    "manyblocks_ipcc_big/blocks09_task85.pddl": [
+        42,
+        0.2584536075592041
+    ],
+    "manyblocks_ipcc_big/blocks09_task86.pddl": [
+        22,
+        0.2443253993988037
+    ],
+    "manyblocks_ipcc_big/blocks09_task87.pddl": [
+        16,
+        0.2442483901977539
+    ],
+    "manyblocks_ipcc_big/blocks09_task88.pddl": [
+        34,
+        0.24923491477966309
+    ],
+    "manyblocks_ipcc_big/blocks09_task89.pddl": [
+        20,
+        0.24915432929992676
+    ],
+    "manyblocks_ipcc_big/blocks09_task90.pddl": [
+        28,
+        0.24849486351013184
+    ],
+    "manyblocks_ipcc_big/blocks09_task91.pddl": [
+        40,
+        0.2456340789794922
+    ],
+    "manyblocks_ipcc_big/blocks09_task92.pddl": [
+        26,
+        0.2463686466217041
+    ],
+    "manyblocks_ipcc_big/blocks09_task93.pddl": [
+        18,
+        0.2459092140197754
+    ],
+    "manyblocks_ipcc_big/blocks09_task94.pddl": [
+        28,
+        0.24525904655456543
+    ],
+    "manyblocks_ipcc_big/blocks09_task95.pddl": [
+        18,
+        0.24654746055603027
+    ],
+    "manyblocks_ipcc_big/blocks09_task96.pddl": [
+        20,
+        0.24516820907592773
+    ],
+    "manyblocks_ipcc_big/blocks09_task97.pddl": [
+        20,
+        0.2497107982635498
+    ],
+    "manyblocks_ipcc_big/blocks09_task98.pddl": [
+        40,
+        0.2527320384979248
+    ],
+    "manyblocks_ipcc_big/blocks09_task99.pddl": [
+        22,
+        0.24842596054077148
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task01.pddl": [
+        38,
+        0.43262171745300293
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task02.pddl": [
+        52,
+        0.31117939949035645
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task03.pddl": [
+        26,
+        0.30504369735717773
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task04.pddl": [
+        36,
+        0.32541918754577637
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task05.pddl": [
+        24,
+        0.3106837272644043
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task06.pddl": [
+        62,
+        0.31470441818237305
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task07.pddl": [
+        28,
+        0.3088080883026123
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task08.pddl": [
+        38,
+        0.3079097270965576
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task09.pddl": [
+        18,
+        0.3074336051940918
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task10.pddl": [
+        36,
+        0.3104860782623291
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task100.pddl": [
+        40,
+        0.3105442523956299
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task11.pddl": [
+        28,
+        0.30774712562561035
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task12.pddl": [
+        30,
+        0.31310606002807617
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task13.pddl": [
+        20,
+        0.3077716827392578
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task14.pddl": [
+        24,
+        0.3104512691497803
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task15.pddl": [
+        54,
+        0.31218600273132324
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task16.pddl": [
+        30,
+        0.3105030059814453
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task17.pddl": [
+        28,
+        0.31272220611572266
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task18.pddl": [
+        58,
+        0.31020236015319824
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task19.pddl": [
+        36,
+        0.31349611282348633
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task20.pddl": [
+        36,
+        0.31276559829711914
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task21.pddl": [
+        26,
+        0.31253886222839355
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task22.pddl": [
+        22,
+        0.31145381927490234
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task23.pddl": [
+        34,
+        0.30960941314697266
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task24.pddl": [
+        30,
+        0.3174443244934082
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task25.pddl": [
+        26,
+        0.31501007080078125
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task26.pddl": [
+        18,
+        0.3175950050354004
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task27.pddl": [
+        30,
+        0.3143317699432373
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task28.pddl": [
+        36,
+        0.3122525215148926
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task29.pddl": [
+        30,
+        0.3147265911102295
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task30.pddl": [
+        22,
+        0.31183409690856934
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task31.pddl": [
+        34,
+        0.3156411647796631
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task32.pddl": [
+        56,
+        0.31722068786621094
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task33.pddl": [
+        26,
+        0.31310272216796875
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task34.pddl": [
+        32,
+        0.3151981830596924
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task35.pddl": [
+        66,
+        0.3147547245025635
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task36.pddl": [
+        42,
+        0.3173985481262207
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task37.pddl": [
+        38,
+        0.31668901443481445
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task38.pddl": [
+        28,
+        0.3146243095397949
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task39.pddl": [
+        40,
+        0.31457996368408203
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task40.pddl": [
+        34,
+        0.31447386741638184
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task41.pddl": [
+        32,
+        0.31783056259155273
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task42.pddl": [
+        24,
+        0.3160414695739746
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task43.pddl": [
+        48,
+        0.3144543170928955
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task44.pddl": [
+        30,
+        0.3142061233520508
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task45.pddl": [
+        24,
+        0.3150668144226074
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task46.pddl": [
+        38,
+        0.3147919178009033
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task47.pddl": [
+        44,
+        0.3148009777069092
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task48.pddl": [
+        28,
+        0.3118271827697754
+    ],
+    "manyblocks_ipcc_big_val_ood/pool_blocks10_task49.pddl": [
+        38,
+        0.3125314712524414
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks11_task40.pddl": [
+        38,
+        0.3296027183532715
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks11_task41.pddl": [
+        34,
+        0.3180196285247803
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks11_task42.pddl": [
+        32,
+        0.32082629203796387
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks11_task43.pddl": [
+        30,
+        0.31757283210754395
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks11_task44.pddl": [
+        38,
+        0.31851649284362793
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks12_task40.pddl": [
+        52,
+        0.333449125289917
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks12_task41.pddl": [
+        32,
+        0.3262214660644531
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks12_task42.pddl": [
+        62,
+        0.32698535919189453
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks12_task43.pddl": [
+        30,
+        0.3269197940826416
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks12_task44.pddl": [
+        22,
+        0.3233928680419922
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks13_task40.pddl": [
+        28,
+        0.3333725929260254
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks13_task41.pddl": [
+        130,
+        0.34398674964904785
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks13_task42.pddl": [
+        68,
+        0.33796095848083496
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks13_task43.pddl": [
+        48,
+        0.33071041107177734
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks13_task44.pddl": [
+        56,
+        0.33765721321105957
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks14_task40.pddl": [
+        94,
+        0.33991575241088867
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks14_task41.pddl": [
+        62,
+        0.3424110412597656
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks14_task42.pddl": [
+        50,
+        0.3425586223602295
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks14_task43.pddl": [
+        56,
+        0.3395061492919922
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks14_task44.pddl": [
+        58,
+        0.3467373847961426
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks15_task40.pddl": [
+        48,
+        0.34603142738342285
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks15_task41.pddl": [
+        52,
+        0.3493056297302246
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks15_task42.pddl": [
+        50,
+        0.34726977348327637
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks15_task43.pddl": [
+        62,
+        0.35696840286254883
+    ],
+    "manyblocks_ipcc_big_test_easy/blocks15_task44.pddl": [
+        50,
+        0.3550863265991211
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks16_task12.pddl": [
+        76,
+        0.35817718505859375
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks16_task23.pddl": [
+        50,
+        0.3608438968658447
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks16_task48.pddl": [
+        38,
+        0.35482168197631836
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks16_task54.pddl": [
+        56,
+        0.3525688648223877
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks16_task65.pddl": [
+        76,
+        0.35938501358032227
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks17_task39.pddl": [
+        68,
+        0.36814308166503906
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks17_task55.pddl": [
+        52,
+        0.36229562759399414
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks17_task77.pddl": [
+        74,
+        0.37326884269714355
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks17_task78.pddl": [
+        56,
+        0.3627166748046875
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks17_task87.pddl": [
+        132,
+        0.37532877922058105
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks18_task04.pddl": [
+        120,
+        0.3861563205718994
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks18_task05.pddl": [
+        66,
+        0.3834044933319092
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks18_task43.pddl": [
+        46,
+        0.3718070983886719
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks18_task58.pddl": [
+        98,
+        0.37859535217285156
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks18_task59.pddl": [
+        58,
+        0.38024115562438965
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks19_task17.pddl": [
+        108,
+        0.3919503688812256
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks19_task31.pddl": [
+        72,
+        0.39273858070373535
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks19_task38.pddl": [
+        84,
+        0.39409518241882324
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks19_task46.pddl": [
+        74,
+        0.38405728340148926
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks19_task48.pddl": [
+        86,
+        0.3832833766937256
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks20_task12.pddl": [
+        144,
+        0.4107017517089844
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks20_task21.pddl": [
+        106,
+        0.41082310676574707
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks20_task27.pddl": [
+        114,
+        0.3949258327484131
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks20_task76.pddl": [
+        122,
+        0.408811092376709
+    ],
+    "manyblocks_ipcc_big_test_easy/pool_blocks20_task79.pddl": [
+        72,
+        0.40097808837890625
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks21_task40.pddl": [
+        84,
+        0.42993736267089844
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks21_task41.pddl": [
+        104,
+        0.4400062561035156
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks21_task42.pddl": [
+        50,
+        0.4027128219604492
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks21_task43.pddl": [
+        74,
+        0.41044187545776367
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks21_task44.pddl": [
+        138,
+        0.42477989196777344
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks22_task40.pddl": [
+        64,
+        0.43329477310180664
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks22_task41.pddl": [
+        92,
+        0.4389009475708008
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks22_task42.pddl": [
+        128,
+        0.4255714416503906
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks22_task43.pddl": [
+        104,
+        0.4215538501739502
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks22_task44.pddl": [
+        74,
+        0.4228944778442383
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks23_task40.pddl": [
+        124,
+        0.4458017349243164
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks23_task41.pddl": [
+        160,
+        0.4623386859893799
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks23_task42.pddl": [
+        84,
+        0.4361531734466553
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks23_task43.pddl": [
+        100,
+        0.44411373138427734
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks23_task44.pddl": [
+        166,
+        0.48024463653564453
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks24_task40.pddl": [
+        90,
+        0.4463326930999756
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks24_task41.pddl": [
+        230,
+        0.5258469581604004
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks24_task42.pddl": [
+        132,
+        0.46694111824035645
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks24_task43.pddl": [
+        130,
+        0.45947694778442383
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks24_task44.pddl": [
+        78,
+        0.4819347858428955
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks25_task40.pddl": [
+        226,
+        0.5717709064483643
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks25_task41.pddl": [
+        92,
+        0.4754204750061035
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks25_task42.pddl": [
+        96,
+        0.47564244270324707
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks25_task43.pddl": [
+        124,
+        0.5005638599395752
+    ],
+    "manyblocks_ipcc_big_test_medium/blocks25_task44.pddl": [
+        132,
+        0.4831056594848633
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks26_task48.pddl": [
+        192,
+        0.5282001495361328
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks26_task54.pddl": [
+        120,
+        0.5082664489746094
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks26_task75.pddl": [
+        106,
+        0.5051484107971191
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks26_task89.pddl": [
+        110,
+        0.5015451908111572
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks26_task94.pddl": [
+        90,
+        0.546525239944458
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks27_task08.pddl": [
+        186,
+        0.5597295761108398
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks27_task26.pddl": [
+        130,
+        0.5522444248199463
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks27_task54.pddl": [
+        108,
+        0.5317354202270508
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks27_task59.pddl": [
+        180,
+        0.5693581104278564
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks27_task71.pddl": [
+        120,
+        0.5227744579315186
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks28_task14.pddl": [
+        168,
+        0.5570311546325684
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks28_task18.pddl": [
+        140,
+        0.5549435615539551
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks28_task56.pddl": [
+        120,
+        0.5798730850219727
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks28_task87.pddl": [
+        204,
+        0.6735568046569824
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks28_task99.pddl": [
+        102,
+        0.5901913642883301
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks29_task100.pddl": [
+        90,
+        0.6299219131469727
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks29_task32.pddl": [
+        242,
+        0.6827020645141602
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks29_task46.pddl": [
+        150,
+        0.6154372692108154
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks29_task69.pddl": [
+        148,
+        0.6025514602661133
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks29_task81.pddl": [
+        258,
+        0.6680741310119629
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks30_task01.pddl": [
+        176,
+        0.6550953388214111
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks30_task28.pddl": [
+        186,
+        0.6998615264892578
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks30_task36.pddl": [
+        170,
+        0.7706620693206787
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks30_task67.pddl": [
+        182,
+        0.6558706760406494
+    ],
+    "manyblocks_ipcc_big_test_medium/pool_blocks30_task77.pddl": [
+        162,
+        0.6769566535949707
+    ],
+    "manyblocks_ipcc_big_test_hard/blocks35_task40.pddl": [
+        248,
+        0.8390812873840332
+    ],
+    "manyblocks_ipcc_big_test_hard/blocks35_task41.pddl": [
+        118,
+        0.8427419662475586
+    ],
+    "manyblocks_ipcc_big_test_hard/blocks35_task42.pddl": [
+        172,
+        0.7319531440734863
+    ],
+    "manyblocks_ipcc_big_test_hard/blocks35_task43.pddl": [
+        236,
+        0.8669178485870361
+    ],
+    "manyblocks_ipcc_big_test_hard/blocks35_task44.pddl": [
+        242,
+        0.8216240406036377
+    ],
+    "manyblocks_ipcc_big_test_hard/blocks40_task40.pddl": [
+        232,
+        1.0959866046905518
+    ],
+    "manyblocks_ipcc_big_test_hard/blocks40_task41.pddl": [
+        232,
+        0.9491240978240967
+    ],
+    "manyblocks_ipcc_big_test_hard/blocks40_task42.pddl": [
+        286,
+        2.9091644287109375
+    ],
+    "manyblocks_ipcc_big_test_hard/blocks40_task43.pddl": [
+        272,
+        1.2016587257385254
+    ],
+    "manyblocks_ipcc_big_test_hard/blocks40_task44.pddl": [
+        240,
+        1.023937463760376
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks31_task100.pddl": [
+        170,
+        0.6650605201721191
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks31_task26.pddl": [
+        110,
+        0.6896810531616211
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks31_task36.pddl": [
+        142,
+        0.6158671379089355
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks31_task46.pddl": [
+        118,
+        0.6255531311035156
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks31_task48.pddl": [
+        142,
+        0.6696188449859619
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks32_task10.pddl": [
+        228,
+        0.6831727027893066
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks32_task13.pddl": [
+        148,
+        0.6610281467437744
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks32_task28.pddl": [
+        212,
+        0.7071478366851807
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks32_task35.pddl": [
+        216,
+        0.7470221519470215
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks32_task57.pddl": [
+        118,
+        0.6801013946533203
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks33_task11.pddl": [
+        110,
+        0.7503180503845215
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks33_task22.pddl": [
+        168,
+        0.753664493560791
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks33_task26.pddl": [
+        168,
+        0.9226493835449219
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks33_task36.pddl": [
+        148,
+        0.6979579925537109
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks33_task48.pddl": [
+        224,
+        0.7640094757080078
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks34_task14.pddl": [
+        390,
+        2.236254930496216
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks34_task22.pddl": [
+        206,
+        0.8176565170288086
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks34_task27.pddl": [
+        168,
+        0.6869633197784424
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks34_task51.pddl": [
+        158,
+        0.6719701290130615
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks34_task60.pddl": [
+        180,
+        0.7074718475341797
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks36_task10.pddl": [
+        208,
+        0.8499879837036133
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks36_task16.pddl": [
+        148,
+        0.7491731643676758
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks36_task21.pddl": [
+        172,
+        0.7646112442016602
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks36_task25.pddl": [
+        256,
+        0.8613221645355225
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks36_task31.pddl": [
+        158,
+        0.7755982875823975
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks37_task03.pddl": [
+        168,
+        0.8079771995544434
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks37_task16.pddl": [
+        286,
+        1.0843656063079834
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks37_task36.pddl": [
+        168,
+        0.8447654247283936
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks37_task38.pddl": [
+        194,
+        0.8004636764526367
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks37_task45.pddl": [
+        292,
+        1.149376630783081
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks38_task14.pddl": [
+        200,
+        0.8553650379180908
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks38_task23.pddl": [
+        230,
+        0.9525043964385986
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks38_task29.pddl": [
+        130,
+        1.0477564334869385
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks38_task42.pddl": [
+        308,
+        1.3855366706848145
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks38_task43.pddl": [
+        234,
+        0.9302260875701904
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks39_task05.pddl": [
+        134,
+        1.0908596515655518
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks39_task20.pddl": [
+        228,
+        1.0298924446105957
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks39_task24.pddl": [
+        270,
+        1.2855865955352783
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks39_task31.pddl": [
+        132,
+        0.9247918128967285
+    ],
+    "manyblocks_ipcc_big_test_hard/pool_blocks39_task57.pddl": [
+        174,
+        1.0667777061462402
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks06_task31.pddl": [
+        18,
+        0.31060194969177246
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks06_task32.pddl": [
+        16,
+        0.28788161277770996
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks06_task33.pddl": [
+        14,
+        0.3079407215118408
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks06_task34.pddl": [
+        8,
+        0.2943258285522461
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks06_task39.pddl": [
+        18,
+        0.2939469814300537
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks06_task42.pddl": [
+        10,
+        0.3067758083343506
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks06_task47.pddl": [
+        12,
+        0.2870290279388428
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks06_task49.pddl": [
+        14,
+        0.29813599586486816
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks06_task53.pddl": [
+        18,
+        0.3053405284881592
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks06_task55.pddl": [
+        10,
+        0.2796609401702881
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks06_task56.pddl": [
+        12,
+        0.3014509677886963
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks06_task57.pddl": [
+        12,
+        0.29737019538879395
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks06_task59.pddl": [
+        16,
+        0.2885587215423584
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks07_task31.pddl": [
+        32,
+        0.3075394630432129
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks07_task32.pddl": [
+        28,
+        0.29290270805358887
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks07_task35.pddl": [
+        14,
+        0.3010261058807373
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks07_task37.pddl": [
+        22,
+        0.2989025115966797
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks07_task38.pddl": [
+        28,
+        0.29593324661254883
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks07_task42.pddl": [
+        22,
+        0.3043830394744873
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks07_task43.pddl": [
+        16,
+        0.2936859130859375
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks07_task44.pddl": [
+        24,
+        0.30441999435424805
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks07_task45.pddl": [
+        22,
+        0.2940516471862793
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks07_task47.pddl": [
+        18,
+        0.2778174877166748
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks07_task48.pddl": [
+        20,
+        0.30156564712524414
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks07_task51.pddl": [
+        22,
+        0.3041534423828125
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks07_task53.pddl": [
+        18,
+        0.2910609245300293
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks08_task32.pddl": [
+        20,
+        0.3081471920013428
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks08_task34.pddl": [
+        24,
+        0.3101513385772705
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks08_task38.pddl": [
+        34,
+        0.2955057621002197
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks08_task40.pddl": [
+        20,
+        0.30570554733276367
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks08_task42.pddl": [
+        24,
+        0.299790620803833
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks08_task45.pddl": [
+        30,
+        0.3007621765136719
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks08_task46.pddl": [
+        14,
+        0.3020327091217041
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks08_task47.pddl": [
+        30,
+        0.30363011360168457
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks08_task53.pddl": [
+        18,
+        0.3034398555755615
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks08_task54.pddl": [
+        34,
+        0.29921436309814453
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks08_task55.pddl": [
+        34,
+        0.31060028076171875
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks08_task56.pddl": [
+        36,
+        0.3122248649597168
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks09_task31.pddl": [
+        38,
+        0.30394601821899414
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks09_task39.pddl": [
+        18,
+        0.31785011291503906
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks09_task42.pddl": [
+        24,
+        0.3103921413421631
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks09_task43.pddl": [
+        24,
+        0.3019287586212158
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks09_task44.pddl": [
+        22,
+        0.3171117305755615
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks09_task46.pddl": [
+        28,
+        0.3101058006286621
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks09_task49.pddl": [
+        34,
+        0.3060736656188965
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks09_task50.pddl": [
+        20,
+        0.3193392753601074
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks09_task51.pddl": [
+        24,
+        0.30227208137512207
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks09_task52.pddl": [
+        26,
+        0.3079400062561035
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks09_task53.pddl": [
+        24,
+        0.30922436714172363
+    ],
+    "manyblocks_ipcc_big_val_id/pool_blocks09_task55.pddl": [
+        24,
+        0.3030586242675781
     ]
 }

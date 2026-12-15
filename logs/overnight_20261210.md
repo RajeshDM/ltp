@@ -77,3 +77,11 @@
   Spanner final 80/66/30)? Done ~Sat noon.
 - Diagnostics queued: gripx_e50_e250_trace (Gripper+T e50 vs e250, easy, traces) and logx_e250_trace
   (Logistics+T e250, Val-ID vs easy). Analyse with logs/blocks_dive/gripper_moves.py / helpful_agree.py.
+
+## 02:10 Dec 12
+- Launched + Transport SEED 11 for all 8 folds (all3t_{grid,visitall,rovers,manyblocks,miconic,spanner},
+  all3x_{gripper,logistics}) so + Transport can be the main table with two seeds; logs train_all3t_<d>_s11.log,
+  finals via all3_final.sh <cfg> 11 -> <cfg>_s11_final.jsonl. Done ~Sun 18:00. Cancel if the original stays main.
+- Snapshot: +T Visitall final 100/98/84; Blocks e250 66/12/0; Grid e300 92/88/86; Gripper loss-pick e50 78/48/8;
+  Miconic 0 (original 84/20/2). Edges-only+T: Miconic 100/100/100 at e50 then 6/0/4; Grid lost. Goal-protect+T:
+  Blocks e100 38/0/0, Gripper 0.

@@ -1582,5 +1582,1629 @@
     "logistics_ipcc_test/pfile_a-2_c-30_s-2_p-24_t-30_v1.pddl": [
         177,
         0.7269799709320068
+    ],
+    "logistics_ipcc/pfile_a-1_c-10_s-2_p-12_t-10_v0.pddl": [
+        81,
+        0.4954538345336914
+    ],
+    "logistics_ipcc/pfile_a-1_c-10_s-2_p-12_t-10_v1.pddl": [
+        81,
+        0.3999660015106201
+    ],
+    "logistics_ipcc/pfile_a-1_c-10_s-2_p-3_t-10_v0.pddl": [
+        26,
+        0.25685572624206543
+    ],
+    "logistics_ipcc/pfile_a-1_c-10_s-2_p-3_t-10_v1.pddl": [
+        26,
+        0.2590761184692383
+    ],
+    "logistics_ipcc/pfile_a-1_c-10_s-2_p-6_t-10_v0.pddl": [
+        45,
+        0.3287479877471924
+    ],
+    "logistics_ipcc/pfile_a-1_c-10_s-2_p-6_t-10_v1.pddl": [
+        45,
+        0.29543638229370117
+    ],
+    "logistics_ipcc/pfile_a-1_c-10_s-2_p-9_t-10_v0.pddl": [
+        58,
+        0.29378795623779297
+    ],
+    "logistics_ipcc/pfile_a-1_c-10_s-2_p-9_t-10_v1.pddl": [
+        58,
+        0.33971452713012695
+    ],
+    "logistics_ipcc/pfile_a-1_c-11_s-2_p-11_t-11_v0.pddl": [
+        79,
+        0.3301215171813965
+    ],
+    "logistics_ipcc/pfile_a-1_c-11_s-2_p-11_t-11_v1.pddl": [
+        79,
+        0.3564484119415283
+    ],
+    "logistics_ipcc/pfile_a-1_c-11_s-2_p-8_t-11_v0.pddl": [
+        54,
+        0.3244316577911377
+    ],
+    "logistics_ipcc/pfile_a-1_c-11_s-2_p-8_t-11_v1.pddl": [
+        54,
+        0.2886967658996582
+    ],
+    "logistics_ipcc/pfile_a-1_c-13_s-2_p-11_t-13_v0.pddl": [
+        62,
+        0.34424567222595215
+    ],
+    "logistics_ipcc/pfile_a-1_c-13_s-2_p-11_t-13_v1.pddl": [
+        62,
+        0.35799431800842285
+    ],
+    "logistics_ipcc/pfile_a-1_c-13_s-2_p-8_t-13_v0.pddl": [
+        46,
+        0.29359889030456543
+    ],
+    "logistics_ipcc/pfile_a-1_c-13_s-2_p-8_t-13_v1.pddl": [
+        46,
+        0.3596353530883789
+    ],
+    "logistics_ipcc/pfile_a-1_c-5_s-2_p-10_t-5_v0.pddl": [
+        52,
+        0.2656517028808594
+    ],
+    "logistics_ipcc/pfile_a-1_c-5_s-2_p-10_t-5_v1.pddl": [
+        52,
+        0.26348066329956055
+    ],
+    "logistics_ipcc/pfile_a-1_c-5_s-2_p-4_t-5_v0.pddl": [
+        24,
+        0.2922501564025879
+    ],
+    "logistics_ipcc/pfile_a-1_c-5_s-2_p-4_t-5_v1.pddl": [
+        24,
+        0.24761605262756348
+    ],
+    "logistics_ipcc/pfile_a-1_c-5_s-2_p-5_t-5_v0.pddl": [
+        31,
+        0.2463972568511963
+    ],
+    "logistics_ipcc/pfile_a-1_c-5_s-2_p-5_t-5_v1.pddl": [
+        31,
+        0.3071720600128174
+    ],
+    "logistics_ipcc/pfile_a-1_c-5_s-2_p-6_t-5_v0.pddl": [
+        34,
+        0.26215147972106934
+    ],
+    "logistics_ipcc/pfile_a-1_c-5_s-2_p-6_t-5_v1.pddl": [
+        34,
+        0.285228967666626
+    ],
+    "logistics_ipcc/pfile_a-1_c-5_s-2_p-7_t-5_v0.pddl": [
+        36,
+        0.28844451904296875
+    ],
+    "logistics_ipcc/pfile_a-1_c-5_s-2_p-7_t-5_v1.pddl": [
+        36,
+        0.25910234451293945
+    ],
+    "logistics_ipcc/pfile_a-1_c-5_s-2_p-8_t-5_v0.pddl": [
+        37,
+        0.25853443145751953
+    ],
+    "logistics_ipcc/pfile_a-1_c-5_s-2_p-8_t-5_v1.pddl": [
+        37,
+        0.3132820129394531
+    ],
+    "logistics_ipcc/pfile_a-1_c-5_s-2_p-9_t-5_v0.pddl": [
+        50,
+        0.2611360549926758
+    ],
+    "logistics_ipcc/pfile_a-1_c-5_s-2_p-9_t-5_v1.pddl": [
+        50,
+        0.25866246223449707
+    ],
+    "logistics_ipcc/pfile_a-1_c-6_s-2_p-10_t-6_v0.pddl": [
+        59,
+        0.3508627414703369
+    ],
+    "logistics_ipcc/pfile_a-1_c-6_s-2_p-10_t-6_v1.pddl": [
+        59,
+        0.2755422592163086
+    ],
+    "logistics_ipcc/pfile_a-1_c-6_s-2_p-4_t-6_v0.pddl": [
+        26,
+        0.24824833869934082
+    ],
+    "logistics_ipcc/pfile_a-1_c-6_s-2_p-4_t-6_v1.pddl": [
+        26,
+        0.2741882801055908
+    ],
+    "logistics_ipcc/pfile_a-1_c-6_s-2_p-5_t-6_v0.pddl": [
+        25,
+        0.2737870216369629
+    ],
+    "logistics_ipcc/pfile_a-1_c-6_s-2_p-5_t-6_v1.pddl": [
+        25,
+        0.24985361099243164
+    ],
+    "logistics_ipcc/pfile_a-1_c-6_s-2_p-6_t-6_v0.pddl": [
+        35,
+        0.26207566261291504
+    ],
+    "logistics_ipcc/pfile_a-1_c-6_s-2_p-6_t-6_v1.pddl": [
+        35,
+        0.3179633617401123
+    ],
+    "logistics_ipcc/pfile_a-1_c-6_s-2_p-7_t-6_v0.pddl": [
+        17,
+        0.2520453929901123
+    ],
+    "logistics_ipcc/pfile_a-1_c-6_s-2_p-7_t-6_v1.pddl": [
+        17,
+        0.2623631954193115
+    ],
+    "logistics_ipcc/pfile_a-1_c-6_s-2_p-8_t-6_v0.pddl": [
+        30,
+        0.28653693199157715
+    ],
+    "logistics_ipcc/pfile_a-1_c-6_s-2_p-8_t-6_v1.pddl": [
+        30,
+        0.25629758834838867
+    ],
+    "logistics_ipcc/pfile_a-1_c-6_s-2_p-9_t-6_v0.pddl": [
+        49,
+        0.2673211097717285
+    ],
+    "logistics_ipcc/pfile_a-1_c-6_s-2_p-9_t-6_v1.pddl": [
+        49,
+        0.27024149894714355
+    ],
+    "logistics_ipcc/pfile_a-1_c-7_s-2_p-10_t-7_v0.pddl": [
+        66,
+        0.34200072288513184
+    ],
+    "logistics_ipcc/pfile_a-1_c-7_s-2_p-10_t-7_v1.pddl": [
+        66,
+        0.28270864486694336
+    ],
+    "logistics_ipcc/pfile_a-1_c-7_s-2_p-4_t-7_v0.pddl": [
+        25,
+        0.2524900436401367
+    ],
+    "logistics_ipcc/pfile_a-1_c-7_s-2_p-4_t-7_v1.pddl": [
+        25,
+        0.30858898162841797
+    ],
+    "logistics_ipcc/pfile_a-1_c-7_s-2_p-5_t-7_v0.pddl": [
+        33,
+        0.25395846366882324
+    ],
+    "logistics_ipcc/pfile_a-1_c-7_s-2_p-5_t-7_v1.pddl": [
+        33,
+        0.2525191307067871
+    ],
+    "logistics_ipcc/pfile_a-1_c-7_s-2_p-6_t-7_v0.pddl": [
+        38,
+        0.32703542709350586
+    ],
+    "logistics_ipcc/pfile_a-1_c-7_s-2_p-6_t-7_v1.pddl": [
+        38,
+        0.2575349807739258
+    ],
+    "logistics_ipcc/pfile_a-1_c-7_s-2_p-7_t-7_v0.pddl": [
+        30,
+        0.25861287117004395
+    ],
+    "logistics_ipcc/pfile_a-1_c-7_s-2_p-7_t-7_v1.pddl": [
+        30,
+        0.29044342041015625
+    ],
+    "logistics_ipcc/pfile_a-1_c-7_s-2_p-8_t-7_v0.pddl": [
+        50,
+        0.2948284149169922
+    ],
+    "logistics_ipcc/pfile_a-1_c-7_s-2_p-8_t-7_v1.pddl": [
+        50,
+        0.30875611305236816
+    ],
+    "logistics_ipcc/pfile_a-1_c-7_s-2_p-9_t-7_v0.pddl": [
+        46,
+        0.2977738380432129
+    ],
+    "logistics_ipcc/pfile_a-1_c-7_s-2_p-9_t-7_v1.pddl": [
+        46,
+        0.2707381248474121
+    ],
+    "logistics_ipcc/pfile_a-1_c-8_s-2_p-10_t-8_v0.pddl": [
+        56,
+        0.290877103805542
+    ],
+    "logistics_ipcc/pfile_a-1_c-8_s-2_p-10_t-8_v1.pddl": [
+        56,
+        0.30293989181518555
+    ],
+    "logistics_ipcc/pfile_a-1_c-8_s-2_p-4_t-8_v0.pddl": [
+        25,
+        0.2572286128997803
+    ],
+    "logistics_ipcc/pfile_a-1_c-8_s-2_p-4_t-8_v1.pddl": [
+        25,
+        0.25309300422668457
+    ],
+    "logistics_ipcc/pfile_a-1_c-8_s-2_p-5_t-8_v0.pddl": [
+        34,
+        0.2858560085296631
+    ],
+    "logistics_ipcc/pfile_a-1_c-8_s-2_p-5_t-8_v1.pddl": [
+        34,
+        0.25992274284362793
+    ],
+    "logistics_ipcc/pfile_a-1_c-8_s-2_p-6_t-8_v0.pddl": [
+        43,
+        0.2687349319458008
+    ],
+    "logistics_ipcc/pfile_a-1_c-8_s-2_p-6_t-8_v1.pddl": [
+        43,
+        0.2832765579223633
+    ],
+    "logistics_ipcc/pfile_a-1_c-8_s-2_p-7_t-8_v0.pddl": [
+        44,
+        0.28702783584594727
+    ],
+    "logistics_ipcc/pfile_a-1_c-8_s-2_p-7_t-8_v1.pddl": [
+        44,
+        0.270327091217041
+    ],
+    "logistics_ipcc/pfile_a-1_c-8_s-2_p-8_t-8_v0.pddl": [
+        46,
+        0.30275487899780273
+    ],
+    "logistics_ipcc/pfile_a-1_c-8_s-2_p-8_t-8_v1.pddl": [
+        46,
+        0.30735349655151367
+    ],
+    "logistics_ipcc/pfile_a-1_c-8_s-2_p-9_t-8_v0.pddl": [
+        58,
+        0.2792234420776367
+    ],
+    "logistics_ipcc/pfile_a-1_c-8_s-2_p-9_t-8_v1.pddl": [
+        58,
+        0.29769182205200195
+    ],
+    "logistics_ipcc/pfile_a-1_c-9_s-2_p-12_t-9_v0.pddl": [
+        70,
+        0.307265043258667
+    ],
+    "logistics_ipcc/pfile_a-1_c-9_s-2_p-12_t-9_v1.pddl": [
+        70,
+        0.32885313034057617
+    ],
+    "logistics_ipcc/pfile_a-1_c-9_s-2_p-6_t-9_v0.pddl": [
+        36,
+        0.26500630378723145
+    ],
+    "logistics_ipcc/pfile_a-1_c-9_s-2_p-6_t-9_v1.pddl": [
+        36,
+        0.2717471122741699
+    ],
+    "logistics_ipcc/pfile_a-1_c-9_s-2_p-9_t-9_v0.pddl": [
+        70,
+        0.2997779846191406
+    ],
+    "logistics_ipcc/pfile_a-1_c-9_s-2_p-9_t-9_v1.pddl": [
+        70,
+        0.30941128730773926
+    ],
+    "logistics_ipcc/pfile_a-2_c-10_s-2_p-12_t-10_v0.pddl": [
+        80,
+        0.35634827613830566
+    ],
+    "logistics_ipcc/pfile_a-2_c-10_s-2_p-12_t-10_v1.pddl": [
+        80,
+        0.3929457664489746
+    ],
+    "logistics_ipcc/pfile_a-2_c-10_s-2_p-3_t-10_v0.pddl": [
+        24,
+        0.2680544853210449
+    ],
+    "logistics_ipcc/pfile_a-2_c-10_s-2_p-3_t-10_v1.pddl": [
+        24,
+        0.26605987548828125
+    ],
+    "logistics_ipcc/pfile_a-2_c-10_s-2_p-6_t-10_v0.pddl": [
+        43,
+        0.30822157859802246
+    ],
+    "logistics_ipcc/pfile_a-2_c-10_s-2_p-6_t-10_v1.pddl": [
+        43,
+        0.2889745235443115
+    ],
+    "logistics_ipcc/pfile_a-2_c-10_s-2_p-9_t-10_v0.pddl": [
+        55,
+        0.329254150390625
+    ],
+    "logistics_ipcc/pfile_a-2_c-10_s-2_p-9_t-10_v1.pddl": [
+        55,
+        0.3088958263397217
+    ],
+    "logistics_ipcc/pfile_a-2_c-11_s-2_p-11_t-11_v0.pddl": [
+        82,
+        0.39926695823669434
+    ],
+    "logistics_ipcc/pfile_a-2_c-11_s-2_p-11_t-11_v1.pddl": [
+        82,
+        0.3857693672180176
+    ],
+    "logistics_ipcc/pfile_a-2_c-11_s-2_p-8_t-11_v0.pddl": [
+        52,
+        0.31577134132385254
+    ],
+    "logistics_ipcc/pfile_a-2_c-11_s-2_p-8_t-11_v1.pddl": [
+        52,
+        0.31757402420043945
+    ],
+    "logistics_ipcc/pfile_a-2_c-13_s-2_p-11_t-13_v0.pddl": [
+        66,
+        0.37862062454223633
+    ],
+    "logistics_ipcc/pfile_a-2_c-13_s-2_p-11_t-13_v1.pddl": [
+        66,
+        0.3582789897918701
+    ],
+    "logistics_ipcc/pfile_a-2_c-13_s-2_p-8_t-13_v0.pddl": [
+        47,
+        0.36096882820129395
+    ],
+    "logistics_ipcc/pfile_a-2_c-13_s-2_p-8_t-13_v1.pddl": [
+        47,
+        0.3171577453613281
+    ],
+    "logistics_ipcc/pfile_a-2_c-5_s-2_p-10_t-5_v0.pddl": [
+        50,
+        0.27701520919799805
+    ],
+    "logistics_ipcc/pfile_a-2_c-5_s-2_p-10_t-5_v1.pddl": [
+        50,
+        0.30670881271362305
+    ],
+    "logistics_ipcc/pfile_a-2_c-5_s-2_p-4_t-5_v0.pddl": [
+        24,
+        0.2546348571777344
+    ],
+    "logistics_ipcc/pfile_a-2_c-5_s-2_p-4_t-5_v1.pddl": [
+        24,
+        0.2548503875732422
+    ],
+    "logistics_ipcc/pfile_a-2_c-5_s-2_p-5_t-5_v0.pddl": [
+        30,
+        0.31238818168640137
+    ],
+    "logistics_ipcc/pfile_a-2_c-5_s-2_p-5_t-5_v1.pddl": [
+        30,
+        0.2663133144378662
+    ],
+    "logistics_ipcc/pfile_a-2_c-5_s-2_p-6_t-5_v0.pddl": [
+        34,
+        0.27121424674987793
+    ],
+    "logistics_ipcc/pfile_a-2_c-5_s-2_p-6_t-5_v1.pddl": [
+        34,
+        0.32055115699768066
+    ],
+    "logistics_ipcc/pfile_a-2_c-5_s-2_p-7_t-5_v0.pddl": [
+        41,
+        0.26946210861206055
+    ],
+    "logistics_ipcc/pfile_a-2_c-5_s-2_p-7_t-5_v1.pddl": [
+        41,
+        0.2684817314147949
+    ],
+    "logistics_ipcc/pfile_a-2_c-5_s-2_p-8_t-5_v0.pddl": [
+        40,
+        0.27988553047180176
+    ],
+    "logistics_ipcc/pfile_a-2_c-5_s-2_p-8_t-5_v1.pddl": [
+        40,
+        0.2697105407714844
+    ],
+    "logistics_ipcc/pfile_a-2_c-5_s-2_p-9_t-5_v0.pddl": [
+        45,
+        0.2995567321777344
+    ],
+    "logistics_ipcc/pfile_a-2_c-5_s-2_p-9_t-5_v1.pddl": [
+        45,
+        0.264387845993042
+    ],
+    "logistics_ipcc/pfile_a-2_c-6_s-2_p-10_t-6_v0.pddl": [
+        59,
+        0.2779350280761719
+    ],
+    "logistics_ipcc/pfile_a-2_c-6_s-2_p-10_t-6_v1.pddl": [
+        59,
+        0.35657715797424316
+    ],
+    "logistics_ipcc/pfile_a-2_c-6_s-2_p-4_t-6_v0.pddl": [
+        24,
+        0.2548656463623047
+    ],
+    "logistics_ipcc/pfile_a-2_c-6_s-2_p-4_t-6_v1.pddl": [
+        24,
+        0.2555408477783203
+    ],
+    "logistics_ipcc/pfile_a-2_c-6_s-2_p-5_t-6_v0.pddl": [
+        25,
+        0.253643274307251
+    ],
+    "logistics_ipcc/pfile_a-2_c-6_s-2_p-5_t-6_v1.pddl": [
+        25,
+        0.326385498046875
+    ],
+    "logistics_ipcc/pfile_a-2_c-6_s-2_p-6_t-6_v0.pddl": [
+        34,
+        0.26685190200805664
+    ],
+    "logistics_ipcc/pfile_a-2_c-6_s-2_p-6_t-6_v1.pddl": [
+        34,
+        0.26067161560058594
+    ],
+    "logistics_ipcc/pfile_a-2_c-6_s-2_p-7_t-6_v0.pddl": [
+        17,
+        0.3252851963043213
+    ],
+    "logistics_ipcc/pfile_a-2_c-6_s-2_p-7_t-6_v1.pddl": [
+        17,
+        0.2701287269592285
+    ],
+    "logistics_ipcc/pfile_a-2_c-6_s-2_p-8_t-6_v0.pddl": [
+        29,
+        0.2704901695251465
+    ],
+    "logistics_ipcc/pfile_a-2_c-6_s-2_p-8_t-6_v1.pddl": [
+        29,
+        0.2978956699371338
+    ],
+    "logistics_ipcc/pfile_a-2_c-6_s-2_p-9_t-6_v0.pddl": [
+        55,
+        0.30812788009643555
+    ],
+    "logistics_ipcc/pfile_a-2_c-6_s-2_p-9_t-6_v1.pddl": [
+        55,
+        0.2818033695220947
+    ],
+    "logistics_ipcc/pfile_a-2_c-7_s-2_p-10_t-7_v0.pddl": [
+        74,
+        0.35544347763061523
+    ],
+    "logistics_ipcc/pfile_a-2_c-7_s-2_p-10_t-7_v1.pddl": [
+        74,
+        0.3121297359466553
+    ],
+    "logistics_ipcc/pfile_a-2_c-7_s-2_p-4_t-7_v0.pddl": [
+        25,
+        0.25872278213500977
+    ],
+    "logistics_ipcc/pfile_a-2_c-7_s-2_p-4_t-7_v1.pddl": [
+        25,
+        0.318695068359375
+    ],
+    "logistics_ipcc/pfile_a-2_c-7_s-2_p-5_t-7_v0.pddl": [
+        34,
+        0.266498327255249
+    ],
+    "logistics_ipcc/pfile_a-2_c-7_s-2_p-5_t-7_v1.pddl": [
+        34,
+        0.2645847797393799
+    ],
+    "logistics_ipcc/pfile_a-2_c-7_s-2_p-6_t-7_v0.pddl": [
+        37,
+        0.3188929557800293
+    ],
+    "logistics_ipcc/pfile_a-2_c-7_s-2_p-6_t-7_v1.pddl": [
+        37,
+        0.2722971439361572
+    ],
+    "logistics_ipcc/pfile_a-2_c-7_s-2_p-7_t-7_v0.pddl": [
+        29,
+        0.2721984386444092
+    ],
+    "logistics_ipcc/pfile_a-2_c-7_s-2_p-7_t-7_v1.pddl": [
+        29,
+        0.3073420524597168
+    ],
+    "logistics_ipcc/pfile_a-2_c-7_s-2_p-8_t-7_v0.pddl": [
+        50,
+        0.3045933246612549
+    ],
+    "logistics_ipcc/pfile_a-2_c-7_s-2_p-8_t-7_v1.pddl": [
+        50,
+        0.283221960067749
+    ],
+    "logistics_ipcc/pfile_a-2_c-7_s-2_p-9_t-7_v0.pddl": [
+        43,
+        0.34206223487854004
+    ],
+    "logistics_ipcc/pfile_a-2_c-7_s-2_p-9_t-7_v1.pddl": [
+        43,
+        0.2790036201477051
+    ],
+    "logistics_ipcc/pfile_a-2_c-8_s-2_p-10_t-8_v0.pddl": [
+        47,
+        0.29360270500183105
+    ],
+    "logistics_ipcc/pfile_a-2_c-8_s-2_p-10_t-8_v1.pddl": [
+        47,
+        0.3592054843902588
+    ],
+    "logistics_ipcc/pfile_a-2_c-8_s-2_p-4_t-8_v0.pddl": [
+        17,
+        0.2645881175994873
+    ],
+    "logistics_ipcc/pfile_a-2_c-8_s-2_p-4_t-8_v1.pddl": [
+        17,
+        0.2607417106628418
+    ],
+    "logistics_ipcc/pfile_a-2_c-8_s-2_p-5_t-8_v0.pddl": [
+        19,
+        0.2881753444671631
+    ],
+    "logistics_ipcc/pfile_a-2_c-8_s-2_p-5_t-8_v1.pddl": [
+        19,
+        0.27636265754699707
+    ],
+    "logistics_ipcc/pfile_a-2_c-8_s-2_p-6_t-8_v0.pddl": [
+        19,
+        0.27129030227661133
+    ],
+    "logistics_ipcc/pfile_a-2_c-8_s-2_p-6_t-8_v1.pddl": [
+        19,
+        0.2747664451599121
+    ],
+    "logistics_ipcc/pfile_a-2_c-8_s-2_p-7_t-8_v0.pddl": [
+        35,
+        0.3011183738708496
+    ],
+    "logistics_ipcc/pfile_a-2_c-8_s-2_p-7_t-8_v1.pddl": [
+        35,
+        0.2794022560119629
+    ],
+    "logistics_ipcc/pfile_a-2_c-8_s-2_p-8_t-8_v0.pddl": [
+        39,
+        0.30062294006347656
+    ],
+    "logistics_ipcc/pfile_a-2_c-8_s-2_p-8_t-8_v1.pddl": [
+        39,
+        0.2955434322357178
+    ],
+    "logistics_ipcc/pfile_a-2_c-8_s-2_p-9_t-8_v0.pddl": [
+        44,
+        0.2919342517852783
+    ],
+    "logistics_ipcc/pfile_a-2_c-8_s-2_p-9_t-8_v1.pddl": [
+        44,
+        0.3469963073730469
+    ],
+    "logistics_ipcc/pfile_a-2_c-9_s-2_p-12_t-9_v0.pddl": [
+        68,
+        0.3569474220275879
+    ],
+    "logistics_ipcc/pfile_a-2_c-9_s-2_p-12_t-9_v1.pddl": [
+        68,
+        0.31720542907714844
+    ],
+    "logistics_ipcc/pfile_a-2_c-9_s-2_p-6_t-9_v0.pddl": [
+        33,
+        0.31377482414245605
+    ],
+    "logistics_ipcc/pfile_a-2_c-9_s-2_p-6_t-9_v1.pddl": [
+        33,
+        0.27375364303588867
+    ],
+    "logistics_ipcc/pfile_a-2_c-9_s-2_p-9_t-9_v0.pddl": [
+        71,
+        0.308305025100708
+    ],
+    "logistics_ipcc/pfile_a-2_c-9_s-2_p-9_t-9_v1.pddl": [
+        71,
+        0.3338654041290283
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-10_t-14_v300103.pddl": [
+        62,
+        0.5173494815826416
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-10_t-14_v778074.pddl": [
+        62,
+        0.38414835929870605
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-11_t-14_v42471.pddl": [
+        73,
+        0.40525317192077637
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-11_t-14_v590720.pddl": [
+        72,
+        0.4107847213745117
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-12_t-14_v604813.pddl": [
+        97,
+        0.43480801582336426
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-12_t-14_v938035.pddl": [
+        67,
+        0.40726375579833984
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-13_t-14_v896232.pddl": [
+        71,
+        0.41684389114379883
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-14_t-14_v30984.pddl": [
+        100,
+        0.45682239532470703
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-15_t-14_v241359.pddl": [
+        102,
+        0.47919750213623047
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-15_t-14_v406695.pddl": [
+        96,
+        0.4898715019226074
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-15_t-14_v82331.pddl": [
+        89,
+        0.46318745613098145
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-16_t-14_v470988.pddl": [
+        116,
+        0.5120420455932617
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-16_t-14_v707011.pddl": [
+        97,
+        0.5069589614868164
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-16_t-14_v983608.pddl": [
+        91,
+        0.4841578006744385
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-17_t-14_v302865.pddl": [
+        118,
+        0.5077016353607178
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-17_t-14_v700260.pddl": [
+        108,
+        0.5093502998352051
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-19_t-14_v525542.pddl": [
+        138,
+        0.6331791877746582
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-20_t-14_v428939.pddl": [
+        111,
+        0.5431578159332275
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-20_t-14_v480989.pddl": [
+        136,
+        0.7062561511993408
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-21_t-14_v156951.pddl": [
+        129,
+        0.6190917491912842
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-21_t-14_v235809.pddl": [
+        110,
+        0.5493121147155762
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-21_t-14_v696327.pddl": [
+        154,
+        0.656836986541748
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-21_t-14_v776399.pddl": [
+        128,
+        0.5672473907470703
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-23_t-14_v708151.pddl": [
+        162,
+        0.7518579959869385
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-14_s-2_p-23_t-14_v807226.pddl": [
+        164,
+        0.7858226299285889
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-10_t-15_v599420.pddl": [
+        80,
+        0.4299635887145996
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-11_t-15_v844912.pddl": [
+        81,
+        0.42638182640075684
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-12_t-15_v545854.pddl": [
+        84,
+        0.4342827796936035
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-13_t-15_v648397.pddl": [
+        97,
+        0.46149611473083496
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-14_t-15_v745897.pddl": [
+        102,
+        0.4871361255645752
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-15_t-15_v192625.pddl": [
+        98,
+        0.49512767791748047
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-15_t-15_v696209.pddl": [
+        102,
+        0.4869992733001709
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-18_t-15_v247630.pddl": [
+        104,
+        0.5496635437011719
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-18_t-15_v893337.pddl": [
+        121,
+        0.5818889141082764
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-18_t-15_v894972.pddl": [
+        114,
+        0.5938115119934082
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-18_t-15_v946425.pddl": [
+        125,
+        0.5942544937133789
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-19_t-15_v378528.pddl": [
+        140,
+        0.6921098232269287
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-19_t-15_v779899.pddl": [
+        101,
+        0.5226571559906006
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-20_t-15_v232705.pddl": [
+        128,
+        0.6187939643859863
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-20_t-15_v496676.pddl": [
+        109,
+        0.5666759014129639
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-20_t-15_v538698.pddl": [
+        122,
+        0.6022851467132568
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-21_t-15_v477572.pddl": [
+        144,
+        0.7581319808959961
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-22_t-15_v300945.pddl": [
+        142,
+        0.7723362445831299
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-23_t-15_v159628.pddl": [
+        147,
+        0.7537074089050293
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-23_t-15_v508533.pddl": [
+        152,
+        0.6820797920227051
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-24_t-15_v48364.pddl": [
+        151,
+        0.7937638759613037
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-9_t-15_v116984.pddl": [
+        60,
+        0.4045584201812744
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-9_t-15_v22963.pddl": [
+        65,
+        0.4029836654663086
+    ],
+    "logistics_ipcc_val_ood/pfile_a-1_c-15_s-2_p-9_t-15_v43880.pddl": [
+        71,
+        0.4039421081542969
+    ],
+    "logistics_ipcc_val_ood/pfile_a-2_c-15_s-2_p-10_t-15_v56868.pddl": [
+        91,
+        0.48948001861572266
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-16_s-2_p-12_t-16_v2.pddl": [
+        89,
+        0.46375012397766113
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-16_s-2_p-15_t-16_v2.pddl": [
+        96,
+        0.5353569984436035
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-16_s-2_p-18_t-16_v2.pddl": [
+        106,
+        0.578371524810791
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-16_s-2_p-21_t-16_v2.pddl": [
+        120,
+        0.6544463634490967
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-16_s-2_p-24_t-16_v2.pddl": [
+        129,
+        0.6640849113464355
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-16_s-2_p-9_t-16_v2.pddl": [
+        71,
+        0.42926740646362305
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-17_s-2_p-11_t-17_v213992.pddl": [
+        74,
+        0.4538848400115967
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-17_s-2_p-12_t-17_v763244.pddl": [
+        97,
+        0.4925994873046875
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-17_s-2_p-13_t-17_v304806.pddl": [
+        74,
+        0.4710357189178467
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-17_s-2_p-16_t-17_v937816.pddl": [
+        119,
+        0.574857234954834
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-17_s-2_p-16_t-17_v981428.pddl": [
+        113,
+        0.5730345249176025
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-17_s-2_p-19_t-17_v707759.pddl": [
+        147,
+        0.7996594905853271
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-17_s-2_p-21_t-17_v176207.pddl": [
+        133,
+        0.7951018810272217
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-17_s-2_p-22_t-17_v283723.pddl": [
+        121,
+        0.6898250579833984
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-17_s-2_p-9_t-17_v512279.pddl": [
+        58,
+        0.4216012954711914
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-18_s-2_p-12_t-18_v2.pddl": [
+        83,
+        0.5001451969146729
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-18_s-2_p-15_t-18_v2.pddl": [
+        106,
+        0.6099390983581543
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-18_s-2_p-18_t-18_v2.pddl": [
+        124,
+        0.6786205768585205
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-18_s-2_p-21_t-18_v2.pddl": [
+        133,
+        0.7104523181915283
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-18_s-2_p-24_t-18_v2.pddl": [
+        121,
+        0.6576859951019287
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-18_s-2_p-9_t-18_v2.pddl": [
+        64,
+        0.4320037364959717
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-19_s-2_p-13_t-19_v227451.pddl": [
+        76,
+        0.49337339401245117
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-19_s-2_p-16_t-19_v164773.pddl": [
+        110,
+        0.5988204479217529
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-19_s-2_p-19_t-19_v411155.pddl": [
+        126,
+        0.7126145362854004
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-19_s-2_p-20_t-19_v995985.pddl": [
+        127,
+        0.691941499710083
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-19_s-2_p-21_t-19_v711909.pddl": [
+        143,
+        0.7870755195617676
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-19_s-2_p-22_t-19_v236887.pddl": [
+        141,
+        0.8845248222351074
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-19_s-2_p-9_t-19_v643154.pddl": [
+        59,
+        0.4325246810913086
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-20_s-2_p-12_t-20_v2.pddl": [
+        83,
+        0.5177929401397705
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-20_s-2_p-15_t-20_v2.pddl": [
+        93,
+        0.5850012302398682
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-20_s-2_p-18_t-20_v2.pddl": [
+        111,
+        0.659090518951416
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-20_s-2_p-21_t-20_v2.pddl": [
+        132,
+        0.7721991539001465
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-20_s-2_p-24_t-20_v2.pddl": [
+        142,
+        0.8779456615447998
+    ],
+    "logistics_ipcc_test_easy/pfile_a-1_c-20_s-2_p-9_t-20_v2.pddl": [
+        63,
+        0.4512968063354492
+    ],
+    "logistics_ipcc_test_easy/pfile_a-2_c-16_s-2_p-12_t-16_v2.pddl": [
+        83,
+        0.518064022064209
+    ],
+    "logistics_ipcc_test_easy/pfile_a-2_c-16_s-2_p-15_t-16_v2.pddl": [
+        106,
+        0.5834271907806396
+    ],
+    "logistics_ipcc_test_easy/pfile_a-2_c-16_s-2_p-18_t-16_v2.pddl": [
+        98,
+        0.6014468669891357
+    ],
+    "logistics_ipcc_test_easy/pfile_a-2_c-16_s-2_p-21_t-16_v2.pddl": [
+        125,
+        0.7503917217254639
+    ],
+    "logistics_ipcc_test_easy/pfile_a-2_c-17_s-2_p-12_t-17_v903726.pddl": [
+        64,
+        0.5093011856079102
+    ],
+    "logistics_ipcc_test_easy/pfile_a-2_c-18_s-2_p-12_t-18_v2.pddl": [
+        85,
+        0.5270805358886719
+    ],
+    "logistics_ipcc_test_easy/pfile_a-2_c-18_s-2_p-15_t-18_v2.pddl": [
+        105,
+        0.6579203605651855
+    ],
+    "logistics_ipcc_test_easy/pfile_a-2_c-18_s-2_p-18_t-18_v2.pddl": [
+        124,
+        0.7729604244232178
+    ],
+    "logistics_ipcc_test_easy/pfile_a-2_c-18_s-2_p-21_t-18_v2.pddl": [
+        138,
+        0.7834091186523438
+    ],
+    "logistics_ipcc_test_easy/pfile_a-2_c-19_s-2_p-10_t-19_v285537.pddl": [
+        70,
+        0.5131299495697021
+    ],
+    "logistics_ipcc_test_easy/pfile_a-2_c-19_s-2_p-11_t-19_v716993.pddl": [
+        81,
+        0.5416052341461182
+    ],
+    "logistics_ipcc_test_easy/pfile_a-2_c-19_s-2_p-11_t-19_v733574.pddl": [
+        65,
+        0.4950087070465088
+    ],
+    "logistics_ipcc_test_easy/pfile_a-2_c-20_s-2_p-12_t-20_v2.pddl": [
+        80,
+        0.5599462985992432
+    ],
+    "logistics_ipcc_test_easy/pfile_a-2_c-20_s-2_p-15_t-20_v2.pddl": [
+        92,
+        0.6324994564056396
+    ],
+    "logistics_ipcc_test_easy/pfile_a-2_c-20_s-2_p-18_t-20_v2.pddl": [
+        116,
+        0.7506215572357178
+    ],
+    "logistics_ipcc_test_easy/pfile_a-2_c-20_s-2_p-21_t-20_v2.pddl": [
+        132,
+        0.8725161552429199
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-21_s-2_p-12_t-21_v689935.pddl": [
+        84,
+        0.5426573753356934
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-21_s-2_p-16_t-21_v682368.pddl": [
+        107,
+        0.6538317203521729
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-21_s-2_p-16_t-21_v76919.pddl": [
+        116,
+        0.6539108753204346
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-21_s-2_p-18_t-21_v941836.pddl": [
+        150,
+        0.8313112258911133
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-21_s-2_p-18_t-21_v975244.pddl": [
+        141,
+        0.8016815185546875
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-21_s-2_p-20_t-21_v58729.pddl": [
+        135,
+        0.8491673469543457
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-21_s-2_p-21_t-21_v205333.pddl": [
+        143,
+        0.8714756965637207
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-21_s-2_p-22_t-21_v391067.pddl": [
+        138,
+        0.8384816646575928
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-21_s-2_p-24_t-21_v274688.pddl": [
+        173,
+        1.0858733654022217
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-21_s-2_p-9_t-21_v824950.pddl": [
+        69,
+        0.4750347137451172
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-22_s-2_p-12_t-22_v2.pddl": [
+        86,
+        0.5319290161132812
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-22_s-2_p-15_t-22_v2.pddl": [
+        109,
+        0.6192717552185059
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-22_s-2_p-18_t-22_v2.pddl": [
+        120,
+        0.719001293182373
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-22_s-2_p-21_t-22_v2.pddl": [
+        133,
+        0.8652284145355225
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-22_s-2_p-24_t-22_v2.pddl": [
+        153,
+        1.002237319946289
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-22_s-2_p-9_t-22_v2.pddl": [
+        74,
+        0.4761979579925537
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-23_s-2_p-12_t-23_v276045.pddl": [
+        75,
+        0.5333006381988525
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-23_s-2_p-16_t-23_v857605.pddl": [
+        109,
+        0.7010200023651123
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-23_s-2_p-19_t-23_v236190.pddl": [
+        133,
+        0.832658052444458
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-23_s-2_p-20_t-23_v544709.pddl": [
+        145,
+        0.9368464946746826
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-24_s-2_p-12_t-24_v2.pddl": [
+        78,
+        0.5259435176849365
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-24_s-2_p-15_t-24_v2.pddl": [
+        107,
+        0.617457389831543
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-24_s-2_p-18_t-24_v2.pddl": [
+        122,
+        0.7478013038635254
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-24_s-2_p-21_t-24_v2.pddl": [
+        133,
+        0.874760627746582
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-24_s-2_p-24_t-24_v2.pddl": [
+        149,
+        1.0904943943023682
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-24_s-2_p-9_t-24_v2.pddl": [
+        80,
+        0.5148336887359619
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-25_s-2_p-14_t-25_v475672.pddl": [
+        117,
+        0.6851539611816406
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-25_s-2_p-15_t-25_v103030.pddl": [
+        104,
+        0.6366829872131348
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-25_s-2_p-15_t-25_v162102.pddl": [
+        125,
+        0.7942132949829102
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-25_s-2_p-16_t-25_v364857.pddl": [
+        109,
+        0.7233865261077881
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-25_s-2_p-19_t-25_v767138.pddl": [
+        132,
+        0.8833847045898438
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-25_s-2_p-21_t-25_v142779.pddl": [
+        147,
+        0.9949250221252441
+    ],
+    "logistics_ipcc_test_medium/pfile_a-1_c-25_s-2_p-22_t-25_v41209.pddl": [
+        144,
+        1.0709741115570068
+    ],
+    "logistics_ipcc_test_medium/pfile_a-2_c-22_s-2_p-12_t-22_v2.pddl": [
+        86,
+        0.5929787158966064
+    ],
+    "logistics_ipcc_test_medium/pfile_a-2_c-22_s-2_p-15_t-22_v2.pddl": [
+        103,
+        0.6698174476623535
+    ],
+    "logistics_ipcc_test_medium/pfile_a-2_c-22_s-2_p-18_t-22_v2.pddl": [
+        116,
+        0.7345428466796875
+    ],
+    "logistics_ipcc_test_medium/pfile_a-2_c-22_s-2_p-21_t-22_v2.pddl": [
+        129,
+        0.9103438854217529
+    ],
+    "logistics_ipcc_test_medium/pfile_a-2_c-23_s-2_p-10_t-23_v181088.pddl": [
+        60,
+        0.5323576927185059
+    ],
+    "logistics_ipcc_test_medium/pfile_a-2_c-23_s-2_p-10_t-23_v916454.pddl": [
+        61,
+        0.5446712970733643
+    ],
+    "logistics_ipcc_test_medium/pfile_a-2_c-23_s-2_p-11_t-23_v367870.pddl": [
+        75,
+        0.5833547115325928
+    ],
+    "logistics_ipcc_test_medium/pfile_a-2_c-23_s-2_p-14_t-23_v34529.pddl": [
+        107,
+        0.7977988719940186
+    ],
+    "logistics_ipcc_test_medium/pfile_a-2_c-23_s-2_p-15_t-23_v608730.pddl": [
+        115,
+        0.8007404804229736
+    ],
+    "logistics_ipcc_test_medium/pfile_a-2_c-23_s-2_p-18_t-23_v342589.pddl": [
+        121,
+        0.9247915744781494
+    ],
+    "logistics_ipcc_test_medium/pfile_a-2_c-24_s-2_p-12_t-24_v2.pddl": [
+        78,
+        0.5935685634613037
+    ],
+    "logistics_ipcc_test_medium/pfile_a-2_c-24_s-2_p-15_t-24_v2.pddl": [
+        105,
+        0.6986618041992188
+    ],
+    "logistics_ipcc_test_medium/pfile_a-2_c-24_s-2_p-18_t-24_v2.pddl": [
+        120,
+        0.8396451473236084
+    ],
+    "logistics_ipcc_test_medium/pfile_a-2_c-24_s-2_p-21_t-24_v2.pddl": [
+        131,
+        1.0002453327178955
+    ],
+    "logistics_ipcc_test_medium/pfile_a-2_c-25_s-2_p-16_t-25_v731626.pddl": [
+        116,
+        0.7763679027557373
+    ],
+    "logistics_ipcc_test_medium/pfile_a-2_c-25_s-2_p-18_t-25_v986118.pddl": [
+        115,
+        0.9076619148254395
+    ],
+    "logistics_ipcc_test_medium/pfile_a-2_c-25_s-2_p-21_t-25_v394495.pddl": [
+        141,
+        1.0792927742004395
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-26_s-2_p-12_t-26_v2.pddl": [
+        84,
+        0.6026182174682617
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-26_s-2_p-15_t-26_v2.pddl": [
+        113,
+        0.6992809772491455
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-26_s-2_p-18_t-26_v2.pddl": [
+        134,
+        0.8041064739227295
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-26_s-2_p-21_t-26_v2.pddl": [
+        141,
+        1.020711898803711
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-26_s-2_p-24_t-26_v2.pddl": [
+        160,
+        1.138432502746582
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-26_s-2_p-9_t-26_v2.pddl": [
+        75,
+        0.5296781063079834
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-27_s-2_p-15_t-27_v982659.pddl": [
+        128,
+        0.808767557144165
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-27_s-2_p-20_t-27_v124695.pddl": [
+        158,
+        1.1203596591949463
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-27_s-2_p-21_t-27_v335013.pddl": [
+        129,
+        0.874114990234375
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-27_s-2_p-21_t-27_v750122.pddl": [
+        138,
+        1.067080020904541
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-27_s-2_p-24_t-27_v980380.pddl": [
+        153,
+        1.4387092590332031
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-27_s-2_p-9_t-27_v558896.pddl": [
+        61,
+        0.5131137371063232
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-28_s-2_p-12_t-28_v2.pddl": [
+        95,
+        0.6152305603027344
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-28_s-2_p-15_t-28_v2.pddl": [
+        116,
+        0.7547228336334229
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-28_s-2_p-18_t-28_v2.pddl": [
+        128,
+        0.896125078201294
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-28_s-2_p-21_t-28_v2.pddl": [
+        141,
+        1.0150949954986572
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-28_s-2_p-24_t-28_v2.pddl": [
+        161,
+        1.2815537452697754
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-28_s-2_p-9_t-28_v2.pddl": [
+        78,
+        0.5396888256072998
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-29_s-2_p-17_t-29_v87930.pddl": [
+        123,
+        0.902247428894043
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-29_s-2_p-18_t-29_v843082.pddl": [
+        132,
+        1.0099239349365234
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-29_s-2_p-19_t-29_v944481.pddl": [
+        138,
+        1.0081000328063965
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-29_s-2_p-24_t-29_v533770.pddl": [
+        151,
+        1.175642967224121
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-29_s-2_p-9_t-29_v931010.pddl": [
+        71,
+        0.5561468601226807
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-30_s-2_p-12_t-30_v2.pddl": [
+        103,
+        0.6325252056121826
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-30_s-2_p-15_t-30_v2.pddl": [
+        115,
+        0.7747962474822998
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-30_s-2_p-18_t-30_v2.pddl": [
+        129,
+        0.9712274074554443
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-30_s-2_p-21_t-30_v2.pddl": [
+        148,
+        1.478809118270874
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-30_s-2_p-24_t-30_v2.pddl": [
+        169,
+        1.7350475788116455
+    ],
+    "logistics_ipcc_test_hard/pfile_a-1_c-30_s-2_p-9_t-30_v2.pddl": [
+        80,
+        0.5588064193725586
+    ],
+    "logistics_ipcc_test_hard/pfile_a-2_c-26_s-2_p-12_t-26_v2.pddl": [
+        85,
+        0.6537528038024902
+    ],
+    "logistics_ipcc_test_hard/pfile_a-2_c-26_s-2_p-15_t-26_v2.pddl": [
+        113,
+        0.8088078498840332
+    ],
+    "logistics_ipcc_test_hard/pfile_a-2_c-26_s-2_p-18_t-26_v2.pddl": [
+        140,
+        0.9578542709350586
+    ],
+    "logistics_ipcc_test_hard/pfile_a-2_c-26_s-2_p-21_t-26_v2.pddl": [
+        145,
+        1.0842788219451904
+    ],
+    "logistics_ipcc_test_hard/pfile_a-2_c-27_s-2_p-11_t-27_v362397.pddl": [
+        73,
+        0.6234390735626221
+    ],
+    "logistics_ipcc_test_hard/pfile_a-2_c-27_s-2_p-13_t-27_v224071.pddl": [
+        91,
+        0.6984617710113525
+    ],
+    "logistics_ipcc_test_hard/pfile_a-2_c-27_s-2_p-19_t-27_v225402.pddl": [
+        161,
+        1.2242357730865479
+    ],
+    "logistics_ipcc_test_hard/pfile_a-2_c-27_s-2_p-19_t-27_v642017.pddl": [
+        149,
+        1.099700689315796
+    ],
+    "logistics_ipcc_test_hard/pfile_a-2_c-28_s-2_p-12_t-28_v2.pddl": [
+        95,
+        0.7459926605224609
+    ],
+    "logistics_ipcc_test_hard/pfile_a-2_c-28_s-2_p-15_t-28_v2.pddl": [
+        118,
+        0.9284834861755371
+    ],
+    "logistics_ipcc_test_hard/pfile_a-2_c-28_s-2_p-18_t-28_v2.pddl": [
+        123,
+        1.0564754009246826
+    ],
+    "logistics_ipcc_test_hard/pfile_a-2_c-28_s-2_p-21_t-28_v2.pddl": [
+        143,
+        1.2064287662506104
+    ],
+    "logistics_ipcc_test_hard/pfile_a-2_c-29_s-2_p-10_t-29_v238195.pddl": [
+        68,
+        0.6236615180969238
+    ],
+    "logistics_ipcc_test_hard/pfile_a-2_c-29_s-2_p-14_t-29_v835574.pddl": [
+        102,
+        0.8534574508666992
+    ],
+    "logistics_ipcc_test_hard/pfile_a-2_c-29_s-2_p-15_t-29_v563965.pddl": [
+        105,
+        0.8080217838287354
+    ],
+    "logistics_ipcc_test_hard/pfile_a-2_c-29_s-2_p-19_t-29_v442557.pddl": [
+        144,
+        1.1603033542633057
+    ],
+    "logistics_ipcc_test_hard/pfile_a-2_c-29_s-2_p-21_t-29_v417647.pddl": [
+        137,
+        1.1716067790985107
+    ],
+    "logistics_ipcc_test_hard/pfile_a-2_c-30_s-2_p-12_t-30_v2.pddl": [
+        102,
+        0.7727155685424805
+    ],
+    "logistics_ipcc_test_hard/pfile_a-2_c-30_s-2_p-15_t-30_v2.pddl": [
+        112,
+        0.9075675010681152
+    ],
+    "logistics_ipcc_test_hard/pfile_a-2_c-30_s-2_p-18_t-30_v2.pddl": [
+        130,
+        1.094735860824585
+    ],
+    "logistics_ipcc_test_hard/pfile_a-2_c-30_s-2_p-21_t-30_v2.pddl": [
+        143,
+        1.2784855365753174
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-10_s-2_p-3_t-10_v801829.pddl": [
+        17,
+        0.2858414649963379
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-10_s-2_p-4_t-10_v979785.pddl": [
+        29,
+        0.2905447483062744
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-10_s-2_p-6_t-10_v750971.pddl": [
+        36,
+        0.3013570308685303
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-10_s-2_p-8_t-10_v22257.pddl": [
+        31,
+        0.31010985374450684
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-10_s-2_p-8_t-10_v741906.pddl": [
+        48,
+        0.3156626224517822
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-11_s-2_p-10_t-11_v55571.pddl": [
+        60,
+        0.33234357833862305
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-11_s-2_p-4_t-11_v17233.pddl": [
+        29,
+        0.2926445007324219
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-11_s-2_p-5_t-11_v360752.pddl": [
+        36,
+        0.3015098571777344
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-11_s-2_p-5_t-11_v83084.pddl": [
+        24,
+        0.2956278324127197
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-11_s-2_p-6_t-11_v952714.pddl": [
+        50,
+        0.304624080657959
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-12_s-2_p-3_t-12_v598049.pddl": [
+        23,
+        0.29064345359802246
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-12_s-2_p-3_t-12_v635881.pddl": [
+        26,
+        0.2860107421875
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-12_s-2_p-4_t-12_v711264.pddl": [
+        34,
+        0.2954597473144531
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-12_s-2_p-5_t-12_v620671.pddl": [
+        36,
+        0.30455756187438965
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-12_s-2_p-5_t-12_v816036.pddl": [
+        25,
+        0.2978239059448242
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-13_s-2_p-11_t-13_v109852.pddl": [
+        80,
+        0.3767554759979248
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-13_s-2_p-11_t-13_v917435.pddl": [
+        76,
+        0.3762974739074707
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-13_s-2_p-12_t-13_v270199.pddl": [
+        92,
+        0.4003884792327881
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-13_s-2_p-9_t-13_v304747.pddl": [
+        63,
+        0.34624242782592773
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-5_s-2_p-10_t-5_v632228.pddl": [
+        51,
+        0.2933485507965088
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-5_s-2_p-12_t-5_v711047.pddl": [
+        60,
+        0.30284714698791504
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-5_s-2_p-3_t-5_v364431.pddl": [
+        25,
+        0.27257442474365234
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-5_s-2_p-4_t-5_v261980.pddl": [
+        26,
+        0.2748398780822754
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-5_s-2_p-5_t-5_v220315.pddl": [
+        32,
+        0.2799973487854004
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-5_s-2_p-5_t-5_v886304.pddl": [
+        18,
+        0.27387189865112305
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-6_s-2_p-3_t-6_v995206.pddl": [
+        19,
+        0.27034425735473633
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-6_s-2_p-4_t-6_v492294.pddl": [
+        25,
+        0.27738285064697266
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-6_s-2_p-5_t-6_v405453.pddl": [
+        33,
+        0.2877013683319092
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-6_s-2_p-5_t-6_v644360.pddl": [
+        29,
+        0.2852339744567871
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-7_s-2_p-10_t-7_v574188.pddl": [
+        57,
+        0.30668210983276367
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-7_s-2_p-3_t-7_v232.pddl": [
+        26,
+        0.27691173553466797
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-7_s-2_p-4_t-7_v139676.pddl": [
+        25,
+        0.28096985816955566
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-7_s-2_p-5_t-7_v895248.pddl": [
+        40,
+        0.28542661666870117
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-7_s-2_p-7_t-7_v62827.pddl": [
+        39,
+        0.2921938896179199
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-7_s-2_p-8_t-7_v955041.pddl": [
+        51,
+        0.30401158332824707
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-8_s-2_p-10_t-8_v954874.pddl": [
+        73,
+        0.3181614875793457
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-8_s-2_p-4_t-8_v657983.pddl": [
+        25,
+        0.2813398838043213
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-8_s-2_p-4_t-8_v679494.pddl": [
+        24,
+        0.28331565856933594
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-8_s-2_p-5_t-8_v46065.pddl": [
+        33,
+        0.28587889671325684
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-8_s-2_p-6_t-8_v15522.pddl": [
+        38,
+        0.29094672203063965
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-8_s-2_p-8_t-8_v972495.pddl": [
+        53,
+        0.30351829528808594
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-9_s-2_p-5_t-9_v446604.pddl": [
+        35,
+        0.2905871868133545
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-9_s-2_p-5_t-9_v991971.pddl": [
+        31,
+        0.2883641719818115
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-9_s-2_p-6_t-9_v426682.pddl": [
+        39,
+        0.2979578971862793
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-9_s-2_p-6_t-9_v65349.pddl": [
+        43,
+        0.2983841896057129
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-9_s-2_p-9_t-9_v490668.pddl": [
+        59,
+        0.32197093963623047
+    ],
+    "logistics_ipcc_val_id/pfile_a-1_c-9_s-2_p-9_t-9_v986711.pddl": [
+        55,
+        0.31217002868652344
+    ],
+    "logistics_ipcc_val_id/pfile_a-2_c-13_s-2_p-11_t-13_v458796.pddl": [
+        68,
+        0.377272367477417
+    ],
+    "logistics_ipcc_val_id/pfile_a-2_c-6_s-2_p-10_t-6_v750209.pddl": [
+        47,
+        0.30513429641723633
+    ],
+    "logistics_ipcc_val_id/pfile_a-2_c-6_s-2_p-12_t-6_v589745.pddl": [
+        62,
+        0.31853222846984863
     ]
 }

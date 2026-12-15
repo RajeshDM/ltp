@@ -1,0 +1,31 @@
+[collect] MULTI-Grid_ipcc | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] MULTI-Grid_ipcc | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] data ready: 6880 training graphs, 2852 validation (+ 1676 val_id); exiting before model construction
+[collect] MULTI-Gripper_ipcc | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] data ready: 7287 training graphs, 4981 validation (+ 2454 val_id); exiting before model construction
+[collect] MULTI-Gripper_ipcc | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] data ready: 7287 training graphs, 4981 validation (+ 2454 val_id); exiting before model construction
+[collect] MULTI-Logistics_ipcc | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] MULTI-Logistics_ipcc | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] data ready: 6732 training graphs, 5384 validation (+ 2056 val_id); exiting before model construction
+[collect] MULTI-Manyblocks_ipcc_big | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] MULTI-Manyblocks_ipcc_big | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] data ready: 4216 training graphs, 1718 validation (+ 1088 val_id); exiting before model construction
+[collect] MULTI-Miconic_ipcc | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] MULTI-Miconic_ipcc | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] data ready: 5453 training graphs, 2968 validation (+ 1260 val_id); exiting before model construction
+[collect] MULTI-Rovers_ipcc | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] MULTI-Rovers_ipcc | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] data ready: 3001 training graphs, 1650 validation (+ 1435 val_id); exiting before model construction
+[collect] MULTI-Spanner_ipcc | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] MULTI-Spanner_ipcc | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] data ready: 4698 training graphs, 1790 validation (+ 859 val_id); exiting before model construction
+[collect] MULTI-Visitall_ipcc | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] MULTI-Visitall_ipcc | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] data ready: 3654 training graphs, 2548 validation (+ 1186 val_id); exiting before model construction
+[collect] MULTI-Grid_typed_ipcc | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] MULTI-Grid_typed_ipcc | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] data ready: 6880 training graphs, 2852 validation (+ 1676 val_id); exiting before model construction
+[collect] MULTI-Logistics_typed_ipcc | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] MULTI-Logistics_typed_ipcc | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] data ready: 6732 training graphs, 5384 validation (+ 2056 val_id); exiting before model construction
