@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Run or tabulate the IPC 2023 evaluation of trained ipc2023_* configs (C1).
 
-    python tools/ipc2023_eval.py configs/ipc2023_gabar_ferry.yaml ...    # run what is missing
-    python tools/ipc2023_eval.py --table configs/ipc2023_gabar_*.yaml    # coverage so far
+    python tools/ipc2023_eval.py --epoch 500 configs/ipc2023_gabar_ferry.yaml ...    # run what is missing
+    python tools/ipc2023_eval.py --table --epoch 500 configs/ipc2023_gabar_*.yaml    # coverage so far
 
-The checkpoint is the one tools/select_checkpoint.py picks (lowest validation
-loss; --epoch overrides). Problems run in small groups, one main.py process
+The checkpoint must be named with --epoch. It is NOT the one with the lowest
+validation loss: that rule picks epochs far too early (GABAR on Blocks: e200,
+37% of 6-25 blocks, while plain GADAR went 14% at its pick -> 88% at e500;
+campaign/reports/blocks_dive.txt section 7). Selection has to use problems
+SOLVED on generated validation problems of larger sizes, which do not exist yet. Problems run in small groups, one main.py process
 each, with constrained batched decoding and the exact rollout speedups. Every
 finished problem is one line in logs/ipc2023/<config>/*.jsonl, so a second call
 continues where the first was stopped. A group that dies (out of memory) is
@@ -60,14 +63,6 @@ def groups(missing, size):
     return out
 
 
-def selected_epoch(config, name):
-    r = subprocess.run([sys.executable, "tools/select_checkpoint.py", "--config", config, "--expid", name,
-                        "--rule", "loss", "--print-epoch"], cwd=ROOT, capture_output=True, text=True)
-    if r.returncode:
-        return None, (r.stdout + r.stderr).strip()[-300:]
-    return int(r.stdout.split()[-1]), ""
-
-
 def run_group(job, args):
     config, name, epoch, band, start, count = job
     spec = yaml.safe_load(open(os.path.join(ROOT, config)))
@@ -96,10 +91,7 @@ def run(configs, args):
     jobs = []
     for config in configs:
         name = os.path.basename(config)[:-len(".yaml")]
-        epoch, why = (args.epoch, "") if args.epoch is not None else selected_epoch(config, name)
-        if epoch is None:
-            print(f"[{name}] no checkpoint selected: {why}")
-            continue
+        epoch = args.epoch
         os.makedirs(folder(name), exist_ok=True)
         done = records(name, epoch)
         for band in args.bands.split(","):
@@ -125,8 +117,8 @@ def table(configs, args):
     total = run_so_far = 0
     for config in configs:
         name = os.path.basename(config)[:-len(".yaml")]
-        epoch = args.epoch if args.epoch is not None else selected_epoch(config, name)[0]
-        done = records(name, epoch) if epoch is not None else {}
+        epoch = args.epoch
+        done = records(name, epoch)
         cells = []
         for band in BANDS:
             rs = [r for (b, _), r in done.items() if b == band]
@@ -135,7 +127,7 @@ def table(configs, args):
         solved = sum(r["success"] for r in done.values())
         total, run_so_far = total + solved, run_so_far + len(done)
         missing = len(BANDS) * N - len(done)
-        print(f"{name:<30}{epoch if epoch is not None else '-':>6}" + "".join(f"{c:>9}" for c in cells)
+        print(f"{name:<30}{epoch:>6}" + "".join(f"{c:>9}" for c in cells)
               + f"{solved:>7}/90   " + ", ".join(f"{k} {v}" for k, v in why.most_common())
               + (f"  [{missing} NOT RUN]" if missing else ""))
     n = len(configs) * len(BANDS) * N
@@ -148,7 +140,7 @@ def main():
     ap.add_argument("--table", action="store_true", help="only print the results so far")
     ap.add_argument("--bands", default=",".join(BANDS))
     ap.add_argument("--jobs", type=int, default=max(1, len(os.sched_getaffinity(0)) // 4))
-    ap.add_argument("--epoch", type=int, help="this checkpoint instead of the selected one")
+    ap.add_argument("--epoch", type=int, required=True, help="the checkpoint to test (see above)")
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--extra", default="", help="more main.py flags, as one string")
     ap.add_argument("--main", default="main.py", help=argparse.SUPPRESS)

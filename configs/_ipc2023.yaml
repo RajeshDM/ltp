@@ -8,6 +8,9 @@
 #                (a problem stopped by either counts as unsolved)
 description: IPC 2023 learning track base
 base: _protocol.yaml
+# GABAR's own batch size. 64 (the suite's) is a quarter of the updates in the
+# same 500 epochs: Miconic 44.5% vs 100%, Visitall 54% vs 70% (e4.txt, e5.txt).
+batch_size: 16
 max_plan_factor: 3
 problem_time_limit: 1800
 run_non_optimal: false      # no LAMA on test problems: published plan lengths are the reference

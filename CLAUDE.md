@@ -527,6 +527,9 @@ tools/install_ipc2023.py           the whole IPC 2023 learning track as domains 
                                    Satellite, Childsnack yet (pyperplan does not
                                    read negative preconditions)
 tools/ipc2023_eval.py              runs / tabulates (--table) that evaluation:
+                                   --epoch is required (the loss rule picks too
+                                   early, blocks_dive.txt 7; selection by problems
+                                   solved on larger generated ones is to be built);
                                    small groups of problems, one JSON line per
                                    finished problem in logs/ipc2023/<config>/,
                                    so a second call continues; a problem without

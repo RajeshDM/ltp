@@ -1,7 +1,7 @@
 #!/bin/bash
 # Test trained ipc2023_* configs on the 90 problems of their domain. Problems
 # that already have a result are skipped: submit again after a time limit.
-#   sbatch -p dgx2 --gres=gpu:1 -c 16 --mem=120G -t 1-00:00:00 campaign/jobs/ipc2023_eval.sh configs/ipc2023_gabar_ferry.yaml ...
+#   sbatch -p dgx2 --gres=gpu:1 -c 16 --mem=120G -t 1-00:00:00 campaign/jobs/ipc2023_eval.sh --epoch 500 configs/ipc2023_gabar_ferry.yaml ...
 # JOBS=N processes at a time (default cores/4), BANDS=easy,medium.
 set -u
 cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/../..}" || exit 1
