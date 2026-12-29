@@ -1,0 +1,6 @@
+description: GABAR (per_domain) trained and tested on IPC 2023 satellite
+base: _ipc2023.yaml
+expid: ipc2023_gabar_satellite
+domains: ipc2023_satellite
+featurization: per_domain
+test_domains: ipc2023_satellite@easy,ipc2023_satellite@medium,ipc2023_satellite@hard

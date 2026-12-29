@@ -261,6 +261,7 @@ def main():
     # Imported here so the scorers above stay importable (and unit-testable)
     # without pddlgym.
     import pddlgym
+    from ploi import ipc2023  # noqa: F401 - registers the ipc2023_* domains
     from tqdm import tqdm
     if args.output is None:
         args.output = f"cache/results/results_{args.policy}_policy.json"

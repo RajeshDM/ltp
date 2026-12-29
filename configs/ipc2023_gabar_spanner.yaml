@@ -1,0 +1,6 @@
+description: GABAR (per_domain) trained and tested on IPC 2023 spanner
+base: _ipc2023.yaml
+expid: ipc2023_gabar_spanner
+domains: ipc2023_spanner
+featurization: per_domain
+test_domains: ipc2023_spanner@easy,ipc2023_spanner@medium,ipc2023_spanner@hard

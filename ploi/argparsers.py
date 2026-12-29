@@ -408,6 +408,14 @@ def get_ploi_argument_parser():
         type=int,
         default=constants.MAX_PLAN_LENGTH_PERMITTED,
         help="Maximum plan length to stop at")
+    parser.add_argument(
+        "--max-plan-factor", type=float, default=0.0,
+        help="Test-time step limit per problem = this times the best published "
+             "plan length (ipc2023_* test splits only). 0 = --max-plan-length.")
+    parser.add_argument(
+        "--problem-time-limit", type=float, default=0.0,
+        help="Test-time limit per problem in seconds: its own environment and "
+             "graph time plus its share of the batched model calls. 0 = none.")
 
     parser.add_argument(
         "--concept-loc", 

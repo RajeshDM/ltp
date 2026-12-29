@@ -1,0 +1,6 @@
+description: GABAR (per_domain) trained and tested on IPC 2023 blocksworld
+base: _ipc2023.yaml
+expid: ipc2023_gabar_blocksworld
+domains: ipc2023_blocksworld
+featurization: per_domain
+test_domains: ipc2023_blocksworld@easy,ipc2023_blocksworld@medium,ipc2023_blocksworld@hard

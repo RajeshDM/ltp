@@ -7,6 +7,7 @@ from torch.utils.data import Dataset
 from torch_geometric.data import  Data,HeteroData
 
 import pddlgym
+from ploi import ipc2023  # noqa: F401 - registers the ipc2023_* domains
 import gc
 from pddlgym.structs import Predicate
 from torch_geometric.loader import DataLoader as PyGDataLoader

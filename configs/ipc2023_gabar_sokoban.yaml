@@ -1,0 +1,6 @@
+description: GABAR (per_domain) trained and tested on IPC 2023 sokoban
+base: _ipc2023.yaml
+expid: ipc2023_gabar_sokoban
+domains: ipc2023_sokoban
+featurization: per_domain
+test_domains: ipc2023_sokoban@easy,ipc2023_sokoban@medium,ipc2023_sokoban@hard

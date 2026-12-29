@@ -1,0 +1,6 @@
+description: GABAR (per_domain) trained and tested on IPC 2023 transport
+base: _ipc2023.yaml
+expid: ipc2023_gabar_transport
+domains: ipc2023_transport
+featurization: per_domain
+test_domains: ipc2023_transport@easy,ipc2023_transport@medium,ipc2023_transport@hard

@@ -80,6 +80,8 @@ class PlannerConfig:
     timeout: float
     learned_search_strat: List[LearnedSearchStrat] 
     max_plan_length: int = 40
+    max_plan_factor: float = 0      # > 0: limit = factor x best published plan
+    problem_time_limit: float = 0   # seconds per problem; 0 = none
     problems_per_division: int = 10
     device: str = "cuda:0"
     debug_level: int = 0
@@ -132,6 +134,7 @@ class PlanningResult:
         self.plan = []
         self.time_taken = 0
         self.success = False
+        self.stopped_by = ""        # steps, time, no_valid_action, too_many_actions
         self.plan_length = 0
         self.repeated_states = 0
         self.problem_idx = -1

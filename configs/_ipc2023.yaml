@@ -1,0 +1,13 @@
+# IPC 2023 learning track as a benchmark (domains ipc2023_*, ploi/ipc2023.py).
+# Delta over the 2026-11 protocol:
+#   training   : 77-79 of the domain's small training problems (Spanner 69), LAMA plans
+#   validation : 20 held-out TRAINING problems; no test problem is ever used
+#   test       : 30 easy + 30 medium + 30 hard problems per domain, 900 in all
+#   limits     : 3x the best published plan length and 30 minutes per problem
+#                (stricter than Landmarker's runs: 20,000 actions, 1 hour, 24 GiB)
+#                (a problem stopped by either counts as unsolved)
+description: IPC 2023 learning track base
+base: _protocol.yaml
+max_plan_factor: 3
+problem_time_limit: 1800
+run_non_optimal: false      # no LAMA on test problems: published plan lengths are the reference

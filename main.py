@@ -1737,6 +1737,8 @@ if __name__ == "__main__":
                 timeout=30.0,
                 enable_state_monitor=args.monitor,
                 max_plan_length=args.max_plan_length,
+                max_plan_factor=args.max_plan_factor,
+                problem_time_limit=args.problem_time_limit,
                 problems_per_division=args.problems_per_division,
                 eval_planner_name=args.eval_planner_name,
                 train_planner_name=args.train_planner_name,

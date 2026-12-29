@@ -121,8 +121,8 @@ Reading:
   run the tool with `--device cuda:0`.
 - Still open: Childsnack hard has 47 million applicable actions in its first
   state, and both the engine and constrained decoding list them.
-  `ActionEngine(max_actions=...)` can refuse such a state but the evaluator
-  does not set it, and has no per-problem time limit.
+  `GABAR_MAX_ACTIONS=N` gives such a problem up (`stopped_by`), and
+  `--problem-time-limit` bounds the seconds per problem.
 
 Verification: `tools/golden_rollouts.py check` replays 360 action sequences (18
 domains, 7,123 states, 152,841 applicable actions, 25,330 graphs, 5,542 relaxed

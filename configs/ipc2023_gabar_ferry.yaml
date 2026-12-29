@@ -1,0 +1,6 @@
+description: GABAR (per_domain) trained and tested on IPC 2023 ferry
+base: _ipc2023.yaml
+expid: ipc2023_gabar_ferry
+domains: ipc2023_ferry
+featurization: per_domain
+test_domains: ipc2023_ferry@easy,ipc2023_ferry@medium,ipc2023_ferry@hard

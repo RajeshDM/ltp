@@ -13,6 +13,8 @@ from icecream import ic
 import tempfile
 import ploi.constants as constants
 from ploi.datautils_ltp import state_to_graph_wrapper
+from ploi import ipc2023     # registers the ipc2023_* domains
+from ploi.fast_actions import TooManyActions
 from ploi.parallel_rollout import (RolloutWorkerPool,
                                    compact_beam,
                                    configured_workers)
@@ -58,14 +60,16 @@ import pymimir as mm
 class StateMonitor:
     def __init__(self):
         self.visited_states = set()
+        self._first = None
 
     def _state_to_hashable(self, state):
-        # Old version (str-converts and sorts every literal, every state):
-        #return tuple(sorted(str(lit) for lit in state.literals))
-        # state.literals is already a frozenset of hashable Literals
-        # (frozenset() on a frozenset returns the same object - no copy)
-        return frozenset(state.literals)
-        
+        # What differs from the first state seen: as unique as the state, but
+        # without its static facts. Whole states cost tens of GB on long
+        # rollouts (Rovers, IPC 2023: 231,000 facts, 3,400 steps).
+        if self._first is None:
+            self._first = frozenset(state.literals)
+        return self._first ^ state.literals
+
     def has_visited(self, state) -> bool:
         return self._state_to_hashable(state) in self.visited_states
         
@@ -270,7 +274,9 @@ def _goal_progress(st, done, epoch, domain):
            "fname": st.get("fname"), "success": bool(r.success),
            "steps": len(r.plan), "n_goal": len(lits), "max_sat": gp["max"],
            "max_step": gp["max_step"], "final_sat": sat,
-           "repeated": int(r.repeated_states)}
+           "repeated": int(r.repeated_states),
+           "seconds": round(st.get("seconds", 0.0), 2), "max_plan": st.get("max_plan"),
+           "stopped_by": r.stopped_by}
     # GABAR_ROLLOUT_DUMP=1 (analysis only): also every executed action with
     # the rank of the proposal taken (-1 = random revisit fallback) and the
     # number of valid proposals, recorded by _greedy_step_single.
@@ -374,7 +380,9 @@ def _prepare_env(env):
     Call once per env, before its first grounding."""
     if _fast("GABAR_FAST_ACTIONS"):
         from ploi.fast_actions import install
-        install(env)
+        # GABAR_MAX_ACTIONS=N: give a problem up when a state has more
+        # applicable actions (IPC 2023 Childsnack hard: 47 million).
+        install(env, max_actions=int(os.environ.get("GABAR_MAX_ACTIONS", 0)) or None)
     return env
 
 
@@ -800,6 +808,7 @@ class PlannerTester:
         _oracle = os.environ.get("GABAR_ORACLE_ACHIEVE", "")
         fallback_rng = self._fallback_rng_for(result.problem_idx)
         builder = _graph_builder(state, action_space, graph_metadata)
+        max_plan = self._max_plan(self.env.problems[result.problem_idx].problem_fname)
         while True:
             groundings = list(self.env.action_space.all_ground_literals(state))
             action_param_list = convert_state_and_run_model(
@@ -906,11 +915,24 @@ class PlannerTester:
                           f"{new_action} (all-candidates-revisit fallback)")
 
             # Check if plan is too long
-            if len(result.plan) > self.config.max_plan_length:
-                result.time_taken = time.time() - start_time
+            seconds = time.time() - start_time
+            if len(result.plan) > max_plan or 0 < self.config.problem_time_limit < seconds:
+                result.stopped_by = "steps" if len(result.plan) > max_plan else "time"
+                result.time_taken = seconds
                 return result
 
         return result
+
+    def _max_plan(self, problem_file):
+        """Step limit of a problem: --max-plan-factor times the best published
+        plan where that is set, else --max-plan-length."""
+        factor = self.config.max_plan_factor
+        if not factor:
+            return self.config.max_plan_length
+        reference = ipc2023.reference_steps(problem_file)
+        if reference is None:
+            raise ValueError(f"--max-plan-factor: no published plan length for {problem_file}")
+        return int(np.ceil(factor * reference))
 
     def _greedy_step_single(self, st, action_param_list, groundings, planner_data, start_time):
         """One greedy-search round for one problem. Mirrors the body of the
@@ -929,6 +951,7 @@ class PlannerTester:
             result.top1_valid += 1
 
         if not valid_actions:
+            result.stopped_by = "no_valid_action"
             result.time_taken = time.time() - start_time
             return True
 
@@ -974,7 +997,8 @@ class PlannerTester:
                      action_param_list.index(new_action),
                      [str(a) for a in action_param_list[:5]]])
 
-        if len(result.plan) > self.config.max_plan_length:
+        if len(result.plan) > st["max_plan"]:
+            result.stopped_by = "steps"
             result.time_taken = time.time() - start_time
             return True
 
@@ -1015,25 +1039,31 @@ class PlannerTester:
             return "/".join(fname.split("/")[-2:]) + "_" + str(epoch)
 
         def _build_state(p):
+            t = time.time()
             env = _prepare_env(copy.deepcopy(template_env))
             env.fix_problem_index(p)
             state, _ = env.reset()
-            list(env.action_space.all_ground_literals(state, reground=True))
+            try:
+                list(env.action_space.all_ground_literals(state, reground=True))
+            except TooManyActions:
+                pass                    # reported when the state is featurized
             result = PlanningResult()
             result.problem_idx = p
             monitor = StateMonitor() if use_monitor else None
             if monitor:
                 monitor.add_state(state)
             return {"env": env, "state": state, "monitor": monitor,
+                    "max_plan": self._max_plan(env.problems[p].problem_fname),
                     "result": result, "fname": _fname_for(p), "step": 0,
                     "fallback_rng": self._fallback_rng_for(p),
-                    "builder": _graph_builder(state, action_space, graph_metadata)}
+                    "builder": _graph_builder(state, action_space, graph_metadata),
+                    "seconds": time.time() - t}
 
         n_total = len(problem_idxs)
         n_solved = 0
         n_failed = 0
-        max_plan = self.config.max_plan_length
-        pbar = tqdm(total=max_plan, desc=f"[batch] 0/{n_total} solved",
+        pbar = tqdm(total=max(self._max_plan(q.problem_fname) for q in (
+                        template_env.problems[p] for p in problem_idxs)), desc=f"[batch] 0/{n_total} solved",
                     bar_format="{desc} | step {n}/{total} | {elapsed}<{remaining}")
 
         t_ground, t_graph, t_convert, t_forward, t_decode = 0., 0., 0., 0., 0.
@@ -1044,9 +1074,21 @@ class PlannerTester:
         _constrained = os.environ.get("GABAR_CONSTRAINED_DECODE", "") == "1"
         _all_actions = [k for k, v in action_space.items()]
 
+        # --problem-time-limit: what a problem is charged is its own work (env,
+        # graph, step) plus an equal share of each batched model call. Problems
+        # run interleaved, so the wall clock would charge them for each other.
+        time_limit = self.config.problem_time_limit
+
         def _featurize_one(st):
-            groundings = list(
-                st["env"].action_space.all_ground_literals(st["state"]))
+            t = time.time()
+            try:
+                groundings = list(
+                    st["env"].action_space.all_ground_literals(st["state"]))
+            except TooManyActions:
+                st["result"].stopped_by = "too_many_actions"
+                st["seconds"] += time.time() - t
+                _goal_progress(st, True, epoch, self.config.domain_name)
+                return None, None       # no graph: the caller drops the problem
             if st["builder"] is not None:
                 g_inp, node_to_objects = st["builder"].build(st["state"], groundings)
             else:
@@ -1063,14 +1105,21 @@ class PlannerTester:
                 # before PyG conversion (graph_to_pyg_data converts every key).
                 g_inp["_decode_allowed"] = build_grounding_prefix_map(
                     groundings, _all_actions, node_to_objects)
+            st["seconds"] += time.time() - t
             return g_inp, groundings
 
-        def _step_one(st, beam, groundings):
+        def _step_one(st, beam_and_seconds, groundings):
+            t = time.time()
+            beam, model_seconds = beam_and_seconds
             st["step"] += 1
             action_param_list = decode_beam_results(
                 beam, st["node_to_objects"], action_space)
             done = self._greedy_step_single(st, action_param_list, groundings,
                                             planner_data, start_time)
+            st["seconds"] += time.time() - t + model_seconds
+            if not done and time_limit and st["seconds"] > time_limit:
+                st["result"].stopped_by, done = "time", True
+                st["result"].time_taken = time.time() - start_time
             _goal_progress(st, done, epoch, self.config.domain_name)
             return done
 
@@ -1128,6 +1177,14 @@ class PlannerTester:
                     g_inp, groundings = _featurize_one(active[p])
                     groundings_by_problem[p] = groundings
                     graphs.append(g_inp)
+            for p, g in zip(batch_order, graphs):
+                if g is None:
+                    n_failed += 1
+                    del active[p]
+            batch_order = [p for p, g in zip(batch_order, graphs) if g is not None]
+            graphs = [g for g in graphs if g is not None]
+            if not graphs:
+                continue
             t2 = time.time()
             t_graph += t2 - t1
 
@@ -1145,11 +1202,12 @@ class PlannerTester:
                 torch.cuda.synchronize()
             t4 = time.time()
             t_forward += t4 - t3
+            share = (t4 - t2) / len(batch_order)
 
             finished = []
             if pool is not None:
                 statuses = pool.step(
-                    {p: compact_beam(batch_results[i])
+                    {p: (compact_beam(batch_results[i]), share)
                      for i, p in enumerate(batch_order)})
                 for p in batch_order:
                     is_finished, success, plan_length, time_taken = statuses[p]
@@ -1170,7 +1228,7 @@ class PlannerTester:
                     st = active[p]
                     if os.environ.get("GABAR_TRACE_SCORES", ""):
                         _trace_scores(epoch, p, st["step"], batch_results[i])
-                    if _step_one(st, batch_results[i],
+                    if _step_one(st, (batch_results[i], share),
                                  groundings_by_problem[p]):
                         finished.append(p)
             t5 = time.time()

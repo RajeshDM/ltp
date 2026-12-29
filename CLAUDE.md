@@ -90,6 +90,11 @@ main.py                            ← THE entry point (__main__): arg parsing,
  │                                   (_planning_features); they reached main code
  │                                   on another branch and were silently absent
  │                                   until the 2026-12-29 merge
+ ├─ ploi/ipc2023.py                registers PDDLEnvIpc2023_<d>{,ValId,ValOod,Easy,
+ │                                   Medium,Hard}-v0 with gym (pddlgym fork untouched),
+ │                                   parses a problem only when it is used, and gives
+ │                                   the published plan lengths. Imported by
+ │                                   datautils_ltp, so every tool sees the names
  ├─ ploi/fast_relaxed.py           OPT-IN (GABAR_FAST_RELAXED=1): FF's relaxed plan
  │                                   for --relaxed-plan models, equal to pyperplan's
  │                                   INCLUDING which of several equally good plans
@@ -506,6 +511,32 @@ tools/install_splits.py            the 2026-11 evaluation protocol's splits:
                                    campaign/jobs/regripper.sh re-tests a p2
                                    config's selected epoch on the new bands
                                    into its _final dir
+tools/install_ipc2023.py           the whole IPC 2023 learning track as domains of
+                                   their own, ipc2023_<d> (ten; C1 evaluation of
+                                   GABAR, later GADAR): train / val_id / val_ood
+                                   from training/easy ONLY, _test_easy/_medium/
+                                   _hard = the 900 benchmark problems. Writes
+                                   data/ipc2023 (not in git), checked against
+                                   campaign/reports/ipc2023_manifest.json, plus
+                                   reference_steps.json (best published plan
+                                   lengths). NOT the <d>_ipc23 training domains
+                                   below, whose Val-OOD is from testing/easy.
+                                   Configs: _ipc2023.yaml, ipc2023_gabar_<d>.yaml.
+                                   Jobs: campaign/jobs/ipc2023_{collect,train,
+                                   eval}.sh. Full GADAR cannot run on Ferry,
+                                   Satellite, Childsnack yet (pyperplan does not
+                                   read negative preconditions)
+tools/ipc2023_eval.py              runs / tabulates (--table) that evaluation:
+                                   small groups of problems, one JSON line per
+                                   finished problem in logs/ipc2023/<config>/,
+                                   so a second call continues; a problem without
+                                   a line is `NOT RUN`, never silently a failure.
+                                   Limits: --max-plan-factor x the published
+                                   length and --problem-time-limit (both off
+                                   outside _ipc2023.yaml; a problem is charged
+                                   its own work + a share of the batched model
+                                   call), GABAR_MAX_ACTIONS (applicable actions
+                                   in one state). `stopped_by` says which one hit
 tools/install_ext_domains.py       the six IPC-2023 learning-track domains we
                                    lack (childsnack, ferry, floortile,
                                    satellite, sokoban, transport) as EXTRA
@@ -809,6 +840,10 @@ tests/test_indomain_table.py       dependency-free unit tests: a cell skipped
 tests/test_fast_rollout.py         the two rollout speedups equal the reference
                                    on three small real domains, and a wrong
                                    builder is caught (skips without pddlgym)
+tests/test_ipc2023.py              no test problem in training or validation, lazy
+                                   problems, resuming, and that the loop detector's
+                                   compact keys (difference from the first state)
+                                   separate states exactly as whole states do
 tests/test_golden_rollouts.py      three of the recordings, plus proof that a missing
                                    action, a missing edge and another equally good
                                    relaxed plan are each noticed (skips without

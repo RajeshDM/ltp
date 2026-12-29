@@ -1,0 +1,6 @@
+description: GABAR (per_domain) trained and tested on IPC 2023 childsnack
+base: _ipc2023.yaml
+expid: ipc2023_gabar_childsnack
+domains: ipc2023_childsnack
+featurization: per_domain
+test_domains: ipc2023_childsnack@easy,ipc2023_childsnack@medium,ipc2023_childsnack@hard
