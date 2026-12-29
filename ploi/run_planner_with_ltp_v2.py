@@ -293,7 +293,11 @@ def build_grounding_prefix_map(groundings, all_actions, node_to_objects):
     object is its graph node index.
     """
     schema_index = {a: i for i, a in enumerate(all_actions)}
-    node_of = {v: k for k, v in node_to_objects.items()}
+    # Only objects are looked up; GraphBuilder's NodeTable has that index
+    # ready, the reference dict has to be inverted, facts included.
+    node_of = getattr(node_to_objects, "object_index", None)
+    if node_of is None:
+        node_of = {v: k for k, v in node_to_objects.items()}
 
     allowed = {}
     for grounding in groundings:
@@ -308,9 +312,40 @@ def build_grounding_prefix_map(groundings, all_actions, node_to_objects):
     return allowed
 
 
+# The two rollout speedups, each behind its own switch so their effects can be
+# measured separately (tools/profile_rollout.py). Both are exact: same actions,
+# same states, byte-identical graphs (tools/check_fast_rollout.py).
+#   GABAR_FAST_ACTIONS=1  applicable actions and next states from an index of
+#                         the state's facts, updated per step, instead of
+#                         pddlgym's one-off grounding + filter (fast_actions.py)
+#   GABAR_FAST_GRAPH=1    incremental graph construction (fast_graph.py)
+def _fast(name):
+    return os.environ.get(name, "") == "1"
+
+
+def _prepare_env(env):
+    """Install the action engine on a problem's env if it is switched on.
+    Call once per env, before its first grounding."""
+    if _fast("GABAR_FAST_ACTIONS"):
+        from ploi.fast_actions import install
+        install(env)
+    return env
+
+
+def _graph_builder(state, action_space, graph_metadata):
+    """This problem's GraphBuilder, or None for the reference construction."""
+    if not _fast("GABAR_FAST_GRAPH"):
+        return None
+    from ploi.fast_graph import GraphBuilder
+    return GraphBuilder(state.objects, state.goal, action_space, graph_metadata)
+
+
 def convert_state_and_run_model(model, state, action_space , device, groundings,
-                                graph_metadata,cheating_input=None):
-    g_inp , _, node_to_objects = state_to_graph_wrapper(state,action_space,groundings,
+                                graph_metadata,cheating_input=None, builder=None):
+    if builder is not None:
+        g_inp, node_to_objects = builder.build(state, groundings)
+    else:
+        g_inp , _, node_to_objects = state_to_graph_wrapper(state,action_space,groundings,
                                                     prev_actions=None,prev_state=None,
                                                     graph_metadata=graph_metadata,
                                                     curr_action=None,objects=None,goal_state=state.goal,
@@ -424,7 +459,8 @@ class PlannerTester:
     def __init__(self, config: PlannerConfig):
         self.config = config
         _suffix = "Test" if getattr(config, "test_split", "test") == "test" else ""
-        self.env = pddlgym.make(f"PDDLEnv{config.domain_name}{_suffix}-v0")
+        self.env = _prepare_env(
+            pddlgym.make(f"PDDLEnv{config.domain_name}{_suffix}-v0"))
         #self.non_optimal_planner_data = {}
         #self.optimal_planner_data = {}
         # Initialize dictionary to store data for all planner types
@@ -714,11 +750,12 @@ class PlannerTester:
                             result,start_time, fname, planner_data):
         _oracle = os.environ.get("GABAR_ORACLE_ACHIEVE", "")
         fallback_rng = self._fallback_rng_for(result.problem_idx)
+        builder = _graph_builder(state, action_space, graph_metadata)
         while True:
             groundings = list(self.env.action_space.all_ground_literals(state))
             action_param_list = convert_state_and_run_model(
-                model, state, action_space, self.config.device, groundings, graph_metadata
-            )
+                model, state, action_space, self.config.device, groundings, graph_metadata,
+                builder=builder)
 
             # Oracle terminal trigger: prepend the goal-achieving action so
             # the normal executor (validity, monitor, goal check) takes it.
@@ -915,7 +952,7 @@ class PlannerTester:
             return "/".join(fname.split("/")[-2:]) + "_" + str(epoch)
 
         def _build_state(p):
-            env = copy.deepcopy(template_env)
+            env = _prepare_env(copy.deepcopy(template_env))
             env.fix_problem_index(p)
             state, _ = env.reset()
             list(env.action_space.all_ground_literals(state, reground=True))
@@ -926,7 +963,8 @@ class PlannerTester:
                 monitor.add_state(state)
             return {"env": env, "state": state, "monitor": monitor,
                     "result": result, "fname": _fname_for(p), "step": 0,
-                    "fallback_rng": self._fallback_rng_for(p)}
+                    "fallback_rng": self._fallback_rng_for(p),
+                    "builder": _graph_builder(state, action_space, graph_metadata)}
 
         n_total = len(problem_idxs)
         n_solved = 0
@@ -946,12 +984,15 @@ class PlannerTester:
         def _featurize_one(st):
             groundings = list(
                 st["env"].action_space.all_ground_literals(st["state"]))
-            g_inp, _, node_to_objects = state_to_graph_wrapper(
-                st["state"], action_space, groundings,
-                prev_actions=None, prev_state=None,
-                graph_metadata=graph_metadata,
-                curr_action=None, objects=None,
-                goal_state=st["state"].goal, cheating_input=None)
+            if st["builder"] is not None:
+                g_inp, node_to_objects = st["builder"].build(st["state"], groundings)
+            else:
+                g_inp, _, node_to_objects = state_to_graph_wrapper(
+                    st["state"], action_space, groundings,
+                    prev_actions=None, prev_state=None,
+                    graph_metadata=graph_metadata,
+                    curr_action=None, objects=None,
+                    goal_state=st["state"].goal, cheating_input=None)
             st["node_to_objects"] = node_to_objects
             if _constrained:
                 # Built where node_to_objects exists, so it also works inside
