@@ -108,6 +108,33 @@ digits. rovers hard p15 with the full GADAR did not finish in 45 s either way.
 pyperplan cannot read negative preconditions (Ferry, Satellite, Childsnack), so
 the full representation does not run on those domains at all.
 
+Whole solutions of IPC 2023 hard problems (2026-12-29, one CPU thread, up to
+four runs at once), everything but the network. The published plan is replayed
+by the new code (all three switches), including loading the problem; `original`
+is the switches-off code, measured at 12 states spread over the same plan (5 to
+9 where marked *, 1 for sokoban) and multiplied by the plan length. The last
+two columns are the same rates for 20,000 actions, Landmarker's step limit,
+i.e. what an UNSOLVED problem costs:
+
+| problem | features | plan | original | new | 20k original | 20k new |
+|---|---|---|---|---|---|---|
+| blocksworld p30 | GABAR | 1,786 | 14 min | 11 s | 2.5 h | 2 min |
+| ferry p30 | GABAR | 3,895 | 71 min | 26 s | 6 h | 2 min |
+| floortile p15 | GABAR | 3,262 | 18 min | 16 s | 1.8 h | 2 min |
+| miconic p30 | GABAR | 1,361 | 6 min | 17 s | 1.5 h | 4 min |
+| spanner p30* | GABAR | 831 | 6.5 min | 51 s (78% replayed) | 2.5 h | 21 min |
+| satellite p01 | GABAR | 7,103 | 8.5 min | 52 s | 24 min | 2.5 min |
+| sokoban p15* | GABAR | 6,330 | ~2.4 h | 80 s (50% replayed) | ~7.6 h | 4 min |
+| transport p15 | GABAR | 650 | no result in 5 min | 2 s | - | 1 min |
+| rovers p15 | GABAR | 1,204 | setup alone > 200 s | 99 s (26% replayed) | - | 27 min |
+| miconic p30 | full GADAR | 1,361 | 13 min | 82 s | 3.2 h | 20 min |
+| blocksworld p15* | full GADAR | 1,140 | 17 min | 4.5 min (37% replayed) | 4.8 h | 79 min |
+
+Partly replayed ones are scaled to the whole plan. The new code peaked at 2.6 GB
+on rovers p15 and 4.3 GB on sokoban p15. transport hard p15 with the full GADAR
+needs ~100 s before the first action (grounding for the relaxed plan). The
+network comes on top and is the same before and after.
+
 Reading:
 
 - pddlgym grounds the whole task ONCE (Fast Downward's instantiator) and then
