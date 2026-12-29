@@ -191,10 +191,14 @@ def main():
         job("gate_audit_featurizer", "python tools/audit_featurizer.py --problems 2 --steps 20",
             needs=["gate_unit_tests"], priority=0, est_hours=0.5),
         # The rollout speedups against the installed pddlgym fork: same actions,
-        # states and graphs on the eight domains. Nothing depends on it; it is
-        # what licenses setting GABAR_FAST_ACTIONS / GABAR_FAST_GRAPH.
+        # states and graphs on the eight domains. Nothing depends on it; it and
+        # gate_golden_rollouts license setting the GABAR_FAST_* switches.
         job("gate_fast_rollout", "python tools/check_fast_rollout.py --problems 2 --steps 15",
             needs=["gate_unit_tests"], priority=0, est_hours=1.0),
+        # The recorded rollouts of tests/golden/rollouts: states, actions,
+        # relaxed plans and graphs as they were before any speedup.
+        job("gate_golden_rollouts", "python tools/golden_rollouts.py check",
+            needs=["gate_unit_tests"], priority=0, est_hours=0.5),
         job("gate_fingerprint", "campaign/jobs/gate_fingerprint.sh",
             needs=["gate_unit_tests"], priority=0, est_hours=1.0, min_cpus=4,
             done=f"python tools/campaign_checks.py file campaign/reports/gate_fingerprint.txt --since {SINCE}"),

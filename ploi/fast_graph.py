@@ -23,9 +23,11 @@ How the pieces map to the reference builder:
     into rows;
   - action-object edges depend only on (schema, slot), so their flags are
     computed once per slot and applied to every candidate object;
-  - the lifted layer, the goal nodes and the role edges never change.
+  - the lifted layer, the goal nodes, the role edges and the edges of facts no
+    action changes are sorted once and merged into each state's edges.
 """
 
+import itertools
 from bisect import bisect_left
 
 import numpy as np
@@ -37,9 +39,10 @@ class NodeTable:
     """The node index -> entity mapping of one graph, like the dict
     _state_to_graph_ltp returns, without building that dict per state."""
 
-    def __init__(self, objects, literals, tail, object_index):
+    def __init__(self, objects, literals, tail, object_index, decode_steps):
         self._objects, self._literals, self._tail = objects, literals, tail
         self.object_index = object_index     # object -> node, constant per problem
+        self.decode_steps = decode_steps     # build_grounding_prefix_map's, per problem
 
     def __len__(self):
         return len(self._objects) + len(self._literals) + len(self._tail)
@@ -74,6 +77,7 @@ class GraphBuilder:
         self._kp, self._ka = md.get('max_pred_arity'), md.get('max_action_arity')
         self._objects = sorted(objects)
         self._object_index = {o: i for i, o in enumerate(self._objects)}
+        self._decode_steps = {}
         self._node_of = {o.name: i for i, o in enumerate(self._objects)}
         self._actions = list(action_space)
         self._arity = max([a.arity for a in self._actions] + [0])
@@ -120,9 +124,14 @@ class GraphBuilder:
         self._fixed = []
         for i, g in enumerate(self._wrapped):
             self._literal_edges(self._fixed, -(i + 1), g)
+        self._n_goal_edges = len(self._fixed)
         if self._spec:
             self._lifted_edges()
-        self._fixed = np.array(self._fixed, np.int64).reshape(-1, 3)
+        # Goal atoms' own edges share node pairs with the achieves_goal edges;
+        # everything else here goes into the presorted static block.
+        n_goal_edges = self._n_goal_edges
+        fixed = np.array(self._fixed, np.int64).reshape(-1, 3)
+        self._goal_edges, self._fixed = fixed[:n_goal_edges], fixed[n_goal_edges:]
         self._slots = [self._slot_plan(a) for a in self._actions]
         self._slot_of = {a.name: plan for a, plan in zip(self._actions, self._slots)}
         self._effects = {a.name: self._effect_plan(a) for a in self._actions}
@@ -137,7 +146,21 @@ class GraphBuilder:
         self._id_of_key = {}
         self._sorted, self._order = [], np.zeros(0, np.int64)
         self._literals = frozenset()
-        self._effect_cache = {}
+        self._fluent = {name for plan in self._effects.values() for _, name, _ in plan}
+        self._is_static = np.zeros(0, bool)
+        self._static_block = None           # built on demand, dropped if a static fact changes
+
+        # ── actions seen so far ─────────────────────────────────────────────
+        self._first_slot, self._n_slots = {}, 0
+        for a in self._actions:
+            self._first_slot[a.name] = self._n_slots
+            self._n_slots += len(self._slot_of[a.name])
+        self._action_id = {}
+        self._pool_slots, self._pool_achieves, self._pool_deletes = _Pool(1), _Pool(2), _Pool(2)
+        self._key_index, self._fact_of_key = {}, _Column()      # deleted facts, seen or not
+        self._lower_name = {}
+        for i, o in enumerate(self._objects):
+            self._lower_name.setdefault(o.name.lower(), []).append(i)
 
     # ── helpers ─────────────────────────────────────────────────────────────
 
@@ -266,11 +289,15 @@ class GraphBuilder:
 
     def _register(self, literals):
         """Give new facts an id and store what they contribute."""
-        rows, edges, lengths, types = [], [], [], []
+        rows, edges, lengths, types, static = [], [], [], [], []
         for lit in literals:
             i = len(self._entities)
             self._ids[lit] = i
-            self._id_of_key[self._key(lit)] = i
+            key = self._key(lit)
+            self._id_of_key[key] = i
+            if key in self._key_index:
+                self._fact_of_key.set(self._key_index[key], i)
+            static.append(lit.predicate.name not in self._fluent)
             self._entities.append(lit)
             rows.append(self._literal_row(lit))
             own = []
@@ -287,6 +314,7 @@ class GraphBuilder:
         if not rows:
             return
         self._rows = np.concatenate([self._rows, np.array(rows, np.uint8)])
+        self._is_static = np.concatenate([self._is_static, np.array(static, bool)])
         base = len(self._edge_pool)
         self._edge_pool = np.concatenate(
             [self._edge_pool, np.array(edges, np.int64).reshape(-1, 3)])
@@ -304,6 +332,8 @@ class GraphBuilder:
         gone = self._literals - state.literals
         come = state.literals - self._literals
         self._register([l for l in come if l not in self._ids])
+        if any(l.predicate.name not in self._fluent for l in itertools.chain(come, gone)):
+            self._static_block = None
         if len(come) + len(gone) > 64:
             pairs = sorted((repr(l), self._ids[l]) for l in state.literals)
             self._sorted = [r for r, _ in pairs]
@@ -349,39 +379,42 @@ class GraphBuilder:
         def resolve(ends):
             return np.where(ends < 0, tail - ends - 1, ends)
 
-        # Slice 0: facts, goal atoms, lifted layer, effect edges.
-        length = self._pool_len[self._order]
-        total = int(length.sum())
-        take = np.repeat(self._pool_start[self._order] - (np.cumsum(length) - length),
-                         length) + np.arange(total)
+        # Slice 0: the facts that can change, goal atoms, effect edges. What
+        # never changes is one presorted block, merged in below.
+        fluent = self._order[~self._is_static[self._order]]
+        take = _spans(self._pool_start[fluent], self._pool_len[fluent])
         facts = self._edge_pool[take]
-        types = self._static_types[node_of_id[self._static_types[:, 0]] >= 0]
-        a = [node_of_id[facts[:, 0]], resolve(self._fixed[:, 0]), types[:, 1]]
-        b = [resolve(facts[:, 1]), resolve(self._fixed[:, 1]), resolve(types[:, 2])]
-        f = [facts[:, 2], self._fixed[:, 2], types[:, 3]]
-        if 'eff' in self._components:
-            effects = np.array(self._effect_edges(groundings, set(unmet), node_of_id),
-                               np.int64).reshape(-1, 3)
-            a.append(effects[:, 0]); b.append(resolve(effects[:, 1])); f.append(effects[:, 2])
+        a = [node_of_id[facts[:, 0]], resolve(self._goal_edges[:, 0])]
+        b = [resolve(facts[:, 1]), resolve(self._goal_edges[:, 1])]
+        f = [facts[:, 2], self._goal_edges[:, 2]]
         slices = [[a, b, f]] + [[[], [], []] for _ in range(self._arity - 1)]
+
+        acting = self._action_ids(groundings)
+        if 'eff' in self._components:
+            open_goal = np.zeros(len(self._goal), bool)
+            open_goal[unmet] = True
+            hits = self._pool_achieves.rows(acting)
+            hits = hits[open_goal[hits[:, 1]]]
+            a.append(hits[:, 0]); b.append(tail + hits[:, 1])
+            f.append(np.full(len(hits), self._E["achieves_goal"]))
+            hits = self._pool_deletes.rows(acting)
+            fact = self._fact_of_key.array()[hits[:, 1]]
+            node = np.where(fact >= 0, node_of_id[fact], -1) if len(node_of_id) else fact
+            true_now = node >= 0
+            a.append(hits[true_now, 0]); b.append(node[true_now])
+            f.append(np.full(int(true_now.sum()), self._E["deletes_true"]))
 
         # Action-object and binding edges: one set of flags per (schema, slot),
         # for every object that fills the slot in some applicable action.
-        filled = {}
-        for g in groundings:
-            per_slot = filled.get(g.predicate.name)
-            if per_slot is None:
-                per_slot = filled[g.predicate.name] = [set() for _ in g.variables]
-            for slot, v in zip(per_slot, g.variables):
-                slot.add(v.name)
-        for name, per_slot in filled.items():
+        fills = np.zeros(self._n_slots * n_obj, bool)
+        fills[self._pool_slots.rows(acting)[:, 0]] = True
+        fills = fills.reshape(self._n_slots, n_obj)
+        for name, first in self._first_slot.items():
             action_node = tail + self._action_pos[name]
-            for position, names in enumerate(per_slot):
-                flags, bind = self._slot_of[name][position]
-                if not names:
+            for position, (flags, bind) in enumerate(self._slot_of[name]):
+                objects = np.flatnonzero(fills[first + position])
+                if not len(objects):
                     continue
-                names = list(names)
-                objects = np.fromiter((self._node_of[o] for o in names), np.int64, len(names))
                 a, b, f = slices[position]
 
                 def connect(node, ends, column):
@@ -389,9 +422,13 @@ class GraphBuilder:
                     f.append(np.full(len(ends), column))
 
                 # Columns that hold for some of the objects only.
-                extra = [(column, np.array([o.lower() in slots[name.lower(), position]
-                                            for o in names], bool))
-                         for column, slots in marked if (name.lower(), position) in slots]
+                extra = []
+                for column, slots in marked:
+                    names = slots.get((name.lower(), position))
+                    if names:
+                        on = np.zeros(n_obj, bool)
+                        on[[i for o in names for i in self._lower_name.get(o, ())]] = True
+                        extra.append((column, on[objects]))
                 # The reference drops an edge whose only two flags are the
                 # action-object and position markers.
                 count = len(flags) + sum(on.astype(int) for _, on in extra)
@@ -404,14 +441,14 @@ class GraphBuilder:
                     connect(tail + p, objects, column)
 
         senders, receivers, blocks = [], [], []
-        for a, b, f in slices:
-            if not a:
-                continue
-            a, b, f = np.concatenate(a), np.concatenate(b), np.concatenate(f)
-            pair = np.concatenate([a * n_nodes + b, b * n_nodes + a])
-            rows, where = np.unique(pair, return_inverse=True)
-            block = np.zeros((len(rows), self._ef), np.uint8)
-            block[where, np.concatenate([f, f])] = 1
+        for k, (a, b, f) in enumerate(slices):
+            rows = np.zeros(0, np.int64)
+            block = np.zeros((0, self._ef), np.uint8)
+            if a:
+                rows, block = _edge_rows(np.concatenate(a), np.concatenate(b),
+                                         np.concatenate(f), n_nodes, self._ef)
+            if k == 0:
+                rows, block = self._merge_static(rows, block, node_of_id, tail, n_nodes)
             senders.append(rows // n_nodes); receivers.append(rows % n_nodes)
             blocks.append(block)
         empty = np.zeros(0, np.int64)
@@ -434,7 +471,7 @@ class GraphBuilder:
             'globals': np.zeros((1, self._nf)),
         }
         return graph, NodeTable(self._objects, _Facts(self._entities, self._order),
-                                self._tail, self._object_index)
+                                self._tail, self._object_index, self._decode_steps)
 
     def _planning_features(self, state, groundings, nodes, tail, unmet):
         """--relaxed-plan / --goal-regression / --goal-protect: writes their node
@@ -479,34 +516,147 @@ class GraphBuilder:
             marked.append((self._E['gp_deletes_goal'], by_slot(undoing)))
         return marked
 
-    def _effect_edges(self, groundings, unmet, node_of_id):
-        """achieves_goal / deletes_true edges of the applicable actions. What an
-        action adds and deletes is computed the first time it is seen."""
-        achieves, deletes = self._E["achieves_goal"], self._E["deletes_true"]
-        out = []
+    # ── actions seen so far, like the facts: an id and what they contribute ──
+
+    def _action_ids(self, groundings):
+        """Permanent ids of the applicable actions; new ones are registered."""
+        known, ids = self._action_id, []
         for g in groundings:
-            names = tuple(v.name for v in g.variables)
-            key = (g.predicate.name, names)
-            cached = self._effect_cache.get(key)
-            if cached is None:
-                goals, facts = [], []
-                for is_delete, predicate, args in self._effects[g.predicate.name]:
-                    values = tuple(names[x] if type(x) is int else x for x in args)
-                    ends = [self._node_of[o] for o in values]
-                    if is_delete:
-                        facts.append(((predicate, values), ends))
-                    elif (predicate, values) in self._goal_pos:
-                        goals.append((self._goal_pos[(predicate, values)], ends))
-                cached = self._effect_cache[key] = (goals, facts)
-            for i, ends in cached[0]:
-                if i in unmet:
-                    out.extend((o, -(i + 1), achieves) for o in ends)
-            for fact, ends in cached[1]:
-                i = self._id_of_key.get(fact, -1)
-                if i >= 0 and node_of_id[i] >= 0:
-                    node = int(node_of_id[i])
-                    out.extend((o, node, deletes) for o in ends)
-        return out
+            i = known.get(g)
+            if i is None:
+                i = known[g] = len(known)
+                self._register_action(g)
+            ids.append(i)
+        return np.array(ids, np.int64)
+
+    def _register_action(self, g):
+        n_obj = len(self._objects)
+        names = tuple(v.name for v in g.variables)
+        nodes = [self._node_of[o] for o in names]
+        first = self._first_slot[g.predicate.name]
+        self._pool_slots.add([((first + k) * n_obj + o,) for k, o in enumerate(nodes)])
+        achieves, deletes = [], []
+        for is_delete, predicate, args in self._effects[g.predicate.name]:
+            values = tuple(names[x] if type(x) is int else x for x in args)
+            key = (predicate, values)
+            if is_delete:
+                # The fact may not have been seen yet: refer to its key.
+                k = self._key_index.get(key)
+                if k is None:
+                    k = self._key_index[key] = len(self._key_index)
+                    self._fact_of_key.append(self._id_of_key.get(key, -1))
+                deletes.extend((self._node_of[o], k) for o in values)
+            elif key in self._goal_pos:
+                achieves.extend((self._node_of[o], self._goal_pos[key]) for o in values)
+        self._pool_achieves.add(achieves)
+        self._pool_deletes.add(deletes)
+
+    # ── the part of slice 0 that never changes ──────────────────────────────
+
+    def _merge_static(self, rows, block, node_of_id, tail, n_nodes):
+        """The edges of static facts and of the lifted layer, merged into the
+        sorted `rows`. Facts keep their relative order whatever else is true,
+        so the block is sorted once and only renumbered per state."""
+        n_obj = len(self._objects)
+        if self._static_block is None:
+            ids = self._order[self._is_static[self._order]]
+            compact = np.full(len(self._entities), -1, np.int64)
+            compact[ids] = n_obj + np.arange(len(ids))
+            end = n_obj + len(ids)
+            facts = self._edge_pool[_spans(self._pool_start[ids], self._pool_len[ids])]
+            types = self._static_types[compact[self._static_types[:, 0]] >= 0]
+            to = lambda x: np.where(x < 0, end - x - 1, x)
+            a = np.concatenate([compact[facts[:, 0]], to(self._fixed[:, 0]), types[:, 1]])
+            b = np.concatenate([to(facts[:, 1]), to(self._fixed[:, 1]), to(types[:, 2])])
+            f = np.concatenate([facts[:, 2], self._fixed[:, 2], types[:, 3]])
+            n = end + len(self._tail)
+            pair, features = _edge_rows(a, b, f, n, self._ef)
+            self._static_block = (ids, pair // n, pair % n, features)
+        ids, s, r, features = self._static_block
+        if not len(s):
+            return rows, block
+        number = np.concatenate([np.arange(n_obj), node_of_id[ids],
+                                 tail + np.arange(len(self._tail))])
+        static = number[s] * n_nodes + number[r]
+        at = np.searchsorted(static, rows)
+        both = np.zeros(len(rows), bool)
+        inside = at < len(static)
+        both[inside] = static[at[inside]] == rows[inside]
+        if both.any():
+            features = features.copy()
+            features[at[both]] |= block[both]
+            rows, block, at = rows[~both], block[~both], at[~both]
+        if not len(rows):
+            return static, features
+        slot = at + np.arange(len(rows))
+        old = np.ones(len(static) + len(rows), bool)
+        old[slot] = False
+        out_rows = np.empty(len(old), np.int64)
+        out_rows[slot], out_rows[old] = rows, static
+        # Whole rows as single items: one copy per edge instead of per flag.
+        as_items = lambda m: np.ascontiguousarray(m).view(f"V{self._ef}")[:, 0]
+        out = np.empty((len(old), self._ef), np.uint8)
+        items = as_items(out)
+        items[slot], items[old] = as_items(block), as_items(features)
+        return out_rows, out
+
+
+def _spans(start, length):
+    """Concatenated ranges start[i] .. start[i] + length[i]."""
+    return np.repeat(start - (np.cumsum(length) - length), length) + np.arange(int(length.sum()))
+
+
+def _edge_rows(a, b, f, n_nodes, width):
+    """Undirected edges (a, b) with feature f, as sorted pair codes and flags."""
+    pair = np.concatenate([a * n_nodes + b, b * n_nodes + a])
+    rows, where = np.unique(pair, return_inverse=True)
+    block = np.zeros((len(rows), width), np.uint8)
+    block[where, np.concatenate([f, f])] = 1
+    return rows, block
+
+
+class _Column:
+    """A list of ints that is mostly read as an array."""
+
+    def __init__(self):
+        self._list, self._array = [], None
+
+    def append(self, value):
+        self._list.append(value)
+        self._array = None
+
+    def set(self, i, value):
+        self._list[i] = value
+        self._array = None
+
+    def array(self):
+        if self._array is None:
+            self._array = np.array(self._list, np.int64)
+        return self._array
+
+
+class _Pool:
+    """Rows of `width` ints owned by consecutive ids, gathered for many ids at once."""
+
+    def __init__(self, width):
+        self._width = width
+        self._rows = np.zeros((0, width), np.int64)
+        self._start, self._length = np.zeros(0, np.int64), np.zeros(0, np.int64)
+        self._new, self._new_length = [], []
+
+    def add(self, rows):
+        self._new.extend(rows)
+        self._new_length.append(len(rows))
+
+    def rows(self, ids):
+        if self._new_length:
+            length = np.array(self._new_length, np.int64)
+            self._start = np.concatenate([self._start, len(self._rows) + np.cumsum(length) - length])
+            self._length = np.concatenate([self._length, length])
+            self._rows = np.concatenate(
+                [self._rows, np.array(self._new, np.int64).reshape(-1, self._width)])
+            self._new, self._new_length = [], []
+        return self._rows[_spans(self._start[ids], self._length[ids])]
 
 
 class _Facts:

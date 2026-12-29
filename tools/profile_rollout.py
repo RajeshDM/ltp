@@ -4,17 +4,18 @@
     python tools/profile_rollout.py --domain Logistics_ipcc --problem 95
     python tools/profile_rollout.py --domain-file d/domain.pddl --problem-file d/testing/hard/p30.pddl
 
-Four arms walk the SAME recorded states and actions:
+Five arms walk the SAME recorded states and actions:
 
     reference   pddlgym grounding/stepping, _state_to_graph_ltp
     +actions    GABAR_FAST_ACTIONS only (ploi/fast_actions.py)
     +graph      GABAR_FAST_GRAPH only   (ploi/fast_graph.py)
-    both        what an evaluation with both switches runs
+    +relaxed    GABAR_FAST_RELAXED only (ploi/fast_relaxed.py)
+    all         what an evaluation with the three switches runs
 
 for GABAR's features (per_domain) and GADAR's: joint_chain (GADAR-CHAIN) and
 joint_chain_settle+rp+gr (the full representation; +rp / +gr / +gp append the
 --relaxed-plan / --goal-regression / --goal-protect columns to any). `relaxed`
-is FF's relaxed plan (pyperplan), which no switch speeds up. Columns are
+is FF's relaxed plan. Columns are
 milliseconds per step, except `once` (seconds per problem, before the first
 action). `convert` turns the arrays into tensors on --device; `network` is an
 UNTRAINED model of the suite's size: right for timing, meaningless as a policy.
@@ -36,8 +37,9 @@ import types
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-ARMS = [("reference", False, False), ("+actions", True, False),
-        ("+graph", False, True), ("both", True, True)]
+ARMS = [("reference", False, False, False), ("+actions", True, False, False),
+        ("+graph", False, True, False), ("+relaxed", False, False, True),
+        ("all", True, True, True)]
 COLUMNS = ["actions", "relaxed", "graph", "allowed", "convert", "network", "step"]
 
 
@@ -122,7 +124,7 @@ def untrained_model(md, space, device):
         return None
 
 
-def run_arm(args, walk, space, md, fast_actions, fast_graph, model):
+def run_arm(args, walk, space, md, fast_actions, fast_graph, fast_relaxed, model):
     from ploi.datautils_ltp import state_to_graph_wrapper
     from ploi.run_planner_with_ltp_v2 import (StateMonitor, build_grounding_prefix_map,
                                               convert_graph_to_model_input_v2)
@@ -135,7 +137,8 @@ def run_arm(args, walk, space, md, fast_actions, fast_graph, model):
     state, _ = env.reset()
     from ploi import relaxed_plan as rp
     rp.register_env(env)
-    rp._TASKS.clear(); rp._PFILES.clear()       # every arm pays for its own grounding
+    os.environ["GABAR_FAST_RELAXED"] = "1" if fast_relaxed else ""
+    rp._TASKS.clear(); rp._FAST.clear(); rp._LAST.clear(); rp._PFILES.clear()       # every arm pays for its own grounding
     relaxed, original = [0.0], getattr(rp.state_info, "original", rp.state_info)
 
     def timed(*a):
@@ -213,7 +216,7 @@ def main():
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--no-network", action="store_true")
     ap.add_argument("--features", default="per_domain,joint_chain_settle+rp+gr")
-    ap.add_argument("--arms", default=",".join(a for a, _, _ in ARMS))
+    ap.add_argument("--arms", default=",".join(a for a, *_ in ARMS))
     args = ap.parse_args()
     if bool(args.domain) == bool(args.domain_file):
         ap.error("give --domain, or --domain-file with --problem-file")
@@ -234,12 +237,12 @@ def main():
     for features in args.features.split(","):
         md = metadata(features, space, walk)
         model = None if args.no_network else untrained_model(md, space, args.device)
-        for name, fast_actions, fast_graph in ARMS:
+        for name, *switches in ARMS:
             if name not in args.arms.split(","):
                 continue
             signal.alarm(args.limit)
             try:
-                once, ms = run_arm(args, walk, space, md, fast_actions, fast_graph, model)
+                once, ms = run_arm(args, walk, space, md, *switches, model)
                 signal.alarm(0)
                 print(f"{features:<26}{name:<11}{once:>8.2f}"
                       + "".join(f"{ms[c]:>9.2f}" for c in COLUMNS)

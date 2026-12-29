@@ -15,6 +15,8 @@ import os
 import re
 
 _TASKS = {}
+_LAST = {}      # problem -> its previous fast call's state and problem file
+_FAST = {}      # GABAR_FAST_RELAXED=1: ploi/fast_relaxed.py, same results
 LAST_ENABLES = set()   # one-step goal-regression actions of the last relaxed_info call
 
 
@@ -31,13 +33,9 @@ def task_for(domain_file, problem_file):
     """Grounded pyperplan task + hFF heuristic for one problem (cached)."""
     k = (domain_file, problem_file)
     if k not in _TASKS:
-        from pyperplan.pddl.parser import Parser
         from pyperplan import grounding
         from pyperplan.heuristics.relaxation import hFFHeuristic
-        logging.getLogger("pyperplan").setLevel(logging.WARNING)
-        domain_file, problem_file = _sanitized(domain_file, problem_file)
-        parser = Parser(domain_file, problem_file)
-        problem = parser.parse_problem(parser.parse_domain())
+        problem = _parsed(domain_file, problem_file)
         # keep statics: the state we pass in carries them, and dropping them
         # from the fact set is harmless either way
         task = grounding.ground(problem, remove_statics_from_initial_state=False,
@@ -48,6 +46,13 @@ def task_for(domain_file, problem_file):
                 adders.setdefault(f, []).append(op)
         _TASKS[k] = (task, hFFHeuristic(task), {op.name: op for op in task.operators}, adders)
     return _TASKS[k]
+
+
+def _parsed(domain_file, problem_file):
+    from pyperplan.pddl.parser import Parser
+    logging.getLogger("pyperplan").setLevel(logging.WARNING)
+    parser = Parser(*_sanitized(domain_file, problem_file))
+    return parser.parse_problem(parser.parse_domain())
 
 
 _SANITIZED_DIR = os.path.join(os.path.dirname(__file__), "..", "cache", "results",
@@ -90,6 +95,14 @@ class _Node:
 def relaxed_info(domain_file, problem_file, literals):
     """-> (helpful keys, {goal key: hAdd distance}, hFF value) for a state given
     as pddlgym literals. Unreachable goals get distance inf."""
+    if os.environ.get("GABAR_FAST_RELAXED", "") == "1":
+        from ploi import fast_relaxed
+        k = (domain_file, problem_file)
+        if k not in _FAST:
+            _FAST[k] = fast_relaxed.load(_parsed(*k))
+        helpful, dist, hval, enables = _FAST[k].info(literals, _key)
+        LAST_ENABLES.clear(); LAST_ENABLES.update(enables)
+        return helpful, dist, hval
     task, h, ops, adders = task_for(domain_file, problem_file)
     facts = frozenset("(" + " ".join(_key(l.predicate.name, l.variables)) + ")"
                       for l in literals) & task.facts
@@ -284,6 +297,18 @@ def state_info(state, goal, action_space):
                            "environment (deterministic relaxed plans)")
     from ploi.structural import op_literals
     dfile = domain_file_for(action_space)
+    fast = os.environ.get("GABAR_FAST_RELAXED", "") == "1"
+    # The batched evaluator interleaves problems, hence one entry per problem.
+    # The entry holds both objects, so their ids cannot be reused.
+    problem = (dfile, id(state.objects), id(goal))
+    last = _LAST.get(problem)
+    if fast and last and last[1] is state.objects and last[2] is goal and not any(
+            l.predicate.name in last[3] or l.predicate.name not in last[4]
+            for l in state.literals ^ last[0]):
+        # No static fact differs from the problem's previous state.
+        _LAST[problem] = (state.literals,) + last[1:]
+        helpful, dist, _ = relaxed_info(dfile, last[5], state.literals)
+        return helpful, dist, set(LAST_ENABLES)
     effect_preds = {l.predicate.name for op in action_space.values()
                     for l in op_literals(op.effects)}
     static_preds = {l.predicate.name for l in state.literals} - effect_preds
@@ -292,5 +317,7 @@ def state_info(state, goal, action_space):
     pfile = _PFILES.get(_mk)
     if pfile is None:
         pfile = _PFILES[_mk] = _problem_file_for(dfile, state, goal, static_preds)
+    if fast:
+        _LAST[problem] = (state.literals, state.objects, goal, static_preds, effect_preds, pfile)
     helpful, dist, _ = relaxed_info(dfile, pfile, state.literals)
     return helpful, dist, set(LAST_ENABLES)

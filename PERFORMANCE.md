@@ -27,10 +27,15 @@ IPC 2023 test problems, development sandbox (one CPU thread, stock pddlgym
 everything except the network; "once" is seconds before the first action.
 Largest problem of each tier.
 
-Two switches, independent and both exact:
+Three switches, independent and all exact:
 
 - `GABAR_FAST_ACTIONS=1` - no grounding of the task (`ploi/fast_actions.py`)
 - `GABAR_FAST_GRAPH=1` - incremental graphs (`ploi/fast_graph.py`)
+- `GABAR_FAST_RELAXED=1` - FF's relaxed plan (`ploi/fast_relaxed.py`); only
+  `--relaxed-plan` models compute one
+
+The first tables were measured with the first two switches, before the third
+existed ("both" = actions + graph).
 
 Medium tier, ms per step:
 
@@ -73,9 +78,35 @@ per step without the network:
 | floortile medium | 17.5 -> 12.5 s | 29 | 73 -> 6.0 |
 | sokoban easy | 13.2 -> 13.6 s | 1.6 | 10.7 -> 1.1 |
 
-So for the full GADAR the relaxed plan is the next thing to speed up: neither
-switch touches it. pyperplan also cannot read negative preconditions (Ferry,
-Satellite), so the full representation does not run on those domains at all.
+The relaxed plan was therefore the next thing to speed up. pyperplan's result
+against `GABAR_FAST_RELAXED=1`, alone:
+
+| problem | ground operators | once | per step |
+|---|---|---|---|
+| miconic medium p30 | 8,102 | 0.39 -> 0.10 s | 7.6 -> 1.9 ms |
+| floortile medium p20 | 18,238 | 7.1 -> 0.27 s | 36 -> 6.9 ms |
+| spanner medium p20 | 93,059 | 1.7 -> 1.6 s | 103 -> 11 ms |
+| transport medium p15 | 95,640 | 2.3 -> 1.7 s | 137 -> 34 ms |
+| rovers medium p20 | 186,975 | 13.1 -> 4.1 s | 178 -> 64 ms |
+| sokoban easy p30 | 632 | 12.8 -> 2.5 s | 1.3 -> 0.4 ms |
+
+Everything but the network, commit cd96c05 with its two switches -> now with
+all three (the graph builder also got faster: it keeps the edges of facts no
+action changes, and what each action contributes):
+
+| problem | features | once | ms per step |
+|---|---|---|---|
+| spanner medium p30 | full GADAR | 4.0 -> 3.1 s | 206 -> 26 |
+| transport medium p30 | full GADAR | 9.4 -> 5.1 s | 479 -> 120 |
+| floortile medium p30 | full GADAR | 11.3 -> 0.4 s | 46 -> 13 |
+| miconic hard p15 | full GADAR | 3.2 -> 1.7 s | 68 -> 27 |
+| rovers hard p30 | GABAR | 4.7 -> 3.9 s | 521 -> 323 |
+| satellite hard p30 | GABAR | 0.1 -> 0.1 s | 83-96 -> 71 |
+
+Single runs of 5 to 12 steps with other jobs on the machine: read factors, not
+digits. rovers hard p15 with the full GADAR did not finish in 45 s either way.
+pyperplan cannot read negative preconditions (Ferry, Satellite, Childsnack), so
+the full representation does not run on those domains at all.
 
 Reading:
 
@@ -93,11 +124,23 @@ Reading:
   `ActionEngine(max_actions=...)` can refuse such a state but the evaluator
   does not set it, and has no per-problem time limit.
 
-Verification: 0 differences in 3,360 states and 3,744 graphs (10 domains, 13
-featurizations, reverts), again after the December merge with the settled flag
-and the relaxed-plan, goal-regression and goal-protect columns (7 IPC domains,
-19 featurizations; 14 where pyperplan cannot read the domain), and identical plans in full evaluations of 6 domains
-with an untrained network: batched, batched with workers, and sequential.
+Verification: `tools/golden_rollouts.py check` replays 360 action sequences (18
+domains, 7,123 states, 152,841 applicable actions, 25,330 graphs, 5,542 relaxed
+plans) recorded with a39fc06, before any speedup. 0 differences for the current
+reference code, each switch alone, and all together. Also 0 differences in
+tools/check_fast_rollout.py on medium problems of 9 IPC domains, and identical
+plans in full evaluations of 4 domains with an untrained network and constrained
+decoding: batched, with workers, sequential. Not covered here: the project's
+pddlgym fork, GPU timings, trained models - run both checks on the cluster.
+
+Set order. A state is a set, and equal sets can iterate in different orders.
+States, actions and graphs without the relaxed plan do not depend on it; the plan can:
+pyperplan breaks ties in that order (7 of 780 reordered Newspapers states, 0 in
+the other domains tried, distances never). This is a property of the December
+code, not of the speedups: the stepper builds its sets in pddlgym's order (pinned
+by tests/test_fast_rollout.py), so a rollout sees the plan it always saw. Making
+the plan independent of it (sorting the facts) would change some inputs of the
+models trained so far, so it has to wait for a retraining.
 
 ## Current baseline (A40 node)
 

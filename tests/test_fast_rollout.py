@@ -85,6 +85,45 @@ def test_the_comparison_notices_a_wrong_graph():
                    seed=0, builder_class=NoPlanning) > 0
 
 
+def test_successor_sets_iterate_in_pddlgyms_order():
+    """Equal states are not enough: pyperplan breaks ties in set order."""
+    import random
+    from ploi.fast_actions import install
+    for name in DOMAINS:
+        envs = [_env(name), _env(name)]
+        install(envs[1])
+        for env in envs:
+            env.fix_problem_index(0)
+        states, rng = [env.reset()[0] for env in envs], random.Random(0)
+        for _ in range(60):
+            assert list(states[0].literals) == list(states[1].literals), name
+            action = rng.choice(sorted(envs[0].action_space.all_ground_literals(states[0]), key=repr))
+            states = [env.step(action)[0] for env in envs]
+
+
+def test_relaxed_plans_equal_pyperplan():
+    import random
+    from ploi import relaxed_plan as rp
+    for name in ("gripper", "blocks"):
+        env = _env(name)
+        env.fix_problem_index(0)
+        rp.register_env(env)
+        space = env.action_space._action_predicate_to_operators
+        state, _ = env.reset()
+        rng, states = random.Random(0), []
+        for _ in range(40):
+            states.append(state)
+            actions = sorted(env.action_space.all_ground_literals(state), key=repr)
+            state = env.step(rng.choice(actions))[0]
+        states += rng.sample(states, len(states))       # jumps, not only steps
+        results = []
+        for switch in ("", "1"):
+            os.environ["GABAR_FAST_RELAXED"] = switch
+            results.append([rp.state_info(s, s.goal, space) for s in states])
+        os.environ["GABAR_FAST_RELAXED"] = ""
+        assert results[0] == results[1], name
+
+
 def test_too_many_actions_is_reported_and_the_engine_recovers():
     from ploi.fast_actions import ActionEngine, TooManyActions
     env = _env("gripper")

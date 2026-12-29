@@ -90,6 +90,15 @@ main.py                            ← THE entry point (__main__): arg parsing,
  │                                   (_planning_features); they reached main code
  │                                   on another branch and were silently absent
  │                                   until the 2026-12-29 merge
+ ├─ ploi/fast_relaxed.py           OPT-IN (GABAR_FAST_RELAXED=1): FF's relaxed plan
+ │                                   for --relaxed-plan models, equal to pyperplan's
+ │                                   INCLUDING which of several equally good plans
+ │                                   it returns (models were trained on that one: a
+ │                                   correct FF with other ties differed in 164 of
+ │                                   242 Spanner states). Keeps pyperplan's orders
+ │                                   of operators, effects and facts; do not "clean
+ │                                   up" its set operations. Called from
+ │                                   relaxed_plan.relaxed_info / state_info
  ├─ ploi/lifted_layer.py           lifted domain layer + binding layer (5.4/5.5):
  │                                   build_lifted_spec / build_lifted_metadata,
  │                                   lifted_node_keys, add_lifted_node_features,
@@ -367,10 +376,22 @@ tools/check_fast_rollout.py        GABAR_FAST_ACTIONS / GABAR_FAST_GRAPH against
                                    reverts included. Run on
                                    the machine that evaluates before setting
                                    either switch (campaign gate_fast_rollout)
+tools/golden_rollouts.py           THE regression gate for everything deterministic
+                                   between two network calls: 20 recorded action
+                                   sequences for each of 18 domains (tests/golden/
+                                   rollouts), recorded with a39fc06, the code before
+                                   any speedup: every state's facts, applicable
+                                   actions, goal, relaxed plan, graph hashes.
+                                   `check` replays them per switch and must be run
+                                   after ANY change to env stepping, featurizer or
+                                   relaxed plan (campaign gate_golden_rollouts).
+                                   NEVER re-record to make it pass: a difference
+                                   means trained models see other inputs. The PDDL
+                                   is embedded, so it runs on any pddlgym; `record
+                                   --domain X --repo <old checkout>` adds a domain
 tools/profile_rollout.py           ms per rollout step by component, for the
-                                   reference, each speedup alone, and both, with
-                                   GABAR's and GADAR's features (`relaxed` = the
-                                   relaxed plan, sped up by neither); any domain/
+                                   reference, each speedup alone, and all, with
+                                   GABAR's and GADAR's features; any domain/
                                    problem file. A new speedup adds an arm here.
                                    Time the network with --device cuda:0
 logs/blocks_dive/                  the Blocks deep dive (2026-12-07): rollout
@@ -788,6 +809,10 @@ tests/test_indomain_table.py       dependency-free unit tests: a cell skipped
 tests/test_fast_rollout.py         the two rollout speedups equal the reference
                                    on three small real domains, and a wrong
                                    builder is caught (skips without pddlgym)
+tests/test_golden_rollouts.py      three of the recordings, plus proof that a missing
+                                   action, a missing edge and another equally good
+                                   relaxed plan are each noticed (skips without
+                                   pddlgym)
 tests/test_checkpoint_key.py       dependency-free unit tests: every VARIED
                                    setting separates the model directory AND
                                    the config hash, and no EXISTING directory

@@ -39,6 +39,12 @@ jobs:
   - gate_unit_tests
   priority: 0
   est_hours: 1.0
+- id: gate_golden_rollouts
+  cmd: python tools/golden_rollouts.py check
+  needs:
+  - gate_unit_tests
+  priority: 0
+  est_hours: 0.5
 - id: gate_fingerprint
   cmd: campaign/jobs/gate_fingerprint.sh
   needs:

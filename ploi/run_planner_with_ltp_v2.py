@@ -331,26 +331,40 @@ def build_grounding_prefix_map(groundings, all_actions, node_to_objects):
     if node_of is None:
         node_of = {v: k for k, v in node_to_objects.items()}
 
+    # What an action contributes is the same in every state of a problem, so
+    # GraphBuilder's table keeps it.
+    steps = getattr(node_to_objects, "decode_steps", {})
+    if steps.setdefault("actions", list(all_actions)) != list(all_actions):
+        steps = {}
+
     allowed = {}
     for grounding in groundings:
-        schema = schema_index.get(grounding.predicate)
-        if schema is None:
-            continue
-        nodes = [node_of.get(o) for o in grounding.variables]
-        if any(n is None for n in nodes):
-            continue  # object missing from the graph: cannot constrain on it
-        for slot in range(len(nodes)):
-            allowed.setdefault((schema, tuple(nodes[:slot])), set()).add(nodes[slot])
+        contributes = steps.get(grounding)
+        if contributes is None:
+            schema = schema_index.get(grounding.predicate)
+            nodes = [node_of.get(o) for o in grounding.variables]
+            contributes = steps[grounding] = () if (
+                schema is None or
+                None in nodes  # object missing from the graph: cannot constrain on it
+            ) else [((schema, tuple(nodes[:slot])), node) for slot, node in enumerate(nodes)]
+        for key, node in contributes:
+            if key in allowed:
+                allowed[key].add(node)
+            else:
+                allowed[key] = {node}
     return allowed
 
 
-# The two rollout speedups, each behind its own switch so their effects can be
-# measured separately (tools/profile_rollout.py). Both are exact: same actions,
-# same states, byte-identical graphs (tools/check_fast_rollout.py).
+# The rollout speedups, each behind its own switch so their effects can be
+# measured separately (tools/profile_rollout.py). All are exact: same actions,
+# states and relaxed plans, byte-identical graphs (tools/golden_rollouts.py,
+# tools/check_fast_rollout.py).
 #   GABAR_FAST_ACTIONS=1  applicable actions and next states from an index of
 #                         the state's facts, updated per step, instead of
 #                         pddlgym's one-off grounding + filter (fast_actions.py)
 #   GABAR_FAST_GRAPH=1    incremental graph construction (fast_graph.py)
+#   GABAR_FAST_RELAXED=1  FF's relaxed plan, for --relaxed-plan models only
+#                         (fast_relaxed.py; read in relaxed_plan.py)
 def _fast(name):
     return os.environ.get(name, "") == "1"
 
