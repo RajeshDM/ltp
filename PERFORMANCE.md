@@ -20,6 +20,67 @@ serial graph build takes **72.5s on the H100 host and 114.1s on the A40
 host** because it is single-threaded Python; the GPU is idle throughout.
 Never compare a timing from one node against the other.
 
+## Large problems: grounding and graph construction (2026-12-29)
+
+IPC 2023 test problems, development sandbox (one CPU thread, stock pddlgym
+0.0.5), `tools/profile_rollout.py --no-network`. Milliseconds per step for
+everything except the network; "once" is seconds before the first action.
+Largest problem of each tier.
+
+Two switches, independent and both exact:
+
+- `GABAR_FAST_ACTIONS=1` - no grounding of the task (`ploi/fast_actions.py`)
+- `GABAR_FAST_GRAPH=1` - incremental graphs (`ploi/fast_graph.py`)
+
+Medium tier, ms per step:
+
+| domain | features | reference | actions only | graph only | both |
+|---|---|---|---|---|---|
+| ferry | GABAR | 6.3 | 4.7 | 3.0 | **0.8** |
+| | GADAR | 37 | 8.3 | 4.1 | **1.7** |
+| spanner | GABAR | 33 | 6.9 | 3.1 | **0.6** |
+| | GADAR | 44 | 17 | 3.1 | **0.7** |
+| miconic | GABAR | 37 | 16 | 7.2 | **2.1** |
+| | GADAR | 51 | 22 | 8.0 | **3.3** |
+| satellite | GABAR | 38 | 37 | 25 | **4.8** |
+| | GADAR | 99 | 35 | 54 | **18** |
+| floortile | GABAR | 95 | 32 | 32 | **2.6** |
+| | GADAR | 110 | 45 | 49 | **5.3** |
+| sokoban | GABAR | 533 | 154 | 227 | **6.1** |
+| | GADAR | 446 | 181 | - | **19** (separate run) |
+
+Hard tier, GADAR features:
+
+| domain | objects / facts | reference: once, per step | both: once, per step |
+|---|---|---|---|
+| spanner | 833 / 1,563 | 14.5 s, 198 ms | 0.04 s, 4 ms |
+| floortile | 1,010 / 4,804 | 26 s, 606 ms | 0.09 s, 12 ms |
+| miconic | 681 / 20,081 | 3.2 s, 607 ms | 0.3 s, 31 ms |
+| ferry | 1,461 / 976 | over 40 s | 0.03 s, 10 ms |
+| satellite | 402 / 1,598 | over 40 s | 0.1 s, 137 ms |
+| sokoban | 9,884 / 36,104 | over 40 s | 0.9 s, 91 ms |
+| rovers | 596 / 231,073 | over 40 s | 4.4 s, 551 ms |
+
+Reading:
+
+- pddlgym grounds the whole task ONCE (Fast Downward's instantiator) and then
+  filters that list per state. A timing of the first `all_ground_literals` call
+  is therefore the one-off cost, not a per-step cost.
+- "actions only" also makes the reference graph builder faster. The likely
+  reason, not measured: pddlgym keeps every reachable ground action alive
+  (170,000 on sokoban medium), which Python's garbage collector re-scans.
+- With both on, the network is what is left: 28 ms (ferry) to 7.3 s (rovers)
+  per step on ONE CPU THREAD, medium tier. Its GPU time is not measured yet:
+  run the tool with `--device cuda:0`.
+- Still open: Childsnack hard has 47 million applicable actions in its first
+  state, and both the engine and constrained decoding list them.
+  `ActionEngine(max_actions=...)` can refuse such a state but the evaluator
+  does not set it, and has no per-problem time limit.
+
+Verification: 0 differences in 3,360 states and 3,744 graphs (10 domains, 13
+featurizations, reverts), and identical plans in full evaluations of 6 domains
+with an untrained network: batched, batched with workers, and sequential.
+
 ## Current baseline (A40 node)
 
 Config `configs/ab_visitall.yaml`, `--mode test`, `GABAR_BATCH_EVAL=1`,

@@ -73,6 +73,11 @@ def main():
         # eight domains. The gate that would have caught the dropped effects.
         job("gate_audit_featurizer", "python tools/audit_featurizer.py --problems 2 --steps 20",
             needs=["gate_unit_tests"], priority=0, est_hours=0.5),
+        # The rollout speedups against the installed pddlgym fork: same actions,
+        # states and graphs on the eight domains. Nothing depends on it; it is
+        # what licenses setting GABAR_FAST_ACTIONS / GABAR_FAST_GRAPH.
+        job("gate_fast_rollout", "python tools/check_fast_rollout.py --problems 2 --steps 15",
+            needs=["gate_unit_tests"], priority=0, est_hours=1.0),
         job("gate_fingerprint", "campaign/jobs/gate_fingerprint.sh",
             needs=["gate_unit_tests"], priority=0, est_hours=1.0, min_cpus=4,
             done=f"python tools/campaign_checks.py file campaign/reports/gate_fingerprint.txt --since {SINCE}"),

@@ -13,9 +13,11 @@ Four arms walk the SAME recorded states and actions:
 
 for GABAR's features (per_domain) and GADAR's (joint_chain). Columns are
 milliseconds per step, except `once` (seconds per problem, before the first
-action). `network` is an UNTRAINED model of the suite's size on --device,
-conversion included: right for timing, meaningless as a policy. It needs torch
-and is skipped without it. An arm that exceeds --limit seconds prints as such.
+action). `convert` turns the arrays into tensors on --device; `network` is an
+UNTRAINED model of the suite's size: right for timing, meaningless as a policy.
+Both need torch (--no-network skips them). Time the network on the GPU that
+will run the evaluation: on a CPU it dwarfs everything else. An arm that
+exceeds --limit seconds prints as such.
 
 A new speedup should add an arm here, so its effect is measured alone and in
 combination before it is believed.
@@ -33,7 +35,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 ARMS = [("reference", False, False), ("+actions", True, False),
         ("+graph", False, True), ("both", True, True)]
-COLUMNS = ["actions", "graph", "allowed", "network", "step"]
+COLUMNS = ["actions", "graph", "allowed", "convert", "network", "step"]
 
 
 class _Limit(Exception):
@@ -143,11 +145,16 @@ def run_arm(args, walk, space, md, fast_actions, fast_graph, model):
         if model is not None:
             import torch
             model._decode_allowed_batch = [allowed]
-            with torch.inference_mode():
-                model.forward_with_parallel_beam_search(
-                    convert_graph_to_model_input_v2([graph], args.device))
+            data = convert_graph_to_model_input_v2([graph], args.device)
             if "cuda" in args.device:
                 torch.cuda.synchronize()
+            tc = clock()
+            with torch.inference_mode():
+                model.forward_with_parallel_beam_search(data)
+            if "cuda" in args.device:
+                torch.cuda.synchronize()
+        else:
+            tc = t3
         t4 = clock()
         # The executor's half of a step: legality check, next state, revisit
         # check. set_state: the recorded walk is replayed, not a new one.
@@ -157,7 +164,8 @@ def run_arm(args, walk, space, md, fast_actions, fast_graph, model):
         monitor.has_visited(following)
         monitor.add_state(following)
         t5 = clock()
-        for name, dt in zip(COLUMNS, (t1 - t0, t2 - t1, t3 - t2, t4 - t3, t5 - t4)):
+        for name, dt in zip(COLUMNS, (t1 - t0, t2 - t1, t3 - t2, tc - t3,
+                                      t4 - tc, t5 - t4)):
             spent[name] += dt
     return once, {k: 1000 * v / len(walk) for k, v in spent.items()}
 
@@ -174,6 +182,7 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--limit", type=int, default=60, help="seconds per arm")
     ap.add_argument("--device", default="cpu")
+    ap.add_argument("--no-network", action="store_true")
     ap.add_argument("--features", default="per_domain,joint_chain")
     ap.add_argument("--arms", default=",".join(a for a, _, _ in ARMS))
     args = ap.parse_args()
@@ -192,7 +201,7 @@ def main():
           + f"{'total ms':>10}")
     for features in args.features.split(","):
         md = metadata(features, space, walk)
-        model = untrained_model(md, space, args.device)
+        model = None if args.no_network else untrained_model(md, space, args.device)
         for name, fast_actions, fast_graph in ARMS:
             if name not in args.arms.split(","):
                 continue
