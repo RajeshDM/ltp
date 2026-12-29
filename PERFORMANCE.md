@@ -61,6 +61,22 @@ Hard tier, GADAR features:
 | sokoban | 9,884 / 36,104 | over 40 s | 0.9 s, 91 ms |
 | rovers | 596 / 231,073 | over 40 s | 4.4 s, 551 ms |
 
+The GADAR rows above are joint_chain (GADAR-CHAIN). The full representation of
+December 2026 (joint_chain_settle+rp+gr) also needs FF's relaxed plan, which
+pyperplan computes after grounding the whole task again. Five steps each, ms
+per step without the network:
+
+| problem | once, before -> both | relaxed plan | everything else, before -> both |
+|---|---|---|---|
+| miconic medium | 0.4 -> 0.2 s | 9 | 97 -> 3.4 |
+| spanner medium | 5.5 -> 5.2 s | 229 | 17 -> 1.8 |
+| floortile medium | 17.5 -> 12.5 s | 29 | 73 -> 6.0 |
+| sokoban easy | 13.2 -> 13.6 s | 1.6 | 10.7 -> 1.1 |
+
+So for the full GADAR the relaxed plan is the next thing to speed up: neither
+switch touches it. pyperplan also cannot read negative preconditions (Ferry,
+Satellite), so the full representation does not run on those domains at all.
+
 Reading:
 
 - pddlgym grounds the whole task ONCE (Fast Downward's instantiator) and then
@@ -78,7 +94,9 @@ Reading:
   does not set it, and has no per-problem time limit.
 
 Verification: 0 differences in 3,360 states and 3,744 graphs (10 domains, 13
-featurizations, reverts), and identical plans in full evaluations of 6 domains
+featurizations, reverts), again after the December merge with the settled flag
+and the relaxed-plan, goal-regression and goal-protect columns (7 IPC domains,
+19 featurizations; 14 where pyperplan cannot read the domain), and identical plans in full evaluations of 6 domains
 with an untrained network: batched, batched with workers, and sequential.
 
 ## Current baseline (A40 node)
@@ -250,6 +268,37 @@ running many seeds at once, divide the worker count down or drop it.
   first run, not the change. Recorded because the alternative to measuring
   was declining a correctness fix on a guess about its cost.
 
+## Sharding and CPU-only nodes (2026-12-05, dgx2, Xeon 8168, V100)
+
+Rovers held out (p2_loo_jc_no_rovers, epoch 100), 50 Val-OOD problems that
+all run the full 500 steps; `GABAR_PROFILE_BATCH=1`. Logs:
+`logs/evalbench_*` and `logs/evalbench2_*` (script: one `main.py` per shard
+via `--starting-test-number`/`--num-test-problems`, run concurrently).
+
+| setup | wall | forward pass |
+|---|---|---|
+| 1 process, 18 CPUs, 16 workers, CPU | 1252 s | 1057 s (87%) |
+| 1 process, 34 CPUs, 32 workers, CPU | 1753 s | 1402 s |
+| 1 process, 34 CPUs, OMP_NUM_THREADS=16, 16 workers | 1189 s | |
+| 1 process, V100, 16 / 32 workers | 2219 / 2209 s | 2035 / 1888 s |
+| 4 shards x (OMP 12, 3 workers), 64 CPUs | 420 s | |
+| 8 shards x (OMP 6, 1 worker), 64 CPUs | 376 s | |
+| 16 shards x (OMP 3, 0 workers), 64 CPUs (13 used) | **256 s** | |
+| 25 shards x 2 problems (OMP 2, 0 workers), 64 CPUs | **221 s** | |
+
+- When rollouts are long (looping zero-shot policies), the FORWARD PASS is
+  80-93% of the time; graph build (what the workers parallelise) is 4-6%.
+  That is why workers plateau and why sharding wins: smaller batches per
+  process and one process per few cores use the CPUs far better.
+- The V100 is ~1.8x SLOWER than CPU here: the decoder is many small
+  per-step ops (launch overhead). The old "137 s GPU vs 135 s CPU" row
+  (RUNBOOK) predates the --device fix (CLAUDE.md hazard 15) and is invalid.
+- Returns flatten past 16 shards: 25 shards (2 problems each) gained only
+  14% over 16 (job 22226404; asked for 32, but a hand-rolled split of 2 per
+  shard covers 50 in 25 - use tools/shard_plan.py, never hand-roll).
+- More workers than ~16 in one process is slower (1753 vs 1252 s): workers
+  and PyTorch's intra-op threads (default = all cores) oversubscribe.
+
 ## Recommended settings
 
     GABAR_BATCH_EVAL=1 GABAR_FEATURIZE_WORKERS=16
@@ -275,3 +324,25 @@ For featurizer changes specifically, `tools/graph_fingerprint.py` proves
 byte-identity directly. Always run it against itself first (same code, two
 invocations): a tool whose own rollouts drift reports avalanche mismatches
 that look like a broken refactor.
+
+## Regression tolerance (2026-12-05)
+
+`tools/eval_regression.sh` is meant to run on any node. Its golden traces
+were made on a dgx2 CPU allocation (job 22227199, OMP 4). The same three
+fixtures were re-run on four other setups and compared step by step
+while the two rollouts stayed aligned:
+
+| setup | max abs score diff (scores ~10-40) | action-order changes | outcomes |
+|---|---|---|---|
+| dgx2 V100 GPU | 6.5e-5 / 6.5e-5 / 2.4e-4 (visitall / logistics / rovers) | 0 | identical |
+| A40 GPU (cn-s-4) | 7.3e-5 / 6.8e-5 / 5.1e-4 | 0 | identical |
+| AMD EPYC CPU (cn-v-1) | 5.0e-5 / 6.5e-5 / 1.9e-4 | 0 | identical |
+| dgx2 CPU, OMP_NUM_THREADS=1 | 2.9e-5 / 2.3e-5 / 8.2e-5 | 0 | identical |
+
+The smallest top-2 score margins in the fixtures are 5.4e-5 (logistics),
+2.8e-3 (visitall) and 3.8e-3 (rovers), i.e. logistics has steps whose
+margin is within hardware drift and CAN fork on some machine. The checker
+(tools/eval_regression_check.py, REGR_TOL default 1e-2 = 20x the worst
+drift) therefore excuses a difference that starts at a near-tie and fails
+only on one that no near-tie explains (pinned by
+tests/test_eval_regression_check.py).

@@ -51,7 +51,11 @@ main.py                            ← THE entry point (__main__): arg parsing,
  │                                   Edge features accumulate in `_EdgeSlice`
  │                                   (one sparse {(sender,receiver): {feat: v}}
  │                                   map per parameter position), NOT a dense
- │                                   (arity, N, N, k) array - see §1.4 contract 6
+ │                                   (arity, N, N, k) array - see §1.4 contract 6.
+ │                                   GABAR_PLAN_TIMEOUT (default 900 s) is the
+ │                                   LAMA budget per problem; planning failures
+ │                                   are NOT cached, so every later run
+ │                                   re-plans them (p3 jobs set it to 1)
  ├─ ploi/multidomain.py            multi-domain helpers: parse_domain_arg,
  │                                   merge_feature_metadata, merge_action_spaces (C1)
  ├─ ploi/structural.py             structural featurization: StructuralMap,
@@ -81,7 +85,11 @@ main.py                            ← THE entry point (__main__): arg parsing,
  │                                   to _state_to_graph_ltp in every featurization.
  │                                   A change to _state_to_graph_ltp or to a
  │                                   lifted_layer edge/feature MUST be mirrored
- │                                   there (tests/test_fast_rollout.py fails if not)
+ │                                   there (tests/test_fast_rollout.py fails if not).
+ │                                   Covers 'settle' and the rp/gr/gp columns
+ │                                   (_planning_features); they reached main code
+ │                                   on another branch and were silently absent
+ │                                   until the 2026-12-29 merge
  ├─ ploi/lifted_layer.py           lifted domain layer + binding layer (5.4/5.5):
  │                                   build_lifted_spec / build_lifted_metadata,
  │                                   lifted_node_keys, add_lifted_node_features,
@@ -118,7 +126,30 @@ main.py                            ← THE entry point (__main__): arg parsing,
  │                                   add_lifted_layer_edges. NOTE joint_lite
  │                                   has NO occurrence nodes and NO binding
  │                                   edges; the rung with binding and without
- │                                   chain is 'joint' (§1.5 hazard 10)
+ │                                   chain is 'joint' (§1.5 hazard 10).
+                                   'joint_chain_settle' (Blocks deep dive,
+                                   2026-12-07, opt-in): joint_chain + one node
+                                   column 'goal_settled_obj' from
+                                   goal_settled_objects - the goal-support
+                                   closure (an object is settled when its goal
+                                   atoms, as first argument, hold and their
+                                   other arguments are settled: Blocks'
+                                   well-placed, transport's delivered). Own
+                                   widths, caches, checkpoints
+ ├─ ploi/relaxed_plan.py           --relaxed-plan (2026-12-09, opt-in, keyed 'rp',
+ │                                   caches '_rp'): FF's delete-relaxed plan via
+ │                                   pyperplan (grounded once per problem; a
+ │                                   problem file is written from the state, the
+ │                                   domain file comes from register_env at every
+ │                                   pddlgym.make). Adds rp_schema_helpful +
+ │                                   log-spaced goal hAdd buckets (node) and a
+ │                                   per-slot rp_helpful schema-object edge bit,
+ │                                   appended to ANY featurization's metadata
+ │                                   (add_rp_columns; hook in _state_to_graph_ltp).
+ │                                   REQUIRES PYTHONHASHSEED=0 (pyperplan breaks
+ │                                   ties in hash order; it raises otherwise).
+ │                                   The no-learning control is
+ │                                   tools/random_policy_baseline.py --policy helpful
  ├─ ploi/modelutils_ltp.py         HeteroGNN_global encoder; GNN_GRU decoder
  │                                   (compute_action_scores / compute_object_scores).
  │                                   Beam decoders: beam_search_v2 (one graph),
@@ -139,7 +170,11 @@ main.py                            ← THE entry point (__main__): arg parsing,
  │                                   train_model_graphnetwork_ltp_batch_allows_both
  │                                   (main ablations) / ..._ltp_batch_val (val)
  ├─ ploi/model_checkpointing.py    ModelManager — checkpoints keyed by
- │                                   train_env_name + seed + hyperparameters
+ │                                   train_env_name + seed + hyperparameters.
+ │                                   A directory name past 255 bytes (13-domain
+ │                                   p3 keys) gets its MULTI- domain list
+ │                                   replaced by count + sha1; shorter names
+ │                                   are unchanged
  ├─ ploi/run_planner_with_ltp_v2.py  live test path: PlannerTester.test_planners →
  │                                   _run_learned_model → _run_greedy_search →
  │                                   convert_state_and_run_model (self-contained)
@@ -327,18 +362,290 @@ tools/audit_featurizer.py          the lifted featurization against the PDDL
 tools/check_fast_rollout.py        GABAR_FAST_ACTIONS / GABAR_FAST_GRAPH against
                                    the installed pddlgym and the reference graph
                                    builder: actions, next states, every array,
-                                   13 featurizations, reverts included. Run on
+                                   every featurization incl. the relaxed-plan /
+                                   goal-regression / goal-protect columns,
+                                   reverts included. Run on
                                    the machine that evaluates before setting
                                    either switch (campaign gate_fast_rollout)
 tools/profile_rollout.py           ms per rollout step by component, for the
                                    reference, each speedup alone, and both, with
-                                   GABAR's and GADAR's features; any domain/
+                                   GABAR's and GADAR's features (`relaxed` = the
+                                   relaxed plan, sped up by neither); any domain/
                                    problem file. A new speedup adds an arm here.
                                    Time the network with --device cuda:0
+logs/blocks_dive/                  the Blocks deep dive (2026-12-07): rollout
+                                   dumps (GABAR_ROLLOUT_DUMP=1 adds each
+                                   executed action, its proposal rank, -1 =
+                                   revisit fallback, and the top-5 proposals to
+                                   the GABAR_GOAL_PROGRESS record), classify.py
+                                   (moves vs well-placedness), destroy_by_height
+                                   .py, plan_quality.py. Test-time probes:
+                                   GABAR_TEST_ROUNDS=N (main.py run_tests: the
+                                   weight-shared encoder runs N rounds) and
+                                   GABAR_GLOBAL_AGG_REF=n,e (GlobalModel: sums
+                                   rescaled to a reference graph size). Findings
+                                   in campaign/reports/blocks_dive.txt
+tools/all3_status.py               the full-representation study (2026-12-09:
+                                   settled flag + relaxed plan + goal
+                                   regression; configs dive_loo_all3_*,
+                                   dive_sd_all3_*, dive_all8_all3): training
+                                   state and held-out / in-domain results per
+                                   run from local files; embedded in the
+                                   dashboard by campaign_dashboard.py (the
+                                   'study' table). tools/all3_sync.sh copies
+                                   account 2's logs + result jsonl (traces
+                                   stripped) to logs/blocks_dive/acct2/ first.
+                                   The all3 configs test with a 1000-STEP cap
+                                   (2026-12-10): a rollout's first 500 steps are
+                                   identical to a 500-step run (209/210 problems
+                                   same outcome and length), so all3_status
+                                   reports success within 500 steps as the
+                                   number and the 1000-step one beside it.
+                                   One record per (snapshot, problem); band
+                                   records of a since-rebuilt band are dropped.
+                                   campaign/jobs/all3_final.sh (afterany on each
+                                   fold's training job) evaluates only the final
+                                   snapshot and the loss rule's pick
+                                   (select_checkpoint --log <training log>) via
+                                   p4_peek.sh PEEK_TAG=final [PEEK_SEED=11] ->
+                                   logs/zs_progress/<cfg>[_s11]_final.jsonl
+logs/blocks_dive/full_tables.py    the ICAPS-27 paper's tables for the full
+                                   representation (GADAR = joint_chain_settle +
+                                   relaxed plan + goal regression; the old
+                                   joint_chain system is GADAR-CHAIN, macro
+                                   \gchain, in paper_tables.py's ladder/typed
+                                   rows): zeroshot_main.tex (hard band, 2-seed
+                                   means, loss rule, 500 steps), zeroshot_full_
+                                   <all3|all3t>_<loss|final>_<500|1000>.tex
+                                   (per seed + FF rule) and indomain_main.tex
+                                   (+ easy/, medium/). In-domain GADAR cells read
+                                   the loss-rule snapshot's eval_sd_all3_* /
+                                   eval_all8_all3_* records, COMPLETE bands only
+                                   (all3_status._results(min_n=50): a band still
+                                   being evaluated otherwise reads as a
+                                   percentage of the problems done so far)
+campaign/jobs/zs_progress.sh       zero-shot failure analysis per LOO fold:
+                                   all snapshots on the held-out domain's
+                                   @val_id/@val_ood + the selected one on its
+                                   bands, with GABAR_GOAL_PROGRESS=<jsonl>
+                                   (opt-in, ploi/run_planner_with_ltp_v2.py
+                                   _goal_progress: per problem the most goal
+                                   atoms ever true at once - near miss vs no
+                                   progress). tools/zs_progress_summary.py
+                                   tabulates logs/zs_progress/*.jsonl
+tools/eval_regression.sh           evaluation regression test: 3 pinned
+                                   fixtures (Visitall solved, Logistics multi-
+                                   step, Rovers looping) run 4 ways - seq,
+                                   batch, batch+workers, sharded - checked by
+                                   tools/eval_regression_check.py: score traces
+                                   seq/shard vs batch and golden vs batch,
+                                   per-problem outcomes vs batch and golden
+                                   (tests/golden/eval_regression.json + the
+                                   golden batch traces *.trace.gz). TIE-AWARE,
+                                   so it runs on ANY node, CPU or GPU: a
+                                   difference that starts at a near-tie
+                                   (scores within REGR_TOL 1e-2; measured
+                                   cross-hardware drift <= 5.1e-4, PERFORMANCE
+                                   .md) is an excused fork; only one no tie
+                                   explains fails (tests/test_eval_regression_
+                                   check.py). Run after ANY change to the
+                                   executor, decoder, featurizer or eval
+                                   parallelism. tools/shard_plan.py is the one
+                                   way to split N problems into shards (tests/
+                                   test_shard_plan.py); never hand-roll
 tools/check_ablation_modes.py      on real pddlgym states: every C2 ablation
                                    mode zeroes exactly its own component's
                                    feature columns and matches joint_chain on
                                    all others. Run before ablation training
+tools/install_splits.py            the 2026-11 evaluation protocol's splits:
+                                   picks 50 problems per split from the
+                                   tools/build_splits.py candidates (LAMA-
+                                   solved only, Spanner test bands excepted;
+                                   round-robin over sizes, existing test
+                                   problems first within a size), installs
+                                   <dom>_val_id/_val_ood/_test_easy/_medium/
+                                   _hard in the pddlgym fork (registered in
+                                   pddlgym/__init__.py, _PROTOCOL_SPLITS), adds
+                                   Spanner's ext_ 8-nut training problems,
+                                   writes the typed Grid/Logistics twins, and
+                                   records every file in
+                                   campaign/reports/splits_manifest.json.
+                                   main.py reads a split as `<dom>@<split>`
+                                   (ploi.test_utils.split_env_suffix).
+                                   Gripper candidates must have ONE robot
+                                   (2026-12-09, user): the pool's 5-13-robot
+                                   problems were 12/50 easy and 25/50 medium,
+                                   so the bands measured agent count (1-robot
+                                   100%, multi-robot ~0% for every model).
+                                   tools/rebuild_gripper_bands.py generated
+                                   the replacements (run the generator on
+                                   cn-e03: it fails silently on some share
+                                   nodes, and LAMA does not run on cn-a22);
+                                   the old folders are *.old_<stamp>.
+                                   campaign/jobs/regripper.sh re-tests a p2
+                                   config's selected epoch on the new bands
+                                   into its _final dir
+tools/install_ext_domains.py       the six IPC-2023 learning-track domains we
+                                   lack (childsnack, ferry, floortile,
+                                   satellite, sokoban, transport) as EXTRA
+                                   TRAINING domains <d>_ipc23 in the pddlgym
+                                   fork (_EXT_DOMAINS in its __init__.py):
+                                   training/easy minus every 5th (= Val-ID),
+                                   Val-OOD = the 20 smallest testing/easy;
+                                   testing/medium+hard never read. Rewrites
+                                   only what pddlgym/the representation
+                                   cannot read: grouped typed lists expanded,
+                                   childsnack's constant `kitchen` compiled
+                                   to a parameter + static (is_kitchen ?k).
+                                   All six pass audit_featurizer. Files in
+                                   campaign/reports/ext_splits_manifest.json.
+                                   Feeds configs/p3_loo_jcx_no_<d> (Table 1
+                                   GADAR+ext, tables/zeroshot_ext.tex);
+                                   campaign/jobs/p3_{collect,smoke,second}.sh
+                                   plan, size, and copy them to account 2
+tools/install_big_domains.py       the BIGGER-DATA pilot (C1, 2026-12-04):
+                                   per suite domain an `<d>_xl` env (pddlgym
+                                   _BIG_DOMAINS) whose training folder is its
+                                   training problems + test_easy/medium/hard
+                                   (prefixed te_/tm_/th_; Spanner: training
+                                   only, LAMA solved 0/150 of its bands) and
+                                   whose _val_id/_val_ood are byte copies of
+                                   the originals, so selection sees the p2
+                                   validation problems. Feeds configs/
+                                   p4_loo_jcbig_no_{visitall,manyblocks,spanner,
+                                   miconic,logistics,gripper,grid} (no Rovers
+                                   fold: its goals need 5-6-parameter actions,
+                                   no training domain has more than 4)
+                                   (dashboard table T1big). These models
+                                   TRAINED on their training domains' test
+                                   bands: never an in-domain number. Files in
+                                   campaign/reports/big_splits_manifest.json.
+                                   campaign/jobs/p4_collect.sh fills plans +
+                                   joint_chain sidecars per env (kp3/ka6, the
+                                   folds' tag); p4_train.sh = one dgxh GPU for
+                                   the 2-day limit (a time-limit stop is
+                                   EXPECTED: verify_runs warns, not fails, and
+                                   checks snapshots only up to the last epoch);
+                                   p4_eval.sh (afterany, CPU) writes
+                                   campaign/reports/p4_trained/<cfg>.txt (the
+                                   training done-check), then protocol_eval
+                                   with MIN_SNAPSHOTS=3, then zs_progress.sh.
+                                   p4_peek_cycle.sh (user, 2026-12-07): every
+                                   2 h, per account, queues p4_peek.sh (Val +
+                                   test bands) on each running fold's NEWEST
+                                   snapshot not yet queued (logs/zs_progress/
+                                   <cfg>_peek_queued.txt), then re-queues
+                                   itself; campaign/STOP_PEEK or UNTIL stops it.
+                                   Interim numbers, never a selection.
+                                   Held in both manifests (submitted directly).
+                                   The full sets need ~350-490 GB RAM; a 2-day
+                                   dgxh job may have 250 GB, so the folds train
+                                   on a seeded per-domain subsample
+                                   (--train-state-fraction, main.py, keyed 'sf',
+                                   defaulted away at 1.0; measured 2.25 GB RSS per GB of sidecar: Visitall fold 1.0 (stopped at epoch 50 on 2026-12-05 to free the H100 for Spanner, user), Blocks, Spanner, Miconic and Logistics (2026-12-06, user; gpu partition, Miconic fold peaked at 160 GB RSS on 117 GB of sidecar) folds 0.75; Miconic
+                                   (added 2026-12-05, user: next most promising
+                                   after Spanner's epoch-20 jump) trains on a
+                                   share A40, the dgxh cap being in use;
+                                   measured RSS of the Spanner fold is ~1.6x
+                                   sidecar GB x fraction). Blocks and Gripper
+                                   (2026-12-06, user: "use the other account")
+                                   folds train on account 2 (its gpu
+                                   partition for Gripper); their p4_eval jobs
+                                   run on account 1 with SYNC_FROM + --begin.
+                                   Grid (account 1) and the Visitall RETRAIN
+                                   (account 2; the epoch-50 H100 run is in
+                                   archive/) train on dgx2 V100s with 4 CPUs
+                                   (training uses ~1.1 cores) for 4 / 3.75
+                                   days: dgx2's per-user memory x time cap
+                                   (~750 GB-days running) is the binding limit)
+tools/install_val_band.py          the bigger-data runs' VALIDATION split
+                                   (2026-12-06, user): the _xl Val-ID/Val-OOD
+                                   sit INSIDE the xl training size range
+                                   (Blocks trains on 6-9 + 11-40 blocks,
+                                   Val-OOD is 10), so per training domain
+                                   <d>_xl_val_band = 10 unused LAMA-solved
+                                   build_splits candidates from each of easy/
+                                   medium/hard (hash-checked against training
+                                   and the test bands; Spanner: its Val-OOD,
+                                   already above its training range).
+                                   `<d>_xl@val_band` (SPLIT_ENV_SUFFIX).
+                                   campaign/reports/val_band_manifest.json
+main.py --mode valloss             per training domain, teacher-forced loss
+                                   (= the trainer's `domain:` number, matched
+                                   to 1% on p2_loo_jc_no_spanner) and top-1
+                                   whole-action accuracy of every periodic
+                                   snapshot on --val-split problems; loads no
+                                   training graphs (traineval.eval_domain_losses)
+                                   -> cache/results/<expid>_valloss/
+campaign/jobs/p4_valsel.sh         both selection signals of a p4 fold on
+                                   val_band: valloss + sharded coverage of the
+                                   snapshots (EPOCHS=), held-out never enters.
+                                   tools/valsel_compare.py tabulates loss /
+                                   accuracy / coverage per snapshot beside the
+                                   held-out zero-shot results, each rule's pick
+                                   and its rank correlation with held-out goal
+                                   progress. p4_eval.sh now runs these (and the
+                                   held-out splits for every snapshot, via
+                                   tools/p4_missing_epochs.py) and SELECTS
+                                   NOTHING: the rule is undecided (user)
+tools/make_protocol_configs.py     writes configs/_protocol.yaml (the delta:
+                                   --val-protocol split, snapshot every 50,
+                                   max_periodic 10, metric periodic), the 58
+                                   configs/p2_*.yaml, each naming the paper
+                                   table it feeds, and the 8 p3_loo_jcx_*
+                                   (13 training domains) + 6 p3_collect_*
+tools/select_checkpoint.py         the protocol's checkpoint rule (since
+                                   2026-11-27 evening): the snapshot with the
+                                   lowest mean over the TRAINING domains of
+                                   each domain's Val-OOD loss relative to its
+                                   own best snapshot (scale-free: raw per-state
+                                   losses differ ~20x across domains), from
+                                   the training log's `domain:` lines (teacher-
+                                   forced), ties -> earlier. Decided by the
+                                   user 2026-11-27: Val-OOD is only ~1.5x the
+                                   training sizes, so its coverage saturates.
+                                   `--rule hybrid` (coverage, ties -> relative
+                                   loss) is ready; the ACTIVE rule is the first
+                                   word of campaign/SELECTION_RULE, read by
+                                   select_checkpoint, protocol_eval.sh,
+                                   requalify and verify - one switch `--rule coverage`
+                                   is the earlier rule (best Val-OOD coverage
+                                   from the <expid>_sweep dumps), dropped
+                                   because coverage saturated at 100% and the
+                                   tie rule then picked epoch 50. Test-blind;
+                                   zero-shot uses nothing from the held-out
+                                   domain. tools/requalify_selection.py
+                                   re-queues evaluations tested at another
+                                   epoch. Pinned by tests/test_select_checkpoint.py
+campaign/jobs/protocol_eval.sh     per p2 config: sweep (10 snapshots on each
+                                   training domain's @val_ood) -> select ->
+                                   test that one epoch (--test-epochs) on the
+                                   bands -> cache/results/<expid>_final/.
+                                   Constrained, batched decoding
+tools/verify_runs.py               every FINISHED p2 run checked for having
+                                   finished correctly, beyond the done-checks:
+                                   final epoch reached, no NaN, Val-OOD loss at
+                                   every snapshot, a result for every band,
+                                   one tested epoch = the selection rule's,
+                                   50 problems per band, no traceback / NO
+                                   MODELS (LAMA reference failures = warning).
+                                   campaign/reports/verify.json, shown per run
+                                   on the dashboard. campaign/refresh_dashboard.sh
+                                   = sync second account + requalify + verify
+                                   + regenerate, in that order
+tools/campaign_dashboard.py        the protocol campaign's state (worker
+                                   status, each p2 run's epoch/ETA from its
+                                   log, selected checkpoint, hard-band
+                                   results, squeue, campaign/reports/
+                                   dashboard_notes.json; expected finish per
+                                   run, per table and overall by list-
+                                   scheduling the queue on the workers, with
+                                   measured per-kind durations) embedded as JSON
+                                   between the TRACKER-DATA markers of
+                                   ICLR27/PAPER_PLAN.html, which renders the
+                                   live tracker from it; republish after
+                                   running. campaign/watch_changes.sh blocks
+                                   until a p2 job or gate changes state
 train_test_scripts/run_config.sh   nohup-launch one config on one GPU. The
                                    log name is DERIVED from the config plus
                                    the extra flags (`--seed 12` ->
@@ -522,7 +829,7 @@ CLUSTER.md                         the HPC cluster as this project uses it:
                                    Read before launching anything
 campaign/                          unattended experiment machinery. manifest.yaml
                                    (GENERATED by make_manifest.py from
-                                   ICLR27/REVIEW_PLAN.md: 134 jobs with
+                                   ICLR27/REVIEW_PLAN.md: 283 jobs with
                                    dependencies, a `done` RESULT check, `hold`
                                    gates, a GPU-hour budget); worker.py (every
                                    SLURM allocation runs the same pull loop:
@@ -791,6 +1098,38 @@ same `run_tests` machinery.
    (`lifted_layer._ROLE_COLUMNS`). Adding p threatens an `npre` on p,
    deleting p enables it. Any new code that switches on an occurrence's role
    must handle four roles, not three.
+13. **The 2026-11 protocol (`--val-protocol split`, configs/p2_*).** Validation
+   losses come from unseen problems (`<dom>_val_ood` is the 'val' loss,
+   `<dom>_val_id` is logged as `val_id`), built by calling
+   `process_pddl_to_graphs` on the split's env name (`Gripper_ipccValOod`) with
+   the training metadata and cache tag - so each split has its own cache files.
+   `vp` is in the checkpoint key (defaulted away at 'states'), so protocol runs
+   never share a directory with older ones. Only the `--domains` path
+   implements it (GABAR runs use `domains: <d>` with per_domain). Snapshots
+   must be a multiple of the 10-epoch save cadence (25 silently becomes 50).
+   `--mode collect` runs the data section only and exits - use it to fill
+   shared caches once (logs/protocol/collect.sh) instead of in every job.
+14. **Spanner test problems are not LAMA-checked** (LAMA times out on them),
+   so tools/install_splits.py checks solvability directly: a spanner per nut.
+   The ORIGINAL GABAR Spanner test set contains 8 unsolvable problems
+   (pfile_l-13_n-14_s_*: 13 spanners, 14 nuts); they were in our medium band
+   until 2026-11-28 and capped every model at 84% there.
+15. **`--device` does not choose the evaluation device.** `run_tests` is never
+   passed a device and `PlannerConfig.device` defaults to `cuda:0`, so on a
+   GPU node the model and its inputs go to cuda:0 whatever `--device` says
+   (every "cpu" evaluation so far ran its forward pass on a GPU). Since
+   2026-11-29 the test path falls back to cpu only when
+   `torch.cuda.is_available()` is False (main.py: `args.use_gpu`, run_tests,
+   PlannerConfig), so GPU-less nodes work and GPU nodes are unchanged.
+16. **Evaluation speed is set by the JOB SIZE you request, not just the env
+   vars.** Every eval/analysis job: >= 16 CPUs, `GABAR_BATCH_EVAL=1`, and on
+   CPU-only nodes SHARD the problems over concurrent processes
+   (`--starting-test-number`/`--num-test-problems`, ~4 problems and
+   OMP_NUM_THREADS=3 per process): 16 shards on 64 CPUs took Rovers 1252 s
+   -> 256 s (PERFORMANCE.md "Sharding"). The forward pass, not graph build,
+   dominates long rollouts; a V100 was 1.8x slower than CPU; >16 workers in
+   one process is slower. Before 2026-12-05 analysis jobs ran on 6-8 CPUs
+   unsharded (Rovers 11 h).
 9. **Expert-planner failures on hard instances are normal**
    (`Planning failed for problem N`): satisficing `fd-lama-first` vs optimal
    `fd-opt-lmcut` differ in reach; failed problems are skipped — watch the

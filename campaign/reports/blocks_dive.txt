@@ -1,0 +1,100 @@
+Blocks deep dive, 2026-12-07 (analysis; logs/blocks_dive/). Why every model is ~0 on Blocks.
+
+0. Not a bug in the graph or the data.
+   - tools/audit_featurizer.py on Manyblocks_ipcc_big: PASSED, 0 mismatches.
+   - LAMA training plans are clean: 1.03-1.11x the simple correct strategy
+     (unstack misplaced, rebuild) at 6-9 blocks, and NEVER pick up a block
+     that is already well-placed (0 destructive moves in 550 plans).
+     LAMA does make premature stacks (onto a base that will move): 6% of
+     moves at 6-9 blocks, 12-13% at 11-40.
+
+1. In-distribution the policy works; it breaks with size.
+   single-domain GABAR (p2_sd_gabar_manyblocks e200), with the loop monitor:
+     Val-ID (6-9 blocks)   100% solved, 25 steps (LAMA ~20)
+     test easy (11-20)      24% solved, 409 steps, goal fraction 0.89
+   single-domain GADAR (p2_sd_jc_manyblocks e100): Val-ID 66%, easy 2%.
+   (Train loss 0.08 vs Val-OOD 22: heavily overfit.)
+
+2. The failure: it cannot tell a finished tower from one with an error
+   below. Top-1 proposal at hand-empty states, per clear block, by height:
+     GADAR sd, Val-ID:  P(unstack a WELL-PLACED block)  h1 10%, h2 19%, h3 38%, h4 69%
+                        P(unstack a DEEP-misplaced one)  h1 24%, h2 43%, h3 51%, h4 77%
+     GADAR sd, easy:    P(unstack a WELL-PLACED block)  h1 10%, h2 20%, h3 31%, h4 34%, h5 50%, h6+ 67-100%
+   'Well-placed' is a transitive property (the whole tower below must be
+   right); a fixed 9-round MPNN sees ~4 tower levels (2 hops per level).
+   Training towers average 4.8 high; test easy 8.3, medium 11.1, hard 14.3.
+   A traced failure: 10 of 11 blocks well-placed at step 24, then the policy
+   unstacks the finished towers' tops, and the loop monitor (which forbids
+   revisits) turns each refused undo into a stack onto a WRONG block
+   (15-23% of executed moves; 0% of top-1 proposals).
+
+3. Probes that did NOT fix it (negative results):
+   - more rounds at TEST time (weights are shared across rounds): 18 / 30
+     rounds made it worse (GABAR Val-ID 100 -> 84 -> 74%, easy 24 -> 20 -> 6%):
+     the recurrence was never trained to use more rounds.
+   - rescaling the global node's SUM readout to training-size magnitudes
+     (GABAR_GLOBAL_AGG_REF): no effect (easy 24 -> 26%). Size-dependent sums
+     are not the cause.
+
+4. Zero-shot (held-out Blocks, p4_loo_jcbig_no_manyblocks e80) has an
+   additional failure: its top-1 stacks onto a NON-goal block 25% of the time
+   (goal-target stacks only 4.5%) even at 6-9 blocks.
+
+5. Retrains, single-domain Blocks, 500 epochs, every 50th snapshot on Val-OOD /
+   test easy / test medium (% solved; logs/blocks_dive/eval_*.jsonl):
+   - GABAR, 18 rounds: best snapshot 50 / 4 / 0 (e350); unstable, mostly 0.
+   - GADAR, 18 rounds: best snapshot 54 / 42 / 4 (e200); unstable.
+     => depth helps a little but training with more rounds is not the fix.
+   - GADAR + goal-support closure (joint_chain_settle): 100 / 100 / 98 at e100
+     (the loss rule's pick, same epoch as plain GADAR's), 100 / 100 / 94 at
+     e300 and e500; every snapshot from e50 on >= 90 / 86 / 26.
+     Plain GADAR at its selected e100: easy 2%, medium 0%.
+   => The missing information is the transitive goal-support property. Given
+      it as one node bit, the same network solves Blocks up to 30 blocks.
+6. Running (2026-12-07 08:30 PST): protocol evaluation of the settle model
+   (easy/medium/hard at the selected e100); LOO folds with the settle column
+   held out Blocks (account 1) and Visitall (account 2, regression check),
+   ~17-20 h each.
+
+7. CORRECTION (2026-12-07 09:30 PST, after the user asked why GABAR "worked
+   all along"). The same plain models on the OLD test split (first 200
+   files = 6-25 blocks, what September's 95.5% was measured on):
+     plain GADAR sd, e100 (loss rule's pick)  14%   (6-10: 50, 11-15: 6, 16-20: 0, 21-25: 0)
+     plain GADAR sd, e500 (end of training)   88%   (6-10: 100, 11-15: 98, 16-20: 90, 21-25: 64)
+     GABAR sd, e200 (loss rule's pick)        37%   (6-10: 94, 11-15: 42, 16-20: 12, 21-25: 0)
+   So the network CAN do Blocks without the closure bit; the main cause of
+   the 0s is CHECKPOINT SELECTION: Val-OOD teacher-forced loss is lowest
+   early (overfitting raises it) while the rollout policy keeps improving.
+   Sections 2-5 describe the e100 policy correctly, but the tower-depth
+   reading is overclaimed as THE explanation. The closure bit makes the
+   early checkpoint good too (e100: 100/100/98), which is why it looked
+   decisive.
+   Across the suite the loss rule picked epoch <= 150 (of 500) in 52 of 60
+   p2 runs: {50: 15, 100: 22, 150: 15, 200: 5, 300-400: 3}.
+   Zero-shot Blocks (p4 held-out, every snapshot e20-e160) is 0 regardless
+   of selection: that failure is separate (section 4).
+
+8. Paper bands (easy 11-20 / medium 21-30 / hard 31-40 blocks), single-domain:
+     plain GADAR  e100 (loss pick)  2 /  0 /  0
+     plain GADAR  e300             40 /  0 /  0
+     plain GADAR  e400             80 / 16 /  0
+     plain GADAR  e500             96 / 40 /  2
+     GADAR + closure bit, e100 (loss pick, protocol_eval)  100 / 98 / 82
+   Both readings hold: selection explains the easy band; at 21-40 blocks the
+   fully trained plain model still fails where the closure bit does not.
+
+9. Zero-shot with the closure bit (LOO, small-data protocol, every 50th
+   snapshot, held-out Val-ID / Val-OOD / easy / medium / hard; 2026-12-08):
+   - held out Grid:      best 2 / 0 / 0 / 0 / 0 (goal fraction <= 0.10); plain best 4 / 2 / 0
+   - held out Logistics: 0 at every snapshot (goal fraction <= 0.11);    plain 0 / 0 / 0
+   - held out Blocks:    best Val-ID 44% (e50), Val-OOD 8%, easy 2%, medium/hard 0;
+                         plain best Val-ID 20%, Val-OOD 4%, bands 0
+   - held out Gripper:   Val-ID up to 30% (e300; plain best 2%), Val-OOD and
+                         all bands 0 (goal fraction up to 0.48 vs plain 0.13)
+   - held out Visitall:  WORSE. e100 (plain's selected epoch) 72 / 12 / 0 on
+                         easy/medium/hard vs plain 98 / 76 / 48; best snapshot
+                         e400 98 / 80 / 10.
+   => The closure bit does not create zero-shot transfer where there was none.
+      It helps Blocks only IN-DOMAIN. Not adopted (user's concern: it would have
+      to enter every rung, and its 'settled = leave alone' bias is unsafe in
+      domains whose goal facts must be temporarily broken).

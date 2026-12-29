@@ -53,6 +53,123 @@ def job(id_, cmd, **kw):
     return {"id": id_, "cmd": cmd, **kw}
 
 
+# 2026-11 protocol (ICLR27/PAPER_PLAN.html, "Compute inventory"): one seed,
+# every result by 2026-12-03. Configs from tools/make_protocol_configs.py.
+# Order: the short single-domain GADAR runs first (they put every domain
+# through the whole train -> sweep -> select -> test chain within hours, so a
+# pipeline bug costs hours, not the long runs), then the long multi-domain
+# runs that are the critical path, then the rest. Evaluations outrank
+# training, so finished models are read as soon as they exist.
+P2_SINCE = "20261127"
+P2_DOMS = ["manyblocks", "gripper", "miconic", "visitall", "grid", "logistics", "spanner", "rovers"]
+P2_LADDER = ["structural", "joint_lite", "joint", "jc_no_bind", "jc_no_chain", "jc_no_eff", "jc_no_goal"]
+P2_LADDER_FOLDS = ["manyblocks", "logistics", "visitall"]
+# The ablation ladder runs on the second account (campaign/TEAMMATE.md):
+# manifest_second.yaml holds the gates and these jobs; in manifest.yaml they
+# are held, so no worker of this account takes them.
+SECOND_SHARE = {f"p2_lad_{r}_no_{d}" for d in P2_LADDER_FOLDS for r in P2_LADDER}
+HOLD_SECOND = "runs on the second account (campaign/manifest_second.yaml)"
+# 2026-11-29 (user): the 8 leave-one-out GADAR folds again with the 6 IPC-2023
+# learning-track domains added to TRAINING (configs/p3_loo_jcx_no_<d>, Table 1
+# GADAR+ext). Priority above the ladder. Sized from the smoke run
+# (campaign/reports/p3_smoke.txt, 2026-11-29, V100): peak RSS 34 GB, 273 s/epoch
+# -> 500 epochs ~38 h, so only 2-day allocations can take one. Account 1 gets 3
+# (dgx2 at 2 days = 6 of its 8 GPU-days, the rest left to the gz jobs); account
+# 2 the other 5, two at once now and three as the ladder frees its workers.
+EXT_FOLDS_MAIN = ["spanner", "miconic", "rovers"]
+EXT_FOLDS_SECOND = ["manyblocks", "visitall", "grid", "logistics", "gripper"]
+EXT_HOURS = 39
+EXT_MEM_GB = 60
+SECOND_SHARE |= {f"p3_loo_jcx_no_{d}" for d in EXT_FOLDS_SECOND}
+# 2026-12-04 (user): bigger-data pilot (configs/p4_loo_jcbig_no_<d>: training
+# domains' training problems + test bands). One dgxh GPU for the full 2 days
+# per account, SUBMITTED DIRECTLY (campaign/jobs/p4_train.sh, then
+# p4_eval.sh afterany), so the jobs are held in both manifests and exist here
+# for their done-checks (dashboard, verify_runs). A run stopped by the time
+# limit is expected; p4_eval.sh writes campaign/reports/p4_trained/<cfg>.txt
+# whatever the stop, and that file is the training done-check.
+P4_FOLDS = {"p4_loo_jcbig_no_visitall": "second", "p4_loo_jcbig_no_manyblocks": "second",
+            "p4_loo_jcbig_no_spanner": "main", "p4_loo_jcbig_no_miconic": "main",
+            "p4_loo_jcbig_no_logistics": "main", "p4_loo_jcbig_no_gripper": "second",
+            "p4_loo_jcbig_no_grid": "main"}
+# Since 2026-12-06 p4_eval.sh selects nothing (the rule is undecided, user): its
+# result is the loss/accuracy/coverage comparison campaign/reports/p4_valsel/<cfg>.txt.
+# Visitall's first run (stopped at epoch 50) is archived; its retrain is evaluated
+# the same way. No Rovers fold: its goals need 5-6-parameter actions, no training
+# domain has more than 4, so it cannot transfer zero-shot.
+P4_OLD_EVAL = set()
+P4_SINCE = "20261204"
+HOLD_P4 = "submitted directly (campaign/jobs/p4_train.sh + p4_eval.sh)"
+
+
+def protocol_jobs(share="main"):
+    # Both gates are satisfied by a report file written outside the campaign
+    # (the hold keeps a worker from ever running them; the done check comes
+    # first): the end-to-end smoke run, and logs/protocol/collect.sh (SLURM
+    # CPU job) that plans Spanner's Val-OOD (~2 h of LAMA) and the extended /
+    # typed training sets once, instead of in every job that needs them.
+    gate = "gate_p2_smoke"
+    collect = "gate_p2_collect"
+    jobs = [job(gate, "true", priority=0, est_hours=0.1,
+                hold="released by campaign/reports/p2_smoke.txt (end-to-end smoke run)",
+                done="python tools/campaign_checks.py file campaign/reports/p2_smoke.txt --since " + P2_SINCE),
+            job(collect, "true", priority=0, est_hours=0.1,
+                hold="released by campaign/reports/p2_collect.txt (logs/protocol/collect.sh)",
+                done="python tools/campaign_checks.py file campaign/reports/p2_collect.txt --since " + P2_SINCE),
+            job("gate_p3_collect", "true", priority=0, est_hours=0.1,
+                hold="released by campaign/reports/p3_collect.txt (campaign/jobs/p3_collect.sh)",
+                done="python tools/campaign_checks.py file campaign/reports/p3_collect.txt --since 20261129")]
+    import yaml as _yaml
+    def needs_collect(cfg):
+        with open(os.path.join(HERE, "..", "configs", cfg + ".yaml")) as f:
+            doms = _yaml.safe_load(f)["domains"]
+        return "spanner" in doms or "_typed_" in doms
+    plan = ([(f"p2_sd_jc_{d}", 0.3, 2) for d in P2_DOMS]
+            + [("p2_all8_jc", 0.4, 26)]
+            + [(f"p2_loo_jc_no_{d}", 0.4, 20) for d in P2_DOMS]
+            + [(f"p2_loo_union_no_{d}", 0.5, 20) for d in P2_DOMS]
+            + [(f"p2_sd_gabar_{d}", 0.3, 3) for d in P2_DOMS]
+            + [(f"p2_lad_{r}_no_{d}", 0.6, 20) for d in P2_LADDER_FOLDS for r in P2_LADDER]
+            + [(f"p2_typed_{s}_{d}", 0.35, 3) for d in ("grid", "logistics") for s in ("jc", "gabar")]
+            + [(f"p3_loo_jcx_no_{d}", 0.45, EXT_HOURS) for d in EXT_FOLDS_MAIN + EXT_FOLDS_SECOND])
+    for cfg, prio, hours in plan:
+        if share == "second" and cfg not in SECOND_SHARE:
+            continue
+        hold = {"hold": HOLD_SECOND} if share == "main" and cfg in SECOND_SHARE else {}
+        multi = not cfg.startswith(("p2_sd_", "p2_typed_"))
+        mem = {"min_mem_gb": EXT_MEM_GB if cfg.startswith("p3_") else 70 if cfg == "p2_all8_jc" else 60} if multi else {}
+        # p3: training re-plans every problem the collection could not solve
+        # (failures are not cached) at 900 s each - ~75 childsnack/floortile
+        # problems; the collection (gate_p3_collect) is complete, so fail fast.
+        env = "GABAR_PLAN_TIMEOUT=1 " if cfg.startswith("p3_") else ""
+        jobs.append(job(f"p2train_{cfg}", f"{env}./train_test_scripts/train_queue.sh cuda:0 configs/{cfg}.yaml",
+                        kind="gpu", priority=prio, est_hours=hours,
+                        needs=[gate] + ([collect] if needs_collect(cfg) else [])
+                              + (["gate_p3_collect"] if cfg.startswith("p3_") else []),
+                        done=f"python tools/campaign_checks.py trained {cfg} --since {P2_SINCE}",
+                        **hold, **mem))
+        jobs.append(job(f"p2eval_{cfg}", f"campaign/jobs/protocol_eval.sh configs/{cfg}.yaml",
+                        kind="gpu", priority=0.2, est_hours=1 if hours <= 3 else 3,
+                        needs=[f"p2train_{cfg}"],
+                        done=f"python tools/campaign_checks.py evaluated {cfg} --suffix _final "
+                             f"--since {P2_SINCE} --metrics periodic --min-keys 3", **hold))
+    for cfg, acct in P4_FOLDS.items():
+        if share == "second" and acct != "second":
+            continue
+        jobs.append(job(f"p2train_{cfg}", "true", kind="gpu", priority=0.45, est_hours=48,
+                        hold=HOLD_P4,
+                        done=f"python tools/campaign_checks.py file campaign/reports/p4_trained/{cfg}.txt "
+                             f"--since {P4_SINCE}"))
+        jobs.append(job(f"p2eval_{cfg}", "true", kind="cpu", priority=0.2, est_hours=6,
+                        needs=[f"p2train_{cfg}"], hold=HOLD_P4,
+                        done=(f"python tools/campaign_checks.py evaluated {cfg} --suffix _final "
+                              f"--since {P4_SINCE} --metrics periodic --min-keys 3")
+                        if cfg in P4_OLD_EVAL else
+                        f"python tools/campaign_checks.py file campaign/reports/p4_valsel/{cfg}.txt "
+                        f"--since 20261206"))
+    return jobs
+
+
 def main():
     jobs = []
     # gates ---------------------------------------------------------------
@@ -253,12 +370,14 @@ def main():
                         done=f"python tools/campaign_checks.py evaluated {cfg} --suffix _cdec_val "
                              f"--since {SINCE} --metrics validation"))
 
+    jobs += protocol_jobs()
+
     manifest = {
         "defaults": {"max_attempts": 2},
         # Stops new GPU jobs once this many GPU-hours have been spent (running
         # jobs count). The plan needs ~400 (21 ablation/reference
         # trainings x 16 h + E1); the rest is headroom for retries.
-        "budget": {"gpu_hours": 520},
+        "budget": {"gpu_hours": 1400},
         "jobs": jobs,
     }
     path = os.path.join(HERE, "manifest.yaml")
@@ -267,6 +386,15 @@ def main():
                 "# generator, not this file. Read by campaign/worker.py.\n")
         yaml.safe_dump(manifest, f, sort_keys=False, width=200)
     print(f"wrote {path}: {len(jobs)} jobs")
+    second = {"defaults": {"max_attempts": 2}, "budget": {"gpu_hours": 700},
+              "jobs": protocol_jobs(share="second")}
+    path2 = os.path.join(HERE, "manifest_second.yaml")
+    with open(path2, "w") as f:
+        f.write("# GENERATED by campaign/make_manifest.py - the second account's share\n"
+                "# (CAMPAIGN_MANIFEST=campaign/manifest_second.yaml). Disjoint from the\n"
+                "# unheld jobs of manifest.yaml.\n")
+        yaml.safe_dump(second, f, sort_keys=False, width=200)
+    print(f"wrote {path2}: {len(second['jobs'])} jobs")
 
 
 if __name__ == "__main__":

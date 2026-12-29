@@ -1,0 +1,50 @@
+{
+    "rovers_xl_val_band/ve_pfile_r-4_w-20_c-3_o-3_s993413.pddl": [
+        49,
+        0.5714926719665527
+    ],
+    "rovers_xl_val_band/ve_pfile_r-4_w-22_c-1_o-3_s596832.pddl": [
+        29,
+        0.5498847961425781
+    ],
+    "rovers_xl_val_band/ve_pfile_r-4_w-25_c-1_o-3_s666583.pddl": [
+        27,
+        0.631037712097168
+    ],
+    "rovers_xl_val_band/ve_pfile_r-6_w-18_c-1_o-3_s225410.pddl": [
+        28,
+        0.7497336864471436
+    ],
+    "rovers_xl_val_band/vh_pfile_r-6_w-57_c-1_o-3_s548560.pddl": [
+        34,
+        1.1307878494262695
+    ],
+    "rovers_xl_val_band/vh_pfile_r-8_w-51_c-2_o-3_s418472.pddl": [
+        38,
+        1.0707979202270508
+    ],
+    "rovers_xl_val_band/vh_pfile_r-8_w-52_c-1_o-3_s477241.pddl": [
+        51,
+        1.0876429080963135
+    ],
+    "rovers_xl_val_band/vh_pfile_r-8_w-54_c-2_o-3_s815726.pddl": [
+        32,
+        1.3841335773468018
+    ],
+    "rovers_xl_val_band/vh_pfile_r-8_w-56_c-3_o-3_s231846.pddl": [
+        30,
+        1.4227492809295654
+    ],
+    "rovers_xl_val_band/vh_pfile_r-8_w-58_c-2_o-3_s858679.pddl": [
+        59,
+        1.4784517288208008
+    ],
+    "rovers_xl_val_band/vh_pfile_r-8_w-59_c-2_o-3_s717506.pddl": [
+        46,
+        1.7258334159851074
+    ],
+    "rovers_xl_val_band/vh_pfile_r-8_w-60_c-1_o-3_s145271.pddl": [
+        40,
+        1.4948129653930664
+    ]
+}

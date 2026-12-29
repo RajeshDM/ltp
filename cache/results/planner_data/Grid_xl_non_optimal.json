@@ -1,0 +1,82 @@
+{
+    "grid_xl_val_band/ve_pfile_x-10_y-10_t-3_k-3_l-3_s-366012.pddl": [
+        55,
+        0.8174293041229248
+    ],
+    "grid_xl_val_band/ve_pfile_x-11_y-8_t-2_k-3_l-3_s-90062.pddl": [
+        40,
+        0.7169299125671387
+    ],
+    "grid_xl_val_band/ve_pfile_x-11_y-9_t-2_k-5_l-3_s-66651.pddl": [
+        82,
+        0.965400218963623
+    ],
+    "grid_xl_val_band/ve_pfile_x-12_y-8_t-3_k-5_l-3_s-67448.pddl": [
+        105,
+        1.030972957611084
+    ],
+    "grid_xl_val_band/vh_pfile_x-12_y-11_t-2_k-3_l-3_s-275975.pddl": [
+        50,
+        0.6556675434112549
+    ],
+    "grid_xl_val_band/vh_pfile_x-12_y-11_t-2_k-3_l-3_s-760598.pddl": [
+        69,
+        0.5628399848937988
+    ],
+    "grid_xl_val_band/vh_pfile_x-12_y-12_t-2_k-5_l-3_s-543622.pddl": [
+        81,
+        0.9342584609985352
+    ],
+    "grid_xl_val_band/vh_pfile_x-13_y-10_t-2_k-5_l-3_s-408448.pddl": [
+        90,
+        0.9683983325958252
+    ],
+    "grid_xl_val_band/vh_pfile_x-13_y-10_t-3_k-3_l-3_s-277007.pddl": [
+        47,
+        0.7925846576690674
+    ],
+    "grid_xl_val_band/vh_pfile_x-13_y-11_t-2_k-5_l-3_s-908516.pddl": [
+        99,
+        1.057523488998413
+    ],
+    "grid_xl_val_band/vh_pfile_x-9_y-14_t-2_k-3_l-3_s-233317.pddl": [
+        51,
+        0.8241784572601318
+    ],
+    "grid_xl_val_band/vh_pfile_x-9_y-14_t-2_k-5_l-3_s-133170.pddl": [
+        131,
+        0.963247537612915
+    ],
+    "grid_xl_val_band/ve_pfile_x-6_y-14_t-3_k-3_l-3_s-411596.pddl": [
+        59,
+        0.4588043689727783
+    ],
+    "grid_xl_val_band/ve_pfile_x-7_y-13_t-2_k-4_l-3_s-231682.pddl": [
+        87,
+        0.5978653430938721
+    ],
+    "grid_xl_val_band/ve_pfile_x-7_y-14_t-2_k-5_l-3_s-786433.pddl": [
+        57,
+        0.6468768119812012
+    ],
+    "grid_xl_val_band/ve_pfile_x-9_y-10_t-2_k-4_l-3_s-434253.pddl": [
+        72,
+        0.514847993850708
+    ],
+    "grid_xl_val_band/ve_pfile_x-9_y-9_t-2_k-5_l-3_s-855151.pddl": [
+        113,
+        0.5797240734100342
+    ],
+    "grid_xl_val_band/ve_pfile_x-9_y-9_t-2_k-5_l-3_s-896512.pddl": [
+        105,
+        0.5670998096466064
+    ],
+    "grid_xl_val_band/vh_pfile_x-10_y-14_t-3_k-3_l-3_s-663558.pddl": [
+        52,
+        0.5488758087158203
+    ],
+    "grid_xl_val_band/vh_pfile_x-11_y-14_t-3_k-3_l-3_s-672447.pddl": [
+        58,
+        0.6304941177368164
+    ]
+}

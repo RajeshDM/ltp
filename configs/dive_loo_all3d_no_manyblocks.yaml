@@ -1,0 +1,12 @@
+description: Full representation with ALL FF information (schema node and edges) hidden on 50% of training graphs (2026-12-11 dropout-only ablation), manyblocks held out
+base: _protocol.yaml
+expid: dive_loo_all3d_no_manyblocks
+domains: gripper_ipcc,miconic_ipcc,visitall_ipcc,grid_ipcc,logistics_ipcc,spanner_ipcc,rovers_ipcc
+featurization: joint_chain_settle
+test_domains: manyblocks_ipcc_big@easy,manyblocks_ipcc_big@medium,manyblocks_ipcc_big@hard,gripper_ipcc@hard,miconic_ipcc@hard,visitall_ipcc@hard,grid_ipcc@hard,logistics_ipcc@hard,spanner_ipcc@hard,rovers_ipcc@hard
+relaxed_plan: true
+goal_regression: true
+# 1000-step cap (2026-12-10): the first 500 steps are identical, so the 500-step result is recovered from the same run (steps <= 500)
+max_plan_length: 1000
+rp_dropout: 0.5
+rp_dropout_nodes: true

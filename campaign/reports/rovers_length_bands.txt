@@ -1,0 +1,12 @@
+Rovers test problems re-banded by LAMA plan length (same 150 problems, 50 per band; ties by file name)
+short 10-23 steps | mid 24-39 | long 39-71
+old band of each new band's problems: {'short': {'easy': 12, 'medium': 21, 'hard': 17}, 'mid': {'easy': 26, 'medium': 14, 'hard': 10}, 'long': {'easy': 12, 'medium': 15, 'hard': 23}}
+
+model (500-step cap)                            old easy/medium/hard     new short/mid/long
+GABAR single-domain, selected e50                           44/42/34               64/36/20
+plain GADAR single-domain, selected e100                    54/36/36               58/50/18
+GABAR single-domain, e500                                   32/28/18                56/16/6
+GADAR full rep. single-domain, e500                         34/60/70               56/54/54
+p2_loo_jc_no_rovers_final                                      0/0/0                  0/0/0
+p2_loo_union_no_rovers_final                                   0/0/0                  0/0/0
+p2_all8_jc_final                                             32/30/8                38/24/8

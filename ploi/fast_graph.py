@@ -10,7 +10,8 @@ numpy.
 
 The output is byte-identical to _state_to_graph_ltp - same node order, edge
 order, dtypes and shapes - for every featurization (per_domain, union,
-structural, all lifted modes), so models trained on the old graphs run
+structural, all lifted modes, and the --relaxed-plan / --goal-regression /
+--goal-protect columns on top of any of them), so models trained on the old graphs run
 unchanged. tests/test_fast_rollout.py and tools/check_fast_rollout.py compare
 every array.
 
@@ -69,6 +70,7 @@ class GraphBuilder:
         self._unknown = md.get('allow_unknown_symbols', False)
         self._lookup = lambda table, key: _feature_index(table, key, self._unknown)
         self._space = action_space
+        self._md, self._goal_state = md, goal
         self._kp, self._ka = md.get('max_pred_arity'), md.get('max_action_arity')
         self._objects = sorted(objects)
         self._object_index = {o: i for i, o in enumerate(self._objects)}
@@ -218,10 +220,10 @@ class GraphBuilder:
     # ── per schema ──────────────────────────────────────────────────────────
 
     def _slot_plan(self, action):
-        """For each parameter slot: the flags of its action-object edge (None
-        if that edge is pruned), and its binding edges [(tail pos, feature)].
-        Mirrors the marker loop, _get_precondition_satisfaction_position and
-        the pruning pass of _state_to_graph_ltp."""
+        """For each parameter slot: the flags of its action-object edge, and its
+        binding edges [(tail pos, feature)]. Mirrors the marker loop and
+        _get_precondition_satisfaction_position of _state_to_graph_ltp; its
+        pruning pass (an edge with exactly two flags is dropped) is in build()."""
         op = self._space[action]
         lifted = {k: len(self._goal) + i for i, k in enumerate(self._lifted_keys)}
         type_occ = (self._spec or {}).get('type_occ', {}).get(action.name, {})
@@ -246,7 +248,7 @@ class GraphBuilder:
                 occurrences = satisfied + ([type_occ[position]] if position in type_occ else [])
                 bind = [(lifted[occ_node_key(action.name, k)], feature) for k in occurrences
                         if occ_node_key(action.name, k) in lifted]
-            plans.append((sorted(flags) if len(flags) != 2 else None, bind))
+            plans.append((sorted(flags), bind))
         return plans
 
     def _effect_plan(self, action):
@@ -337,6 +339,12 @@ class GraphBuilder:
             for i in unmet:
                 for v in self._goal[i].variables:
                     nodes[self._object_index[v], column] = 1
+        if 'settle' in self._components:
+            from ploi.lifted_layer import goal_settled_objects
+            for o in goal_settled_objects(state.literals, self._goal):
+                if o in self._object_index:
+                    nodes[self._object_index[o], self._N["goal_settled_obj"]] = 1
+        marked = self._planning_features(state, groundings, nodes, tail, set(unmet))
 
         def resolve(ends):
             return np.where(ends < 0, tail - ends - 1, ends)
@@ -370,14 +378,30 @@ class GraphBuilder:
             action_node = tail + self._action_pos[name]
             for position, names in enumerate(per_slot):
                 flags, bind = self._slot_of[name][position]
-                ends = [(action_node, c) for c in flags or ()] + [(tail + p, c) for p, c in bind]
-                if not ends or not names:
+                if not names:
                     continue
+                names = list(names)
                 objects = np.fromiter((self._node_of[o] for o in names), np.int64, len(names))
-                for node, column in ends:
-                    a, b, f = slices[position]
-                    a.append(np.full(len(objects), node)); b.append(objects)
-                    f.append(np.full(len(objects), column))
+                a, b, f = slices[position]
+
+                def connect(node, ends, column):
+                    a.append(np.full(len(ends), node)); b.append(ends)
+                    f.append(np.full(len(ends), column))
+
+                # Columns that hold for some of the objects only.
+                extra = [(column, np.array([o.lower() in slots[name.lower(), position]
+                                            for o in names], bool))
+                         for column, slots in marked if (name.lower(), position) in slots]
+                # The reference drops an edge whose only two flags are the
+                # action-object and position markers.
+                count = len(flags) + sum(on.astype(int) for _, on in extra)
+                kept = np.broadcast_to(np.asarray(count) != 2, len(objects))
+                for column in flags:
+                    connect(action_node, objects[kept], column)
+                for column, on in extra:
+                    connect(action_node, objects[kept & on], column)
+                for p, column in bind:
+                    connect(tail + p, objects, column)
 
         senders, receivers, blocks = [], [], []
         for a, b, f in slices:
@@ -411,6 +435,49 @@ class GraphBuilder:
         }
         return graph, NodeTable(self._objects, _Facts(self._entities, self._order),
                                 self._tail, self._object_index)
+
+    def _planning_features(self, state, groundings, nodes, tail, unmet):
+        """--relaxed-plan / --goal-regression / --goal-protect: writes their node
+        columns, returns [(edge column, {(schema, slot): object names})]."""
+        md, marked = self._md, []
+
+        def by_slot(actions):
+            slots = {}
+            for name, *args in actions:
+                for position, o in enumerate(args):
+                    slots.setdefault((name, position), set()).add(o)
+            return slots
+
+        if md.get('relaxed_plan') or md.get('goal_regression'):
+            from ploi import relaxed_plan as rp
+            helpful, distance, enables = rp.state_info(state, self._goal_state, self._space)
+            for switch, actions, node_column, edge_column in (
+                    ('goal_regression', enables, 'gr_schema_enables', 'gr_enables'),
+                    ('relaxed_plan', helpful, 'rp_schema_helpful', 'rp_helpful')):
+                if not md.get(switch):
+                    continue
+                if not md.get('rp_edges_only'):
+                    schemas = {h[0] for h in actions}
+                    for a in self._actions:
+                        if str(a.name).lower() in schemas:
+                            nodes[tail + self._action_pos[a.name], self._N[node_column]] = 1
+                marked.append((self._E[edge_column], by_slot(actions)))
+            if md.get('relaxed_plan'):
+                for i, g in enumerate(self._goal):
+                    d = distance.get(rp._key(g.predicate.name, g.variables))
+                    if d is not None:
+                        nodes[tail + i, self._N[rp.goal_bucket(d)]] = 1
+        if md.get('goal_protect'):
+            reached = {k for k, i in self._goal_pos.items() if i not in unmet}
+            undoing = []
+            for g in groundings if reached else ():
+                names = tuple(v.name for v in g.variables)
+                if any(is_delete and (predicate, tuple(
+                        names[x] if type(x) is int else x for x in args)) in reached
+                       for is_delete, predicate, args in self._effects[g.predicate.name]):
+                    undoing.append((g.predicate.name.lower(), *(n.lower() for n in names)))
+            marked.append((self._E['gp_deletes_goal'], by_slot(undoing)))
+        return marked
 
     def _effect_edges(self, groundings, unmet, node_of_id):
         """achieves_goal / deletes_true edges of the applicable actions. What an

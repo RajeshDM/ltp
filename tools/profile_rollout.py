@@ -11,7 +11,10 @@ Four arms walk the SAME recorded states and actions:
     +graph      GABAR_FAST_GRAPH only   (ploi/fast_graph.py)
     both        what an evaluation with both switches runs
 
-for GABAR's features (per_domain) and GADAR's (joint_chain). Columns are
+for GABAR's features (per_domain) and GADAR's: joint_chain (GADAR-CHAIN) and
+joint_chain_settle+rp+gr (the full representation; +rp / +gr / +gp append the
+--relaxed-plan / --goal-regression / --goal-protect columns to any). `relaxed`
+is FF's relaxed plan (pyperplan), which no switch speeds up. Columns are
 milliseconds per step, except `once` (seconds per problem, before the first
 action). `convert` turns the arrays into tensors on --device; `network` is an
 UNTRAINED model of the suite's size: right for timing, meaningless as a policy.
@@ -35,7 +38,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 ARMS = [("reference", False, False), ("+actions", True, False),
         ("+graph", False, True), ("both", True, True)]
-COLUMNS = ["actions", "graph", "allowed", "convert", "network", "step"]
+COLUMNS = ["actions", "relaxed", "graph", "allowed", "convert", "network", "step"]
 
 
 class _Limit(Exception):
@@ -76,6 +79,15 @@ def record_walk(args):
 
 
 def metadata(featurization, space, walk):
+    from ploi import relaxed_plan as rp
+    base, *columns = featurization.split("+")
+    md = _base_metadata(base, space, walk)
+    for c in columns:
+        {"rp": rp.add_rp_columns, "gr": rp.add_gr_columns, "gp": rp.add_gp_columns}[c](md)
+    return md
+
+
+def _base_metadata(featurization, space, walk):
     if featurization == "per_domain":
         from ploi.datautils_ltp import _create_graph_structure_ltp
         out = _create_graph_structure_ltp(
@@ -121,7 +133,22 @@ def run_arm(args, walk, space, md, fast_actions, fast_graph, model):
         install(env)
     env.fix_problem_index(args.problem)
     state, _ = env.reset()
+    from ploi import relaxed_plan as rp
+    rp.register_env(env)
+    rp._TASKS.clear(); rp._PFILES.clear()       # every arm pays for its own grounding
+    relaxed, original = [0.0], getattr(rp.state_info, "original", rp.state_info)
+
+    def timed(*a):
+        t = clock()
+        try:
+            return original(*a)
+        finally:
+            relaxed[0] += clock() - t
+    timed.original = original
+    rp.state_info = timed
     begin = clock()
+    if md.get('relaxed_plan') or md.get('goal_regression'):
+        rp.state_info(state, state.goal, space)
     env.action_space.all_ground_literals(state)
     builder = None
     if fast_graph:
@@ -130,6 +157,7 @@ def run_arm(args, walk, space, md, fast_actions, fast_graph, model):
         builder.build(state, [])
     once = clock() - begin
     order, monitor = list(space), StateMonitor()
+    relaxed[0] = 0.0
     for state, action in walk:
         t0 = clock()
         groundings = list(env.action_space.all_ground_literals(state))
@@ -164,9 +192,10 @@ def run_arm(args, walk, space, md, fast_actions, fast_graph, model):
         monitor.has_visited(following)
         monitor.add_state(following)
         t5 = clock()
-        for name, dt in zip(COLUMNS, (t1 - t0, t2 - t1, t3 - t2, tc - t3,
+        for name, dt in zip(COLUMNS, (t1 - t0, relaxed[0], t2 - t1 - relaxed[0], t3 - t2, tc - t3,
                                       t4 - tc, t5 - t4)):
             spent[name] += dt
+        relaxed[0] = 0.0
     return once, {k: 1000 * v / len(walk) for k, v in spent.items()}
 
 
@@ -183,11 +212,14 @@ def main():
     ap.add_argument("--limit", type=int, default=60, help="seconds per arm")
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--no-network", action="store_true")
-    ap.add_argument("--features", default="per_domain,joint_chain")
+    ap.add_argument("--features", default="per_domain,joint_chain_settle+rp+gr")
     ap.add_argument("--arms", default=",".join(a for a, _, _ in ARMS))
     args = ap.parse_args()
     if bool(args.domain) == bool(args.domain_file):
         ap.error("give --domain, or --domain-file with --problem-file")
+
+    if os.environ.get("PYTHONHASHSEED") != "0":     # ploi/relaxed_plan.py requires it
+        os.execve(sys.executable, [sys.executable] + sys.argv, dict(os.environ, PYTHONHASHSEED="0"))
 
     signal.signal(signal.SIGALRM, _alarm)
     walk, space = record_walk(args)
@@ -197,7 +229,7 @@ def main():
     label = args.domain or os.path.basename(os.path.dirname(os.path.abspath(args.domain_file)))
     print(f"== {label}: {len(state.objects)} objects, {len(state.literals)} facts, "
           f"{len(walk)} steps")
-    print(f"{'features':<12}{'arm':<11}{'once s':>8}" + "".join(f"{c:>9}" for c in COLUMNS)
+    print(f"{'features':<26}{'arm':<11}{'once s':>8}" + "".join(f"{c:>9}" for c in COLUMNS)
           + f"{'total ms':>10}")
     for features in args.features.split(","):
         md = metadata(features, space, walk)
@@ -209,11 +241,11 @@ def main():
             try:
                 once, ms = run_arm(args, walk, space, md, fast_actions, fast_graph, model)
                 signal.alarm(0)
-                print(f"{features:<12}{name:<11}{once:>8.2f}"
+                print(f"{features:<26}{name:<11}{once:>8.2f}"
                       + "".join(f"{ms[c]:>9.2f}" for c in COLUMNS)
                       + f"{sum(ms.values()):>10.2f}", flush=True)
             except _Limit:
-                print(f"{features:<12}{name:<11}  over {args.limit} s", flush=True)
+                print(f"{features:<26}{name:<11}  over {args.limit} s", flush=True)
             finally:
                 signal.alarm(0)
 

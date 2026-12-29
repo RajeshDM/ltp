@@ -1,0 +1,11 @@
+description: Full representation plus transport_ipc23 with FF information on edges only and NO dropout (2026-12-11 - does edges-only keep Grid and fix Spanner), visitall held out
+base: _protocol.yaml
+expid: dive_loo_all3te_no_visitall
+domains: manyblocks_ipcc_big,gripper_ipcc,miconic_ipcc,grid_ipcc,logistics_ipcc,spanner_ipcc,rovers_ipcc,transport_ipc23
+featurization: joint_chain_settle
+test_domains: visitall_ipcc@easy,visitall_ipcc@medium,visitall_ipcc@hard,manyblocks_ipcc_big@hard,gripper_ipcc@hard,miconic_ipcc@hard,grid_ipcc@hard,logistics_ipcc@hard,spanner_ipcc@hard,rovers_ipcc@hard
+relaxed_plan: true
+goal_regression: true
+# 1000-step cap (2026-12-10): the first 500 steps are identical, so the 500-step result is recovered from the same run (steps <= 500)
+max_plan_length: 1000
+rp_edges_only: true

@@ -1,0 +1,6 @@
+description: joint_chain, manyblocks held out, + 6 IPC-2023 training domains
+base: _protocol.yaml
+expid: p3_loo_jcx_no_manyblocks
+domains: gripper_ipcc,miconic_ipcc,visitall_ipcc,grid_ipcc,logistics_ipcc,spanner_ipcc,rovers_ipcc,childsnack_ipc23,ferry_ipc23,floortile_ipc23,satellite_ipc23,sokoban_ipc23,transport_ipc23
+featurization: joint_chain
+test_domains: manyblocks_ipcc_big@easy,manyblocks_ipcc_big@medium,manyblocks_ipcc_big@hard

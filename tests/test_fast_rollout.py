@@ -15,6 +15,10 @@ import os
 import sys
 import tempfile
 
+# ploi/relaxed_plan.py insists on it so that training and test PROCESSES agree;
+# here both graphs come from this one process.
+os.environ["PYTHONHASHSEED"] = "0"
+
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
 
@@ -73,6 +77,12 @@ def test_the_comparison_notices_a_wrong_graph():
             return super().build(state, groundings[1:])      # one action missing
     assert compare(lambda: _env("gripper"), "gripper (broken on purpose)", 1, 10,
                    seed=0, builder_class=Wrong) > 0
+
+    class NoPlanning(GraphBuilder):
+        def _planning_features(self, *args):
+            return []                                        # columns left empty
+    assert compare(lambda: _env("blocks"), "blocks (no planning columns, on purpose)", 1, 10,
+                   seed=0, builder_class=NoPlanning) > 0
 
 
 def test_too_many_actions_is_reported_and_the_engine_recovers():

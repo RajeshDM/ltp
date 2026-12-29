@@ -1,0 +1,66 @@
+{
+    "gripper_xl_val_band/vm_pool_pfile_13_7_55.pddl": [
+        129,
+        3.9957375526428223
+    ],
+    "gripper_xl_val_band/vm_pool_pfile_13_7_60.pddl": [
+        146,
+        4.955472469329834
+    ],
+    "gripper_xl_val_band/vm_pool_pfile_13_9_55.pddl": [
+        166,
+        5.120839595794678
+    ],
+    "gripper_xl_val_band/vm_pool_pfile_13_9_60.pddl": [
+        195,
+        7.861114978790283
+    ],
+    "gripper_xl_val_band/ve_pfile_1_20_31.pddl": [
+        127,
+        0.6414916515350342
+    ],
+    "gripper_xl_val_band/ve_pfile_1_20_33.pddl": [
+        127,
+        0.6499831676483154
+    ],
+    "gripper_xl_val_band/ve_pfile_1_20_35.pddl": [
+        123,
+        0.6717238426208496
+    ],
+    "gripper_xl_val_band/ve_pfile_1_20_37.pddl": [
+        133,
+        0.7078819274902344
+    ],
+    "gripper_xl_val_band/vh_pfile_1_14_77_s852018.pddl": [
+        236,
+        1.1750812530517578
+    ],
+    "gripper_xl_val_band/vh_pfile_1_14_84_s394456.pddl": [
+        247,
+        1.2254114151000977
+    ],
+    "gripper_xl_val_band/vh_pfile_1_16_78_s901697.pddl": [
+        239,
+        1.639258623123169
+    ],
+    "gripper_xl_val_band/vh_pfile_1_17_79_s844227.pddl": [
+        256,
+        1.6374504566192627
+    ],
+    "gripper_xl_val_band/vh_pfile_1_18_82_s197456.pddl": [
+        271,
+        1.5464627742767334
+    ],
+    "gripper_xl_val_band/vh_pfile_1_20_81_s843402.pddl": [
+        267,
+        1.697495937347412
+    ],
+    "gripper_xl_val_band/vh_pfile_1_20_83_s807175.pddl": [
+        268,
+        1.677203893661499
+    ],
+    "gripper_xl_val_band/vh_pfile_1_22_76_s618779.pddl": [
+        249,
+        1.862828254699707
+    ]
+}

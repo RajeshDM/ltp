@@ -1,0 +1,6 @@
+description: Settle study (2026-12-07, user) - GADAR + goal-support closure (joint_chain_settle), trained on logistics alone
+base: _protocol.yaml
+expid: dive_sd_jcs_logistics
+domains: logistics_ipcc
+featurization: joint_chain_settle
+test_domains: logistics_ipcc@easy,logistics_ipcc@medium,logistics_ipcc@hard

@@ -248,6 +248,38 @@ def _check_parallel_beam(model, g_inp, v2_results, device):
 # Temporary verification apparatus for the batched-eval migration.
 _score_trace = {"file": None, "epoch": None, "problem": None, "step": 0}
 
+def _goal_progress(st, done, epoch, domain):
+    """GABAR_GOAL_PROGRESS=<path> (opt-in, analysis only): per problem, the
+    most goal atoms true at once along the rollout and at its end, so a
+    failure can be told apart from a near miss. One JSON line per finished
+    problem; appended, so rollout workers can share the file."""
+    path = os.environ.get("GABAR_GOAL_PROGRESS", "")
+    if not path:
+        return
+    state = st["state"]
+    goal = state.goal
+    lits = set(getattr(goal, 'literals', [goal]))
+    sat = sum(1 for g in lits if g in state.literals)
+    gp = st.setdefault("_gp", {"max": 0, "max_step": 0})
+    if sat > gp["max"]:
+        gp["max"], gp["max_step"] = sat, st["step"]
+    if not done:
+        return
+    r = st["result"]
+    rec = {"domain": str(domain), "epoch": epoch, "problem": int(r.problem_idx),
+           "fname": st.get("fname"), "success": bool(r.success),
+           "steps": len(r.plan), "n_goal": len(lits), "max_sat": gp["max"],
+           "max_step": gp["max_step"], "final_sat": sat,
+           "repeated": int(r.repeated_states)}
+    # GABAR_ROLLOUT_DUMP=1 (analysis only): also every executed action with
+    # the rank of the proposal taken (-1 = random revisit fallback) and the
+    # number of valid proposals, recorded by _greedy_step_single.
+    if os.environ.get("GABAR_ROLLOUT_DUMP", "") == "1":
+        rec["trace"] = st.get("_rollout", [])
+    with open(path, "a") as f:
+        f.write(json.dumps(rec) + "\n")
+
+
 def _trace_scores(epoch, problem_idx, step_idx, results):
     path = os.environ.get("GABAR_TRACE_SCORES", "")
     if not path:
@@ -458,9 +490,12 @@ def convert_state_and_run_model_val(model, states, action_space ,
 class PlannerTester:
     def __init__(self, config: PlannerConfig):
         self.config = config
-        _suffix = "Test" if getattr(config, "test_split", "test") == "test" else ""
+        from ploi.test_utils import split_env_suffix
+        _suffix = split_env_suffix(getattr(config, "test_split", "test"))
         self.env = _prepare_env(
             pddlgym.make(f"PDDLEnv{config.domain_name}{_suffix}-v0"))
+        from ploi.relaxed_plan import register_env
+        register_env(self.env)
         #self.non_optimal_planner_data = {}
         #self.optimal_planner_data = {}
         # Initialize dictionary to store data for all planner types
@@ -883,8 +918,9 @@ class PlannerTester:
             result.time_taken = time.time() - start_time
             return True
 
+        _dump = os.environ.get("GABAR_ROLLOUT_DUMP", "") == "1"
         action_taken = False
-        for new_action in valid_actions:
+        for rank, new_action in enumerate(valid_actions):
             next_state = env.step(new_action)[0]
 
             if monitor and monitor.has_visited(next_state):
@@ -897,6 +933,11 @@ class PlannerTester:
             st["state"] = next_state
             result.plan.append(new_action)
             action_taken = True
+            if _dump:
+                st.setdefault("_rollout", []).append(
+                    [str(new_action), rank, len(valid_actions),
+                     action_param_list.index(new_action),
+                     [str(a) for a in action_param_list[:5]]])
 
             if self._check_goal_reached(next_state):
                 result.success = True
@@ -913,6 +954,11 @@ class PlannerTester:
             if monitor:
                 monitor.add_state(st["state"])
             result.plan.append(new_action)
+            if _dump:
+                st.setdefault("_rollout", []).append(
+                    [str(new_action), -1, len(valid_actions),
+                     action_param_list.index(new_action),
+                     [str(a) for a in action_param_list[:5]]])
 
         if len(result.plan) > self.config.max_plan_length:
             result.time_taken = time.time() - start_time
@@ -944,8 +990,11 @@ class PlannerTester:
         # Each problem needs its own env instance (env.step mutates internal
         # state). Deepcopy from a single template so the PDDL domain file is
         # parsed once (pddlgym.make is the expensive part).
-        _suffix = "Test" if getattr(self.config, "test_split", "test") == "test" else ""
+        from ploi.test_utils import split_env_suffix
+        _suffix = split_env_suffix(getattr(self.config, "test_split", "test"))
         template_env = pddlgym.make(f"PDDLEnv{self.config.domain_name}{_suffix}-v0")
+        from ploi.relaxed_plan import register_env
+        register_env(template_env)
 
         def _fname_for(p):
             fname = template_env.problems[p].problem_fname
@@ -1006,8 +1055,10 @@ class PlannerTester:
             st["step"] += 1
             action_param_list = decode_beam_results(
                 beam, st["node_to_objects"], action_space)
-            return self._greedy_step_single(st, action_param_list, groundings,
+            done = self._greedy_step_single(st, action_param_list, groundings,
                                             planner_data, start_time)
+            _goal_progress(st, done, epoch, self.config.domain_name)
+            return done
 
         # GABAR_FEATURIZE_WORKERS=N: featurize and step in N forked workers
         # that own disjoint problems (ploi/parallel_rollout.py). Refused

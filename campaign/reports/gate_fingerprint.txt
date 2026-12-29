@@ -1,0 +1,14 @@
+== joint_chain_kp3_ka6_ty2: 82b901f vs HEAD
+Grid_ipcc: identical (80 states)
+Gripper_ipcc: identical (80 states)
+Logistics_ipcc: identical (80 states)
+Visitall_ipcc: identical (80 states)
+
+320 states compared, 0 mismatches
+== joint_lite_kp3_ka6_ty2: 82b901f vs HEAD
+Grid_ipcc: identical (80 states)
+Gripper_ipcc: identical (80 states)
+Logistics_ipcc: identical (80 states)
+Visitall_ipcc: identical (80 states)
+
+320 states compared, 0 mismatches

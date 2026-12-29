@@ -84,11 +84,15 @@ _MODE_COMPONENTS = {
     "jc_only_chain": ("bind", "chain"),
     "jc_only_eff": ("bind", "eff"),
     "jc_only_goal": ("bind", "goal"),
+    # Blocks deep dive (2026-12-07): joint_chain + the goal-support closure
+    # column 'goal_settled_obj' (add_settled_node_features). One column wider
+    # than joint_chain, so it has its own widths, caches and checkpoints.
+    "joint_chain_settle": ALL_COMPONENTS + ("settle",),
 }
 LIFTED_MODES = tuple(_MODE_COMPONENTS)
 ABLATION_MODES = tuple(m for m in _MODE_COMPONENTS if m.startswith("jc_"))
 # Modes featurized at the 'joint_chain' widths (chain classes appended).
-_WIDE_MODES = ("joint_chain",) + ABLATION_MODES
+_WIDE_MODES = ("joint_chain", "joint_chain_settle") + ABLATION_MODES
 
 
 # Feature columns of each occurrence role (node class occ_node_<r>, edge class
@@ -339,6 +343,8 @@ def build_lifted_metadata(action_space, max_pred_arity, max_action_arity, mode,
                                    "gdist_3plus"]
         edge_extra = edge_extra + ["enables", "threatens", "achieves_goal",
                                    "deletes_true"]
+    if "settle" in _MODE_COMPONENTS[mode]:
+        node_extra = node_extra + ["goal_settled_obj"]
 
     node_map = md["node_feature_to_index"]
     next_node = md["num_node_features"]
@@ -596,6 +602,49 @@ def add_chain_node_features(input_node_features, spec, all_actions,
         for var in getattr(goal_lit, "variables", []):
             input_node_features[objects_to_node[var],
                                 N["goal_relevant_obj"]] = 1
+
+
+def goal_settled_objects(state_literals, goal_literals):
+    """Goal-support closure, domain-agnostic: an object is SETTLED when every
+    goal atom whose FIRST argument it is holds now and every other argument
+    of those atoms is settled too (an object with no such atom is settled
+    vacuously; a dependency cycle counts as settled). Returns the objects that
+    have at least one such goal atom and are settled. In Blocksworld this is
+    exactly 'well-placed' (on(x,y) needs y settled; on-table(x) needs only
+    itself); in transport domains it is 'delivered' (at(p,l): l has no goal).
+    A fixed-depth message-passing network cannot compute it for towers
+    taller than its receptive field (logs/blocks_dive/, 2026-12-07)."""
+    true_now = set(state_literals)
+    owned = {}
+    for g in goal_literals:
+        vs = list(getattr(g, "variables", []))
+        if vs:
+            owned.setdefault(vs[0], []).append((g, vs[1:]))
+    memo, active = {}, set()
+
+    def settled(o):
+        if o in memo:
+            return memo[o]
+        if o in active:
+            return True
+        active.add(o)
+        ok = all(g in true_now and all(settled(v) for v in rest)
+                 for g, rest in owned.get(o, ()))
+        active.discard(o)
+        memo[o] = ok
+        return ok
+
+    return [o for o in owned if settled(o)]
+
+
+def add_settled_node_features(input_node_features, state_literals,
+                              goal_literals, objects_to_node,
+                              node_feature_to_index):
+    """'goal_settled_obj' on every settled object (goal_settled_objects)."""
+    col = node_feature_to_index["goal_settled_obj"]
+    for o in goal_settled_objects(state_literals, goal_literals):
+        if o in objects_to_node:
+            input_node_features[objects_to_node[o], col] = 1
 
 
 def add_grounded_effect_edges(all_edge_features, all_groundings, action_space,

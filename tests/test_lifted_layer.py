@@ -945,6 +945,45 @@ def test_featurizer_version_marks_only_the_domains_a_fix_changed():
     assert featurizer_version(both) == 3
 
 
+class _SLit:
+    """Hashable literal for the settled-closure tests (pddlgym Literals are)."""
+    def __init__(self, name, *variables):
+        self.predicate = MockPred(name, len(variables))
+        self.variables = list(variables)
+
+    def __eq__(self, other):
+        return (self.predicate.name, self.variables) == (other.predicate.name, other.variables)
+
+    def __hash__(self):
+        return hash((self.predicate.name, tuple(self.variables)))
+
+
+def test_settled_closure_is_well_placed_in_blocks():
+    from ploi.lifted_layer import goal_settled_objects
+    # goal tower a-b-c (c on the table). Now: c on table, b on c, a on table.
+    goal = [_SLit("on", "a", "b"), _SLit("on", "b", "c"), _SLit("on-table", "c")]
+    state = [_SLit("on-table", "c"), _SLit("on", "b", "c"), _SLit("on-table", "a")]
+    assert sorted(goal_settled_objects(state, goal)) == ["b", "c"]
+    # same local picture for b, but c is NOT on the table: nothing settled
+    state2 = [_SLit("on", "c", "d"), _SLit("on", "b", "c"), _SLit("on-table", "d")]
+    assert goal_settled_objects(state2, goal) == []
+    # transport-like: at(p, l) with l unconstrained -> p settled iff delivered
+    g3 = [_SLit("at", "p", "l1"), _SLit("at", "q", "l2")]
+    s3 = [_SLit("at", "p", "l1"), _SLit("at", "q", "l1")]
+    assert goal_settled_objects(s3, g3) == ["p"]
+
+
+def test_settle_mode_is_joint_chain_plus_one_column():
+    from ploi.lifted_layer import build_lifted_metadata
+    space = _gripper_like_space()
+    a = build_lifted_metadata(space, 3, 6, "joint_chain")
+    b = build_lifted_metadata(space, 3, 6, "joint_chain_settle")
+    assert b["num_node_features"] == a["num_node_features"] + 1
+    assert b["num_edge_features"] == a["num_edge_features"]
+    for k, v in a["node_feature_to_index"].items():
+        assert b["node_feature_to_index"][k] == v
+
+
 def _run_all():
     failures = 0
     for name, fn in sorted(globals().items()):

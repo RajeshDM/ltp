@@ -1,0 +1,10 @@
+p3 smoke, 2026-11-29 (dgx2-5, Tesla V100-SXM3-32GB): configs/p3_loo_jcx_no_gripper.yaml --seed 999 --epochs 10, rc=0
+peak RSS: 34 GB; wall: 56 min
+Epoch 0/10 loss: {'train': 1404.5284507274628, 'val': 528.8196066617966, 'val_id': 279.0637737214565} | time(10): 325.31s
+Epoch 10/10 loss: {'train': 478.55280858278275, 'val': 311.5063709616661, 'val_id': 156.87016527354717} | time(10): 2731.75s
+  Ferry_ipc23: 3062 training graphs (all)
+  Floortile_ipc23: 1429 training graphs (all)
+  Satellite_ipc23: 1299 training graphs (all)
+  Sokoban_ipc23: 3676 training graphs (all)
+  Transport_ipc23: 3215 training graphs (all)
+Epoch 10/10 loss: {'train': 478.55280858278275, 'val': 311.5063709616661, 'val_id': 156.87016527354717} | time(10): 2731.75s

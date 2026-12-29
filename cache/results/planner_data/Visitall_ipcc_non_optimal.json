@@ -1398,5 +1398,1505 @@
     "visitall_ipcc_test/pfile_x-9_y-8_r-100_s-10.pddl": [
         100,
         0.10762524604797363
+    ],
+    "visitall_ipcc/pfile_x-3_y-3_r-100_s-0.pddl": [
+        12,
+        0.7595229148864746
+    ],
+    "visitall_ipcc/pfile_x-3_y-3_r-50_s-1.pddl": [
+        12,
+        0.27585744857788086
+    ],
+    "visitall_ipcc/pfile_x-3_y-3_r-50_s-2.pddl": [
+        12,
+        0.27846431732177734
+    ],
+    "visitall_ipcc/pfile_x-3_y-3_r-50_s-3.pddl": [
+        10,
+        0.2793269157409668
+    ],
+    "visitall_ipcc/pfile_x-3_y-3_r-50_s-4.pddl": [
+        9,
+        0.28133606910705566
+    ],
+    "visitall_ipcc/pfile_x-3_y-4_r-100_s-0.pddl": [
+        13,
+        0.2685375213623047
+    ],
+    "visitall_ipcc/pfile_x-3_y-4_r-50_s-1.pddl": [
+        13,
+        0.2738056182861328
+    ],
+    "visitall_ipcc/pfile_x-3_y-4_r-50_s-2.pddl": [
+        13,
+        0.28103137016296387
+    ],
+    "visitall_ipcc/pfile_x-3_y-4_r-50_s-3.pddl": [
+        12,
+        0.2719695568084717
+    ],
+    "visitall_ipcc/pfile_x-3_y-4_r-50_s-4.pddl": [
+        13,
+        0.27319765090942383
+    ],
+    "visitall_ipcc/pfile_x-3_y-5_r-100_s-0.pddl": [
+        17,
+        0.2807800769805908
+    ],
+    "visitall_ipcc/pfile_x-3_y-5_r-50_s-1.pddl": [
+        17,
+        0.2826263904571533
+    ],
+    "visitall_ipcc/pfile_x-3_y-5_r-50_s-2.pddl": [
+        17,
+        0.2821626663208008
+    ],
+    "visitall_ipcc/pfile_x-3_y-5_r-50_s-3.pddl": [
+        18,
+        0.281200647354126
+    ],
+    "visitall_ipcc/pfile_x-3_y-5_r-50_s-4.pddl": [
+        17,
+        0.2802424430847168
+    ],
+    "visitall_ipcc/pfile_x-3_y-6_r-100_s-0.pddl": [
+        23,
+        0.2788701057434082
+    ],
+    "visitall_ipcc/pfile_x-3_y-6_r-50_s-1.pddl": [
+        23,
+        0.27329158782958984
+    ],
+    "visitall_ipcc/pfile_x-3_y-6_r-50_s-2.pddl": [
+        23,
+        0.26421022415161133
+    ],
+    "visitall_ipcc/pfile_x-3_y-6_r-50_s-3.pddl": [
+        20,
+        0.28161168098449707
+    ],
+    "visitall_ipcc/pfile_x-3_y-6_r-50_s-4.pddl": [
+        20,
+        0.27001476287841797
+    ],
+    "visitall_ipcc/pfile_x-3_y-7_r-100_s-0.pddl": [
+        25,
+        0.28369927406311035
+    ],
+    "visitall_ipcc/pfile_x-3_y-7_r-50_s-1.pddl": [
+        25,
+        0.2682361602783203
+    ],
+    "visitall_ipcc/pfile_x-3_y-7_r-50_s-2.pddl": [
+        22,
+        0.28435564041137695
+    ],
+    "visitall_ipcc/pfile_x-3_y-7_r-50_s-3.pddl": [
+        25,
+        0.29157590866088867
+    ],
+    "visitall_ipcc/pfile_x-3_y-7_r-50_s-4.pddl": [
+        24,
+        0.29155707359313965
+    ],
+    "visitall_ipcc/pfile_x-4_y-3_r-100_s-0.pddl": [
+        11,
+        0.27084946632385254
+    ],
+    "visitall_ipcc/pfile_x-4_y-3_r-50_s-1.pddl": [
+        11,
+        0.28401994705200195
+    ],
+    "visitall_ipcc/pfile_x-4_y-3_r-50_s-2.pddl": [
+        17,
+        0.2796659469604492
+    ],
+    "visitall_ipcc/pfile_x-4_y-3_r-50_s-3.pddl": [
+        13,
+        0.2781352996826172
+    ],
+    "visitall_ipcc/pfile_x-4_y-3_r-50_s-4.pddl": [
+        14,
+        0.2779357433319092
+    ],
+    "visitall_ipcc/pfile_x-4_y-4_r-100_s-0.pddl": [
+        17,
+        0.2822444438934326
+    ],
+    "visitall_ipcc/pfile_x-4_y-4_r-50_s-1.pddl": [
+        17,
+        0.2830486297607422
+    ],
+    "visitall_ipcc/pfile_x-4_y-4_r-50_s-2.pddl": [
+        16,
+        0.2847888469696045
+    ],
+    "visitall_ipcc/pfile_x-4_y-4_r-50_s-3.pddl": [
+        18,
+        0.2950098514556885
+    ],
+    "visitall_ipcc/pfile_x-4_y-4_r-50_s-4.pddl": [
+        18,
+        0.2820775508880615
+    ],
+    "visitall_ipcc/pfile_x-4_y-5_r-100_s-0.pddl": [
+        19,
+        0.2722892761230469
+    ],
+    "visitall_ipcc/pfile_x-4_y-5_r-50_s-1.pddl": [
+        19,
+        0.2803471088409424
+    ],
+    "visitall_ipcc/pfile_x-4_y-5_r-50_s-2.pddl": [
+        22,
+        0.28946614265441895
+    ],
+    "visitall_ipcc/pfile_x-4_y-5_r-50_s-3.pddl": [
+        21,
+        0.28522825241088867
+    ],
+    "visitall_ipcc/pfile_x-4_y-5_r-50_s-4.pddl": [
+        22,
+        0.28519749641418457
+    ],
+    "visitall_ipcc/pfile_x-4_y-6_r-100_s-0.pddl": [
+        29,
+        0.28795480728149414
+    ],
+    "visitall_ipcc/pfile_x-4_y-6_r-50_s-1.pddl": [
+        29,
+        0.277332067489624
+    ],
+    "visitall_ipcc/pfile_x-4_y-6_r-50_s-2.pddl": [
+        30,
+        0.282381534576416
+    ],
+    "visitall_ipcc/pfile_x-4_y-6_r-50_s-3.pddl": [
+        32,
+        0.2859358787536621
+    ],
+    "visitall_ipcc/pfile_x-4_y-6_r-50_s-4.pddl": [
+        25,
+        0.2872464656829834
+    ],
+    "visitall_ipcc/pfile_x-4_y-7_r-100_s-0.pddl": [
+        27,
+        0.2922651767730713
+    ],
+    "visitall_ipcc/pfile_x-4_y-7_r-50_s-1.pddl": [
+        27,
+        0.29146504402160645
+    ],
+    "visitall_ipcc/pfile_x-4_y-7_r-50_s-2.pddl": [
+        29,
+        0.2861804962158203
+    ],
+    "visitall_ipcc/pfile_x-4_y-7_r-50_s-3.pddl": [
+        35,
+        0.2934737205505371
+    ],
+    "visitall_ipcc/pfile_x-4_y-7_r-50_s-4.pddl": [
+        32,
+        0.2901585102081299
+    ],
+    "visitall_ipcc/pfile_x-5_y-3_r-100_s-0.pddl": [
+        18,
+        0.2901480197906494
+    ],
+    "visitall_ipcc/pfile_x-5_y-3_r-50_s-1.pddl": [
+        18,
+        0.28315281867980957
+    ],
+    "visitall_ipcc/pfile_x-5_y-3_r-50_s-2.pddl": [
+        18,
+        0.2937142848968506
+    ],
+    "visitall_ipcc/pfile_x-5_y-3_r-50_s-3.pddl": [
+        18,
+        0.2800571918487549
+    ],
+    "visitall_ipcc/pfile_x-5_y-3_r-50_s-4.pddl": [
+        14,
+        0.28795814514160156
+    ],
+    "visitall_ipcc/pfile_x-5_y-4_r-100_s-0.pddl": [
+        27,
+        0.2766733169555664
+    ],
+    "visitall_ipcc/pfile_x-5_y-4_r-50_s-1.pddl": [
+        27,
+        0.27550363540649414
+    ],
+    "visitall_ipcc/pfile_x-5_y-4_r-50_s-2.pddl": [
+        24,
+        0.2754666805267334
+    ],
+    "visitall_ipcc/pfile_x-5_y-4_r-50_s-3.pddl": [
+        21,
+        0.2729065418243408
+    ],
+    "visitall_ipcc/pfile_x-5_y-4_r-50_s-4.pddl": [
+        21,
+        0.27323126792907715
+    ],
+    "visitall_ipcc/pfile_x-5_y-5_r-100_s-0.pddl": [
+        31,
+        0.281771183013916
+    ],
+    "visitall_ipcc/pfile_x-5_y-5_r-50_s-1.pddl": [
+        31,
+        0.2738478183746338
+    ],
+    "visitall_ipcc/pfile_x-5_y-5_r-50_s-2.pddl": [
+        27,
+        0.28243136405944824
+    ],
+    "visitall_ipcc/pfile_x-5_y-5_r-50_s-3.pddl": [
+        27,
+        0.26883506774902344
+    ],
+    "visitall_ipcc/pfile_x-5_y-5_r-50_s-4.pddl": [
+        31,
+        0.26962924003601074
+    ],
+    "visitall_ipcc/pfile_x-5_y-6_r-100_s-0.pddl": [
+        33,
+        0.2693605422973633
+    ],
+    "visitall_ipcc/pfile_x-5_y-6_r-50_s-1.pddl": [
+        33,
+        0.2711026668548584
+    ],
+    "visitall_ipcc/pfile_x-5_y-6_r-50_s-2.pddl": [
+        34,
+        0.2765505313873291
+    ],
+    "visitall_ipcc/pfile_x-5_y-6_r-50_s-3.pddl": [
+        31,
+        0.27449989318847656
+    ],
+    "visitall_ipcc/pfile_x-5_y-6_r-50_s-4.pddl": [
+        37,
+        0.2772552967071533
+    ],
+    "visitall_ipcc/pfile_x-5_y-7_r-100_s-0.pddl": [
+        39,
+        0.2846250534057617
+    ],
+    "visitall_ipcc/pfile_x-5_y-7_r-50_s-1.pddl": [
+        39,
+        0.28429579734802246
+    ],
+    "visitall_ipcc/pfile_x-5_y-7_r-50_s-2.pddl": [
+        35,
+        0.2797708511352539
+    ],
+    "visitall_ipcc/pfile_x-5_y-7_r-50_s-3.pddl": [
+        41,
+        0.28369998931884766
+    ],
+    "visitall_ipcc/pfile_x-5_y-7_r-50_s-4.pddl": [
+        37,
+        0.28273749351501465
+    ],
+    "visitall_ipcc/pfile_x-6_y-3_r-100_s-0.pddl": [
+        21,
+        0.2638969421386719
+    ],
+    "visitall_ipcc/pfile_x-6_y-3_r-50_s-1.pddl": [
+        21,
+        0.2742736339569092
+    ],
+    "visitall_ipcc/pfile_x-6_y-3_r-50_s-2.pddl": [
+        24,
+        0.2681295871734619
+    ],
+    "visitall_ipcc/pfile_x-6_y-3_r-50_s-3.pddl": [
+        23,
+        0.27034902572631836
+    ],
+    "visitall_ipcc/pfile_x-6_y-3_r-50_s-4.pddl": [
+        22,
+        0.2744297981262207
+    ],
+    "visitall_ipcc/pfile_x-6_y-4_r-100_s-0.pddl": [
+        27,
+        0.2697913646697998
+    ],
+    "visitall_ipcc/pfile_x-6_y-4_r-50_s-1.pddl": [
+        27,
+        0.2690269947052002
+    ],
+    "visitall_ipcc/pfile_x-6_y-4_r-50_s-2.pddl": [
+        30,
+        0.2658202648162842
+    ],
+    "visitall_ipcc/pfile_x-6_y-4_r-50_s-3.pddl": [
+        33,
+        0.27550840377807617
+    ],
+    "visitall_ipcc/pfile_x-6_y-4_r-50_s-4.pddl": [
+        30,
+        0.27241945266723633
+    ],
+    "visitall_ipcc/pfile_x-6_y-5_r-100_s-0.pddl": [
+        35,
+        0.27769970893859863
+    ],
+    "visitall_ipcc/pfile_x-6_y-5_r-50_s-1.pddl": [
+        35,
+        0.27576565742492676
+    ],
+    "visitall_ipcc/pfile_x-6_y-5_r-50_s-2.pddl": [
+        41,
+        0.27695703506469727
+    ],
+    "visitall_ipcc/pfile_x-6_y-5_r-50_s-3.pddl": [
+        35,
+        0.26938509941101074
+    ],
+    "visitall_ipcc/pfile_x-6_y-5_r-50_s-4.pddl": [
+        37,
+        0.2777574062347412
+    ],
+    "visitall_ipcc/pfile_x-6_y-6_r-100_s-0.pddl": [
+        44,
+        0.26925134658813477
+    ],
+    "visitall_ipcc/pfile_x-6_y-6_r-50_s-1.pddl": [
+        44,
+        0.28221869468688965
+    ],
+    "visitall_ipcc/pfile_x-6_y-6_r-50_s-2.pddl": [
+        42,
+        0.28098535537719727
+    ],
+    "visitall_ipcc/pfile_x-6_y-6_r-50_s-3.pddl": [
+        41,
+        0.2756075859069824
+    ],
+    "visitall_ipcc/pfile_x-6_y-6_r-50_s-4.pddl": [
+        37,
+        0.27902913093566895
+    ],
+    "visitall_ipcc/pfile_x-6_y-7_r-100_s-0.pddl": [
+        53,
+        0.2768833637237549
+    ],
+    "visitall_ipcc/pfile_x-6_y-7_r-50_s-1.pddl": [
+        53,
+        0.27657508850097656
+    ],
+    "visitall_ipcc/pfile_x-6_y-7_r-50_s-2.pddl": [
+        48,
+        0.2844882011413574
+    ],
+    "visitall_ipcc/pfile_x-6_y-7_r-50_s-3.pddl": [
+        53,
+        0.2787282466888428
+    ],
+    "visitall_ipcc/pfile_x-6_y-7_r-50_s-4.pddl": [
+        48,
+        0.2813682556152344
+    ],
+    "visitall_ipcc/pfile_x-7_y-3_r-100_s-0.pddl": [
+        26,
+        0.27369022369384766
+    ],
+    "visitall_ipcc/pfile_x-7_y-3_r-50_s-1.pddl": [
+        26,
+        0.2691080570220947
+    ],
+    "visitall_ipcc/pfile_x-7_y-3_r-50_s-2.pddl": [
+        26,
+        0.2734694480895996
+    ],
+    "visitall_ipcc/pfile_x-7_y-3_r-50_s-3.pddl": [
+        29,
+        0.2753448486328125
+    ],
+    "visitall_ipcc/pfile_x-7_y-3_r-50_s-4.pddl": [
+        25,
+        0.277987003326416
+    ],
+    "visitall_ipcc/pfile_x-7_y-4_r-100_s-0.pddl": [
+        34,
+        0.28325796127319336
+    ],
+    "visitall_ipcc/pfile_x-7_y-4_r-50_s-1.pddl": [
+        34,
+        0.2797980308532715
+    ],
+    "visitall_ipcc/pfile_x-7_y-4_r-50_s-2.pddl": [
+        33,
+        0.2841835021972656
+    ],
+    "visitall_ipcc/pfile_x-7_y-4_r-50_s-3.pddl": [
+        30,
+        0.2751288414001465
+    ],
+    "visitall_ipcc/pfile_x-7_y-4_r-50_s-4.pddl": [
+        28,
+        0.2745933532714844
+    ],
+    "visitall_ipcc/pfile_x-7_y-5_r-100_s-0.pddl": [
+        43,
+        0.27773571014404297
+    ],
+    "visitall_ipcc/pfile_x-7_y-5_r-50_s-1.pddl": [
+        43,
+        0.2808818817138672
+    ],
+    "visitall_ipcc/pfile_x-7_y-5_r-50_s-2.pddl": [
+        39,
+        0.28183555603027344
+    ],
+    "visitall_ipcc/pfile_x-7_y-5_r-50_s-3.pddl": [
+        36,
+        0.2745199203491211
+    ],
+    "visitall_ipcc/pfile_x-7_y-5_r-50_s-4.pddl": [
+        43,
+        0.27503156661987305
+    ],
+    "visitall_ipcc/pfile_x-7_y-6_r-100_s-0.pddl": [
+        49,
+        0.29019832611083984
+    ],
+    "visitall_ipcc/pfile_x-7_y-6_r-50_s-1.pddl": [
+        49,
+        0.2660551071166992
+    ],
+    "visitall_ipcc/pfile_x-7_y-6_r-50_s-2.pddl": [
+        50,
+        0.2982773780822754
+    ],
+    "visitall_ipcc/pfile_x-7_y-6_r-50_s-3.pddl": [
+        54,
+        0.28855371475219727
+    ],
+    "visitall_ipcc/pfile_x-7_y-6_r-50_s-4.pddl": [
+        44,
+        0.27994513511657715
+    ],
+    "visitall_ipcc/pfile_x-7_y-7_r-100_s-0.pddl": [
+        65,
+        0.2937188148498535
+    ],
+    "visitall_ipcc/pfile_x-7_y-7_r-50_s-1.pddl": [
+        65,
+        0.2995779514312744
+    ],
+    "visitall_ipcc/pfile_x-7_y-7_r-50_s-2.pddl": [
+        63,
+        0.2973604202270508
+    ],
+    "visitall_ipcc/pfile_x-7_y-7_r-50_s-3.pddl": [
+        60,
+        0.30014753341674805
+    ],
+    "visitall_ipcc/pfile_x-7_y-7_r-50_s-4.pddl": [
+        59,
+        0.30190062522888184
+    ],
+    "visitall_ipcc_val_ood/pfile_x-10_y-5_r-50_s-162669.pddl": [
+        51,
+        0.4047200679779053
+    ],
+    "visitall_ipcc_val_ood/pfile_x-10_y-5_r-50_s-332675.pddl": [
+        36,
+        0.28406429290771484
+    ],
+    "visitall_ipcc_val_ood/pfile_x-10_y-5_r-50_s-584707.pddl": [
+        47,
+        0.28717899322509766
+    ],
+    "visitall_ipcc_val_ood/pfile_x-10_y-5_r-50_s-767664.pddl": [
+        40,
+        0.2845892906188965
+    ],
+    "visitall_ipcc_val_ood/pfile_x-10_y-5_r-50_s-903043.pddl": [
+        41,
+        0.2851581573486328
+    ],
+    "visitall_ipcc_val_ood/pfile_x-10_y-6_r-50_s-677701.pddl": [
+        51,
+        0.291654109954834
+    ],
+    "visitall_ipcc_val_ood/pfile_x-11_y-5_r-50_s-11359.pddl": [
+        50,
+        0.28835225105285645
+    ],
+    "visitall_ipcc_val_ood/pfile_x-11_y-5_r-50_s-230414.pddl": [
+        57,
+        0.290912389755249
+    ],
+    "visitall_ipcc_val_ood/pfile_x-11_y-5_r-50_s-433674.pddl": [
+        39,
+        0.287752628326416
+    ],
+    "visitall_ipcc_val_ood/pfile_x-11_y-5_r-50_s-535727.pddl": [
+        42,
+        0.2912635803222656
+    ],
+    "visitall_ipcc_val_ood/pfile_x-11_y-5_r-50_s-662215.pddl": [
+        39,
+        0.28662824630737305
+    ],
+    "visitall_ipcc_val_ood/pfile_x-12_y-5_r-50_s-675227.pddl": [
+        53,
+        0.29290199279785156
+    ],
+    "visitall_ipcc_val_ood/pfile_x-12_y-5_r-50_s-704475.pddl": [
+        49,
+        0.2895843982696533
+    ],
+    "visitall_ipcc_val_ood/pfile_x-13_y-4_r-50_s-126023.pddl": [
+        38,
+        0.2880733013153076
+    ],
+    "visitall_ipcc_val_ood/pfile_x-13_y-4_r-50_s-267856.pddl": [
+        46,
+        0.2884938716888428
+    ],
+    "visitall_ipcc_val_ood/pfile_x-13_y-4_r-50_s-308806.pddl": [
+        50,
+        0.28751254081726074
+    ],
+    "visitall_ipcc_val_ood/pfile_x-13_y-4_r-50_s-633354.pddl": [
+        56,
+        0.2926666736602783
+    ],
+    "visitall_ipcc_val_ood/pfile_x-13_y-4_r-50_s-658884.pddl": [
+        47,
+        0.2898426055908203
+    ],
+    "visitall_ipcc_val_ood/pfile_x-14_y-4_r-50_s-17722.pddl": [
+        67,
+        0.2925858497619629
+    ],
+    "visitall_ipcc_val_ood/pfile_x-14_y-4_r-50_s-2367.pddl": [
+        41,
+        0.2893087863922119
+    ],
+    "visitall_ipcc_val_ood/pfile_x-14_y-4_r-50_s-244332.pddl": [
+        43,
+        0.28656578063964844
+    ],
+    "visitall_ipcc_val_ood/pfile_x-16_y-4_r-50_s-145423.pddl": [
+        40,
+        0.293154239654541
+    ],
+    "visitall_ipcc_val_ood/pfile_x-16_y-4_r-50_s-360018.pddl": [
+        62,
+        0.2916412353515625
+    ],
+    "visitall_ipcc_val_ood/pfile_x-16_y-4_r-50_s-587204.pddl": [
+        69,
+        0.2943539619445801
+    ],
+    "visitall_ipcc_val_ood/pfile_x-16_y-4_r-50_s-954293.pddl": [
+        59,
+        0.28911900520324707
+    ],
+    "visitall_ipcc_val_ood/pfile_x-17_y-3_r-50_s-176271.pddl": [
+        40,
+        0.286848783493042
+    ],
+    "visitall_ipcc_val_ood/pfile_x-17_y-3_r-50_s-238408.pddl": [
+        48,
+        0.285106897354126
+    ],
+    "visitall_ipcc_val_ood/pfile_x-17_y-3_r-50_s-368566.pddl": [
+        61,
+        0.2950894832611084
+    ],
+    "visitall_ipcc_val_ood/pfile_x-17_y-3_r-50_s-385715.pddl": [
+        51,
+        0.2841508388519287
+    ],
+    "visitall_ipcc_val_ood/pfile_x-17_y-3_r-50_s-397589.pddl": [
+        53,
+        0.2874753475189209
+    ],
+    "visitall_ipcc_val_ood/pfile_x-18_y-3_r-50_s-414822.pddl": [
+        52,
+        0.28951549530029297
+    ],
+    "visitall_ipcc_val_ood/pfile_x-18_y-3_r-50_s-528010.pddl": [
+        54,
+        0.2878572940826416
+    ],
+    "visitall_ipcc_val_ood/pfile_x-19_y-3_r-50_s-144482.pddl": [
+        64,
+        0.2884633541107178
+    ],
+    "visitall_ipcc_val_ood/pfile_x-19_y-3_r-50_s-208443.pddl": [
+        51,
+        0.2948184013366699
+    ],
+    "visitall_ipcc_val_ood/pfile_x-19_y-3_r-50_s-348351.pddl": [
+        50,
+        0.2865467071533203
+    ],
+    "visitall_ipcc_val_ood/pfile_x-19_y-3_r-50_s-375562.pddl": [
+        61,
+        0.288759708404541
+    ],
+    "visitall_ipcc_val_ood/pfile_x-19_y-3_r-50_s-558224.pddl": [
+        51,
+        0.29495930671691895
+    ],
+    "visitall_ipcc_val_ood/pfile_x-3_y-18_r-50_s-756346.pddl": [
+        47,
+        0.2848165035247803
+    ],
+    "visitall_ipcc_val_ood/pfile_x-3_y-18_r-50_s-904109.pddl": [
+        46,
+        0.2876415252685547
+    ],
+    "visitall_ipcc_val_ood/pfile_x-3_y-20_r-50_s-247856.pddl": [
+        57,
+        0.2914457321166992
+    ],
+    "visitall_ipcc_val_ood/pfile_x-3_y-20_r-50_s-530062.pddl": [
+        58,
+        0.29068613052368164
+    ],
+    "visitall_ipcc_val_ood/pfile_x-4_y-14_r-50_s-119472.pddl": [
+        53,
+        0.29141998291015625
+    ],
+    "visitall_ipcc_val_ood/pfile_x-4_y-14_r-50_s-464514.pddl": [
+        37,
+        0.29305005073547363
+    ],
+    "visitall_ipcc_val_ood/pfile_x-4_y-16_r-50_s-108078.pddl": [
+        52,
+        0.291888952255249
+    ],
+    "visitall_ipcc_val_ood/pfile_x-6_y-9_r-50_s-20346.pddl": [
+        55,
+        0.2903482913970947
+    ],
+    "visitall_ipcc_val_ood/pfile_x-7_y-9_r-50_s-140735.pddl": [
+        73,
+        0.2964658737182617
+    ],
+    "visitall_ipcc_val_ood/pfile_x-7_y-9_r-50_s-367646.pddl": [
+        55,
+        0.29724717140197754
+    ],
+    "visitall_ipcc_val_ood/pfile_x-7_y-9_r-50_s-468883.pddl": [
+        48,
+        0.2946157455444336
+    ],
+    "visitall_ipcc_val_ood/pfile_x-7_y-9_r-50_s-721650.pddl": [
+        54,
+        0.293489933013916
+    ],
+    "visitall_ipcc_val_ood/pfile_x-7_y-9_r-50_s-789145.pddl": [
+        64,
+        0.29521679878234863
+    ],
+    "visitall_ipcc_test_easy/pfile_x-10_y-10_r-50_s-543224.pddl": [
+        92,
+        0.36389970779418945
+    ],
+    "visitall_ipcc_test_easy/pfile_x-10_y-11_r-50_s-428585.pddl": [
+        105,
+        0.31788063049316406
+    ],
+    "visitall_ipcc_test_easy/pfile_x-10_y-13_r-50_s-443136.pddl": [
+        107,
+        0.3337564468383789
+    ],
+    "visitall_ipcc_test_easy/pfile_x-10_y-14_r-50_s-448920.pddl": [
+        131,
+        0.34151577949523926
+    ],
+    "visitall_ipcc_test_easy/pfile_x-10_y-7_r-50_s-419514.pddl": [
+        53,
+        0.295229434967041
+    ],
+    "visitall_ipcc_test_easy/pfile_x-10_y-7_r-50_s-603157.pddl": [
+        61,
+        0.29676198959350586
+    ],
+    "visitall_ipcc_test_easy/pfile_x-10_y-8_r-50_s-915264.pddl": [
+        59,
+        0.3019983768463135
+    ],
+    "visitall_ipcc_test_easy/pfile_x-10_y-9_r-50_s-226474.pddl": [
+        84,
+        0.30873537063598633
+    ],
+    "visitall_ipcc_test_easy/pfile_x-11_y-11_r-100_s-0.pddl": [
+        142,
+        0.35570406913757324
+    ],
+    "visitall_ipcc_test_easy/pfile_x-11_y-12_r-50_s-312125.pddl": [
+        120,
+        0.3440091609954834
+    ],
+    "visitall_ipcc_test_easy/pfile_x-11_y-13_r-50_s-618138.pddl": [
+        132,
+        0.34003400802612305
+    ],
+    "visitall_ipcc_test_easy/pfile_x-11_y-6_r-50_s-356426.pddl": [
+        76,
+        0.29810237884521484
+    ],
+    "visitall_ipcc_test_easy/pfile_x-11_y-6_r-50_s-979816.pddl": [
+        55,
+        0.29952001571655273
+    ],
+    "visitall_ipcc_test_easy/pfile_x-11_y-7_r-50_s-219119.pddl": [
+        84,
+        0.3058605194091797
+    ],
+    "visitall_ipcc_test_easy/pfile_x-11_y-7_r-50_s-64979.pddl": [
+        64,
+        0.2995719909667969
+    ],
+    "visitall_ipcc_test_easy/pfile_x-11_y-8_r-100_s-0.pddl": [
+        103,
+        0.32321619987487793
+    ],
+    "visitall_ipcc_test_easy/pfile_x-11_y-9_r-50_s-175708.pddl": [
+        79,
+        0.3114452362060547
+    ],
+    "visitall_ipcc_test_easy/pfile_x-12_y-12_r-50_s-182351.pddl": [
+        117,
+        0.342848539352417
+    ],
+    "visitall_ipcc_test_easy/pfile_x-12_y-6_r-50_s-136133.pddl": [
+        75,
+        0.30185413360595703
+    ],
+    "visitall_ipcc_test_easy/pfile_x-12_y-6_r-50_s-274041.pddl": [
+        57,
+        0.29650282859802246
+    ],
+    "visitall_ipcc_test_easy/pfile_x-12_y-7_r-50_s-407068.pddl": [
+        91,
+        0.30463695526123047
+    ],
+    "visitall_ipcc_test_easy/pfile_x-12_y-8_r-50_s-553228.pddl": [
+        72,
+        0.3107013702392578
+    ],
+    "visitall_ipcc_test_easy/pfile_x-13_y-6_r-50_s-697345.pddl": [
+        77,
+        0.30457139015197754
+    ],
+    "visitall_ipcc_test_easy/pfile_x-13_y-7_r-50_s-339236.pddl": [
+        76,
+        0.30677270889282227
+    ],
+    "visitall_ipcc_test_easy/pfile_x-13_y-8_r-50_s-597257.pddl": [
+        108,
+        0.3202676773071289
+    ],
+    "visitall_ipcc_test_easy/pfile_x-13_y-9_r-50_s-279383.pddl": [
+        100,
+        0.3256196975708008
+    ],
+    "visitall_ipcc_test_easy/pfile_x-14_y-8_r-100_s-0.pddl": [
+        150,
+        0.35488200187683105
+    ],
+    "visitall_ipcc_test_easy/pfile_x-14_y-9_r-50_s-570870.pddl": [
+        117,
+        0.34024620056152344
+    ],
+    "visitall_ipcc_test_easy/pfile_x-15_y-5_r-50_s-556454.pddl": [
+        65,
+        0.3027172088623047
+    ],
+    "visitall_ipcc_test_easy/pfile_x-15_y-7_r-50_s-470902.pddl": [
+        102,
+        0.32683849334716797
+    ],
+    "visitall_ipcc_test_easy/pfile_x-15_y-9_r-50_s-737803.pddl": [
+        117,
+        0.33793091773986816
+    ],
+    "visitall_ipcc_test_easy/pfile_x-16_y-8_r-50_s-603672.pddl": [
+        139,
+        0.33780741691589355
+    ],
+    "visitall_ipcc_test_easy/pfile_x-17_y-4_r-50_s-333166.pddl": [
+        59,
+        0.29612231254577637
+    ],
+    "visitall_ipcc_test_easy/pfile_x-17_y-4_r-50_s-536563.pddl": [
+        73,
+        0.2989528179168701
+    ],
+    "visitall_ipcc_test_easy/pfile_x-17_y-5_r-50_s-142693.pddl": [
+        76,
+        0.3080480098724365
+    ],
+    "visitall_ipcc_test_easy/pfile_x-17_y-6_r-50_s-588216.pddl": [
+        113,
+        0.32186436653137207
+    ],
+    "visitall_ipcc_test_easy/pfile_x-17_y-7_r-50_s-174364.pddl": [
+        108,
+        0.3298459053039551
+    ],
+    "visitall_ipcc_test_easy/pfile_x-17_y-8_r-100_s-0.pddl": [
+        188,
+        0.38387322425842285
+    ],
+    "visitall_ipcc_test_easy/pfile_x-19_y-4_r-50_s-605109.pddl": [
+        84,
+        0.30475449562072754
+    ],
+    "visitall_ipcc_test_easy/pfile_x-19_y-6_r-50_s-649669.pddl": [
+        117,
+        0.32713866233825684
+    ],
+    "visitall_ipcc_test_easy/pfile_x-19_y-7_r-50_s-279421.pddl": [
+        121,
+        0.3356449604034424
+    ],
+    "visitall_ipcc_test_easy/pfile_x-20_y-6_r-50_s-85381.pddl": [
+        120,
+        0.32799649238586426
+    ],
+    "visitall_ipcc_test_easy/pfile_x-4_y-19_r-50_s-855039.pddl": [
+        65,
+        0.30048608779907227
+    ],
+    "visitall_ipcc_test_easy/pfile_x-5_y-13_r-50_s-452645.pddl": [
+        73,
+        0.2962524890899658
+    ],
+    "visitall_ipcc_test_easy/pfile_x-5_y-13_r-50_s-457921.pddl": [
+        68,
+        0.2938821315765381
+    ],
+    "visitall_ipcc_test_easy/pfile_x-5_y-15_r-50_s-621250.pddl": [
+        68,
+        0.3012828826904297
+    ],
+    "visitall_ipcc_test_easy/pfile_x-5_y-19_r-50_s-411511.pddl": [
+        98,
+        0.31352996826171875
+    ],
+    "visitall_ipcc_test_easy/pfile_x-7_y-14_r-50_s-523231.pddl": [
+        103,
+        0.31688642501831055
+    ],
+    "visitall_ipcc_test_easy/pfile_x-9_y-12_r-50_s-661946.pddl": [
+        104,
+        0.31932640075683594
+    ],
+    "visitall_ipcc_test_easy/pfile_x-9_y-9_r-50_s-270932.pddl": [
+        65,
+        0.3074948787689209
+    ],
+    "visitall_ipcc_test_medium/pfile_x-10_y-15_r-50_s-577886.pddl": [
+        133,
+        0.36416172981262207
+    ],
+    "visitall_ipcc_test_medium/pfile_x-10_y-17_r-50_s-682446.pddl": [
+        168,
+        0.3684208393096924
+    ],
+    "visitall_ipcc_test_medium/pfile_x-10_y-19_r-50_s-296726.pddl": [
+        186,
+        0.3911154270172119
+    ],
+    "visitall_ipcc_test_medium/pfile_x-10_y-20_r-50_s-583121.pddl": [
+        199,
+        0.39462947845458984
+    ],
+    "visitall_ipcc_test_medium/pfile_x-11_y-14_r-100_s-0.pddl": [
+        209,
+        0.4060530662536621
+    ],
+    "visitall_ipcc_test_medium/pfile_x-11_y-15_r-50_s-178072.pddl": [
+        139,
+        0.3617405891418457
+    ],
+    "visitall_ipcc_test_medium/pfile_x-11_y-15_r-50_s-425464.pddl": [
+        143,
+        0.3578627109527588
+    ],
+    "visitall_ipcc_test_medium/pfile_x-11_y-17_r-100_s-0.pddl": [
+        242,
+        0.4543771743774414
+    ],
+    "visitall_ipcc_test_medium/pfile_x-11_y-18_r-50_s-100913.pddl": [
+        188,
+        0.3918766975402832
+    ],
+    "visitall_ipcc_test_medium/pfile_x-11_y-20_r-100_s-0.pddl": [
+        283,
+        0.4983398914337158
+    ],
+    "visitall_ipcc_test_medium/pfile_x-12_y-13_r-50_s-142598.pddl": [
+        180,
+        0.3679478168487549
+    ],
+    "visitall_ipcc_test_medium/pfile_x-12_y-14_r-50_s-400338.pddl": [
+        161,
+        0.3903660774230957
+    ],
+    "visitall_ipcc_test_medium/pfile_x-12_y-14_r-50_s-462975.pddl": [
+        148,
+        0.3695392608642578
+    ],
+    "visitall_ipcc_test_medium/pfile_x-12_y-16_r-50_s-386112.pddl": [
+        191,
+        0.3910090923309326
+    ],
+    "visitall_ipcc_test_medium/pfile_x-12_y-16_r-50_s-723459.pddl": [
+        191,
+        0.3907308578491211
+    ],
+    "visitall_ipcc_test_medium/pfile_x-12_y-17_r-50_s-736119.pddl": [
+        181,
+        0.3939211368560791
+    ],
+    "visitall_ipcc_test_medium/pfile_x-12_y-18_r-50_s-517577.pddl": [
+        234,
+        0.4258229732513428
+    ],
+    "visitall_ipcc_test_medium/pfile_x-13_y-12_r-50_s-373897.pddl": [
+        139,
+        0.3678855895996094
+    ],
+    "visitall_ipcc_test_medium/pfile_x-13_y-13_r-50_s-184083.pddl": [
+        153,
+        0.3719296455383301
+    ],
+    "visitall_ipcc_test_medium/pfile_x-13_y-13_r-50_s-416064.pddl": [
+        155,
+        0.37848472595214844
+    ],
+    "visitall_ipcc_test_medium/pfile_x-13_y-14_r-50_s-53384.pddl": [
+        164,
+        0.3835790157318115
+    ],
+    "visitall_ipcc_test_medium/pfile_x-13_y-14_r-50_s-832609.pddl": [
+        165,
+        0.37905335426330566
+    ],
+    "visitall_ipcc_test_medium/pfile_x-13_y-15_r-50_s-470128.pddl": [
+        188,
+        0.38911938667297363
+    ],
+    "visitall_ipcc_test_medium/pfile_x-13_y-15_r-50_s-972316.pddl": [
+        196,
+        0.39937734603881836
+    ],
+    "visitall_ipcc_test_medium/pfile_x-13_y-16_r-50_s-135865.pddl": [
+        211,
+        0.40264391899108887
+    ],
+    "visitall_ipcc_test_medium/pfile_x-13_y-17_r-50_s-532813.pddl": [
+        183,
+        0.41137099266052246
+    ],
+    "visitall_ipcc_test_medium/pfile_x-14_y-11_r-100_s-0.pddl": [
+        218,
+        0.4100944995880127
+    ],
+    "visitall_ipcc_test_medium/pfile_x-14_y-14_r-100_s-0.pddl": [
+        250,
+        0.4604039192199707
+    ],
+    "visitall_ipcc_test_medium/pfile_x-14_y-15_r-50_s-636874.pddl": [
+        191,
+        0.40113401412963867
+    ],
+    "visitall_ipcc_test_medium/pfile_x-15_y-10_r-50_s-11834.pddl": [
+        126,
+        0.3500785827636719
+    ],
+    "visitall_ipcc_test_medium/pfile_x-15_y-12_r-50_s-21576.pddl": [
+        169,
+        0.38066697120666504
+    ],
+    "visitall_ipcc_test_medium/pfile_x-15_y-15_r-50_s-688526.pddl": [
+        201,
+        0.45288586616516113
+    ],
+    "visitall_ipcc_test_medium/pfile_x-16_y-11_r-50_s-35428.pddl": [
+        178,
+        0.4019954204559326
+    ],
+    "visitall_ipcc_test_medium/pfile_x-16_y-11_r-50_s-465575.pddl": [
+        180,
+        0.37517881393432617
+    ],
+    "visitall_ipcc_test_medium/pfile_x-16_y-14_r-50_s-216680.pddl": [
+        215,
+        0.4558601379394531
+    ],
+    "visitall_ipcc_test_medium/pfile_x-17_y-10_r-50_s-501413.pddl": [
+        174,
+        0.3925056457519531
+    ],
+    "visitall_ipcc_test_medium/pfile_x-17_y-11_r-100_s-0.pddl": [
+        243,
+        0.485088586807251
+    ],
+    "visitall_ipcc_test_medium/pfile_x-17_y-9_r-50_s-758584.pddl": [
+        160,
+        0.44858503341674805
+    ],
+    "visitall_ipcc_test_medium/pfile_x-17_y-9_r-50_s-931770.pddl": [
+        118,
+        0.46211791038513184
+    ],
+    "visitall_ipcc_test_medium/pfile_x-18_y-10_r-50_s-46607.pddl": [
+        159,
+        0.37136316299438477
+    ],
+    "visitall_ipcc_test_medium/pfile_x-18_y-9_r-50_s-87837.pddl": [
+        135,
+        0.35888099670410156
+    ],
+    "visitall_ipcc_test_medium/pfile_x-19_y-10_r-50_s-229098.pddl": [
+        182,
+        0.38710570335388184
+    ],
+    "visitall_ipcc_test_medium/pfile_x-19_y-11_r-50_s-491111.pddl": [
+        203,
+        0.4028146266937256
+    ],
+    "visitall_ipcc_test_medium/pfile_x-19_y-8_r-50_s-707562.pddl": [
+        139,
+        0.3574950695037842
+    ],
+    "visitall_ipcc_test_medium/pfile_x-19_y-8_r-50_s-946510.pddl": [
+        128,
+        0.355593204498291
+    ],
+    "visitall_ipcc_test_medium/pfile_x-19_y-9_r-50_s-365720.pddl": [
+        166,
+        0.3691682815551758
+    ],
+    "visitall_ipcc_test_medium/pfile_x-20_y-8_r-100_s-0.pddl": [
+        214,
+        0.41320157051086426
+    ],
+    "visitall_ipcc_test_medium/pfile_x-8_y-20_r-100_s-0.pddl": [
+        203,
+        0.4350855350494385
+    ],
+    "visitall_ipcc_test_medium/pfile_x-9_y-18_r-50_s-146904.pddl": [
+        162,
+        0.3765747547149658
+    ],
+    "visitall_ipcc_test_medium/pfile_x-9_y-19_r-50_s-301610.pddl": [
+        158,
+        0.37168335914611816
+    ],
+    "visitall_ipcc_test_hard/pfile_x-12_y-19_r-50_s-202343.pddl": [
+        253,
+        0.6554183959960938
+    ],
+    "visitall_ipcc_test_hard/pfile_x-12_y-19_r-50_s-31382.pddl": [
+        205,
+        0.4192800521850586
+    ],
+    "visitall_ipcc_test_hard/pfile_x-12_y-20_r-50_s-132119.pddl": [
+        227,
+        0.4356708526611328
+    ],
+    "visitall_ipcc_test_hard/pfile_x-12_y-20_r-50_s-657235.pddl": [
+        253,
+        0.4369335174560547
+    ],
+    "visitall_ipcc_test_hard/pfile_x-13_y-18_r-50_s-254483.pddl": [
+        206,
+        0.42203307151794434
+    ],
+    "visitall_ipcc_test_hard/pfile_x-13_y-18_r-50_s-528195.pddl": [
+        204,
+        0.42716407775878906
+    ],
+    "visitall_ipcc_test_hard/pfile_x-14_y-17_r-100_s-0.pddl": [
+        320,
+        0.5405919551849365
+    ],
+    "visitall_ipcc_test_hard/pfile_x-14_y-18_r-50_s-51668.pddl": [
+        272,
+        0.4585411548614502
+    ],
+    "visitall_ipcc_test_hard/pfile_x-14_y-20_r-100_s-0.pddl": [
+        382,
+        0.6198132038116455
+    ],
+    "visitall_ipcc_test_hard/pfile_x-15_y-18_r-50_s-432323.pddl": [
+        297,
+        0.48670053482055664
+    ],
+    "visitall_ipcc_test_hard/pfile_x-15_y-18_r-50_s-695276.pddl": [
+        240,
+        0.46976757049560547
+    ],
+    "visitall_ipcc_test_hard/pfile_x-15_y-19_r-50_s-430560.pddl": [
+        295,
+        0.4972968101501465
+    ],
+    "visitall_ipcc_test_hard/pfile_x-15_y-20_r-50_s-596341.pddl": [
+        320,
+        0.5003678798675537
+    ],
+    "visitall_ipcc_test_hard/pfile_x-15_y-20_r-50_s-780404.pddl": [
+        295,
+        0.5066189765930176
+    ],
+    "visitall_ipcc_test_hard/pfile_x-16_y-16_r-50_s-181736.pddl": [
+        229,
+        0.446643590927124
+    ],
+    "visitall_ipcc_test_hard/pfile_x-16_y-16_r-50_s-242101.pddl": [
+        285,
+        0.46086835861206055
+    ],
+    "visitall_ipcc_test_hard/pfile_x-16_y-17_r-50_s-563566.pddl": [
+        279,
+        0.48160696029663086
+    ],
+    "visitall_ipcc_test_hard/pfile_x-16_y-17_r-50_s-638194.pddl": [
+        278,
+        0.46878886222839355
+    ],
+    "visitall_ipcc_test_hard/pfile_x-16_y-18_r-50_s-230095.pddl": [
+        265,
+        0.4817464351654053
+    ],
+    "visitall_ipcc_test_hard/pfile_x-16_y-18_r-50_s-6047.pddl": [
+        261,
+        0.4794602394104004
+    ],
+    "visitall_ipcc_test_hard/pfile_x-16_y-20_r-50_s-801163.pddl": [
+        293,
+        0.5216901302337646
+    ],
+    "visitall_ipcc_test_hard/pfile_x-17_y-14_r-100_s-0.pddl": [
+        316,
+        0.5349678993225098
+    ],
+    "visitall_ipcc_test_hard/pfile_x-17_y-15_r-50_s-21528.pddl": [
+        265,
+        0.4575023651123047
+    ],
+    "visitall_ipcc_test_hard/pfile_x-17_y-15_r-50_s-619267.pddl": [
+        255,
+        0.4548523426055908
+    ],
+    "visitall_ipcc_test_hard/pfile_x-17_y-17_r-100_s-0.pddl": [
+        386,
+        0.6207423210144043
+    ],
+    "visitall_ipcc_test_hard/pfile_x-17_y-17_r-50_s-215570.pddl": [
+        263,
+        0.47002172470092773
+    ],
+    "visitall_ipcc_test_hard/pfile_x-17_y-18_r-50_s-422609.pddl": [
+        284,
+        0.4957585334777832
+    ],
+    "visitall_ipcc_test_hard/pfile_x-17_y-19_r-50_s-872742.pddl": [
+        284,
+        0.5100679397583008
+    ],
+    "visitall_ipcc_test_hard/pfile_x-17_y-20_r-100_s-0.pddl": [
+        457,
+        0.756317138671875
+    ],
+    "visitall_ipcc_test_hard/pfile_x-18_y-14_r-50_s-131196.pddl": [
+        225,
+        0.43772411346435547
+    ],
+    "visitall_ipcc_test_hard/pfile_x-18_y-17_r-50_s-404361.pddl": [
+        276,
+        0.5009715557098389
+    ],
+    "visitall_ipcc_test_hard/pfile_x-18_y-18_r-50_s-2544.pddl": [
+        285,
+        0.5159585475921631
+    ],
+    "visitall_ipcc_test_hard/pfile_x-18_y-18_r-50_s-557959.pddl": [
+        280,
+        0.5152261257171631
+    ],
+    "visitall_ipcc_test_hard/pfile_x-18_y-19_r-50_s-131796.pddl": [
+        337,
+        0.5571234226226807
+    ],
+    "visitall_ipcc_test_hard/pfile_x-18_y-20_r-50_s-572213.pddl": [
+        337,
+        0.5714402198791504
+    ],
+    "visitall_ipcc_test_hard/pfile_x-19_y-13_r-50_s-136441.pddl": [
+        239,
+        0.44883036613464355
+    ],
+    "visitall_ipcc_test_hard/pfile_x-19_y-13_r-50_s-1425.pddl": [
+        243,
+        0.45434999465942383
+    ],
+    "visitall_ipcc_test_hard/pfile_x-19_y-14_r-50_s-268853.pddl": [
+        265,
+        0.47342586517333984
+    ],
+    "visitall_ipcc_test_hard/pfile_x-19_y-14_r-50_s-544877.pddl": [
+        267,
+        0.4596741199493408
+    ],
+    "visitall_ipcc_test_hard/pfile_x-19_y-15_r-50_s-300633.pddl": [
+        284,
+        0.4952871799468994
+    ],
+    "visitall_ipcc_test_hard/pfile_x-19_y-16_r-50_s-289752.pddl": [
+        287,
+        0.5051193237304688
+    ],
+    "visitall_ipcc_test_hard/pfile_x-19_y-16_r-50_s-697924.pddl": [
+        270,
+        0.49518656730651855
+    ],
+    "visitall_ipcc_test_hard/pfile_x-19_y-17_r-50_s-413413.pddl": [
+        296,
+        0.5222795009613037
+    ],
+    "visitall_ipcc_test_hard/pfile_x-19_y-19_r-50_s-156900.pddl": [
+        321,
+        0.5478594303131104
+    ],
+    "visitall_ipcc_test_hard/pfile_x-19_y-20_r-50_s-684444.pddl": [
+        349,
+        0.5859284400939941
+    ],
+    "visitall_ipcc_test_hard/pfile_x-20_y-13_r-50_s-247592.pddl": [
+        257,
+        0.45435404777526855
+    ],
+    "visitall_ipcc_test_hard/pfile_x-20_y-13_r-50_s-340105.pddl": [
+        283,
+        0.4690573215484619
+    ],
+    "visitall_ipcc_test_hard/pfile_x-20_y-14_r-100_s-0.pddl": [
+        366,
+        0.6145853996276855
+    ],
+    "visitall_ipcc_test_hard/pfile_x-20_y-16_r-50_s-287901.pddl": [
+        317,
+        0.5105633735656738
+    ],
+    "visitall_ipcc_test_hard/pfile_x-20_y-20_r-100_s-0.pddl": [
+        524,
+        0.9034907817840576
+    ],
+    "visitall_ipcc_val_id/pfile_x-10_y-3_r-50_s-270680.pddl": [
+        22,
+        0.38167595863342285
+    ],
+    "visitall_ipcc_val_id/pfile_x-10_y-3_r-50_s-529305.pddl": [
+        30,
+        0.25913190841674805
+    ],
+    "visitall_ipcc_val_id/pfile_x-11_y-3_r-50_s-39619.pddl": [
+        28,
+        0.3929164409637451
+    ],
+    "visitall_ipcc_val_id/pfile_x-11_y-3_r-50_s-824433.pddl": [
+        21,
+        0.28453564643859863
+    ],
+    "visitall_ipcc_val_id/pfile_x-11_y-4_r-50_s-119286.pddl": [
+        30,
+        0.27744436264038086
+    ],
+    "visitall_ipcc_val_id/pfile_x-12_y-3_r-50_s-331469.pddl": [
+        28,
+        0.27585840225219727
+    ],
+    "visitall_ipcc_val_id/pfile_x-12_y-3_r-50_s-612791.pddl": [
+        30,
+        0.2887847423553467
+    ],
+    "visitall_ipcc_val_id/pfile_x-13_y-3_r-50_s-305086.pddl": [
+        34,
+        0.27623653411865234
+    ],
+    "visitall_ipcc_val_id/pfile_x-13_y-3_r-50_s-385362.pddl": [
+        33,
+        0.27788734436035156
+    ],
+    "visitall_ipcc_val_id/pfile_x-14_y-3_r-50_s-33498.pddl": [
+        33,
+        0.2883331775665283
+    ],
+    "visitall_ipcc_val_id/pfile_x-15_y-3_r-50_s-348621.pddl": [
+        43,
+        0.28061819076538086
+    ],
+    "visitall_ipcc_val_id/pfile_x-15_y-3_r-50_s-486490.pddl": [
+        43,
+        0.28440427780151367
+    ],
+    "visitall_ipcc_val_id/pfile_x-16_y-3_r-50_s-698912.pddl": [
+        51,
+        0.2882113456726074
+    ],
+    "visitall_ipcc_val_id/pfile_x-16_y-3_r-50_s-865008.pddl": [
+        47,
+        0.2890198230743408
+    ],
+    "visitall_ipcc_val_id/pfile_x-3_y-14_r-50_s-376243.pddl": [
+        38,
+        0.2860734462738037
+    ],
+    "visitall_ipcc_val_id/pfile_x-3_y-3_r-50_s-242012.pddl": [
+        4,
+        0.2636890411376953
+    ],
+    "visitall_ipcc_val_id/pfile_x-3_y-3_r-50_s-622580.pddl": [
+        6,
+        0.2702200412750244
+    ],
+    "visitall_ipcc_val_id/pfile_x-3_y-3_r-50_s-948448.pddl": [
+        6,
+        0.26475954055786133
+    ],
+    "visitall_ipcc_val_id/pfile_x-3_y-4_r-50_s-353811.pddl": [
+        10,
+        0.26515626907348633
+    ],
+    "visitall_ipcc_val_id/pfile_x-3_y-4_r-50_s-539417.pddl": [
+        10,
+        0.26885390281677246
+    ],
+    "visitall_ipcc_val_id/pfile_x-3_y-4_r-50_s-821332.pddl": [
+        10,
+        0.27032899856567383
+    ],
+    "visitall_ipcc_val_id/pfile_x-3_y-5_r-50_s-134174.pddl": [
+        13,
+        0.2702906131744385
+    ],
+    "visitall_ipcc_val_id/pfile_x-3_y-5_r-50_s-431202.pddl": [
+        17,
+        0.27293848991394043
+    ],
+    "visitall_ipcc_val_id/pfile_x-3_y-5_r-50_s-460094.pddl": [
+        15,
+        0.27480244636535645
+    ],
+    "visitall_ipcc_val_id/pfile_x-3_y-6_r-50_s-537318.pddl": [
+        12,
+        0.26952242851257324
+    ],
+    "visitall_ipcc_val_id/pfile_x-3_y-7_r-50_s-247960.pddl": [
+        17,
+        0.2728750705718994
+    ],
+    "visitall_ipcc_val_id/pfile_x-3_y-7_r-50_s-469911.pddl": [
+        16,
+        0.2722179889678955
+    ],
+    "visitall_ipcc_val_id/pfile_x-3_y-8_r-50_s-10727.pddl": [
+        18,
+        0.2682485580444336
+    ],
+    "visitall_ipcc_val_id/pfile_x-3_y-8_r-50_s-363408.pddl": [
+        19,
+        0.27364206314086914
+    ],
+    "visitall_ipcc_val_id/pfile_x-3_y-9_r-50_s-484687.pddl": [
+        25,
+        0.28188252449035645
+    ],
+    "visitall_ipcc_val_id/pfile_x-3_y-9_r-50_s-664829.pddl": [
+        21,
+        0.2707517147064209
+    ],
+    "visitall_ipcc_val_id/pfile_x-4_y-11_r-50_s-389307.pddl": [
+        45,
+        0.28598594665527344
+    ],
+    "visitall_ipcc_val_id/pfile_x-4_y-4_r-50_s-223947.pddl": [
+        11,
+        0.2715933322906494
+    ],
+    "visitall_ipcc_val_id/pfile_x-4_y-4_r-50_s-649222.pddl": [
+        12,
+        0.2645120620727539
+    ],
+    "visitall_ipcc_val_id/pfile_x-4_y-4_r-50_s-724167.pddl": [
+        11,
+        0.27171778678894043
+    ],
+    "visitall_ipcc_val_id/pfile_x-4_y-5_r-50_s-876982.pddl": [
+        18,
+        0.27851152420043945
+    ],
+    "visitall_ipcc_val_id/pfile_x-4_y-5_r-50_s-890037.pddl": [
+        14,
+        0.2668333053588867
+    ],
+    "visitall_ipcc_val_id/pfile_x-4_y-7_r-50_s-19781.pddl": [
+        27,
+        0.2764737606048584
+    ],
+    "visitall_ipcc_val_id/pfile_x-4_y-7_r-50_s-286999.pddl": [
+        23,
+        0.27883315086364746
+    ],
+    "visitall_ipcc_val_id/pfile_x-4_y-8_r-50_s-354492.pddl": [
+        23,
+        0.27382898330688477
+    ],
+    "visitall_ipcc_val_id/pfile_x-4_y-8_r-50_s-418302.pddl": [
+        29,
+        0.2799844741821289
+    ],
+    "visitall_ipcc_val_id/pfile_x-5_y-5_r-50_s-340215.pddl": [
+        19,
+        0.278106689453125
+    ],
+    "visitall_ipcc_val_id/pfile_x-5_y-5_r-50_s-392203.pddl": [
+        24,
+        0.2725989818572998
+    ],
+    "visitall_ipcc_val_id/pfile_x-5_y-8_r-50_s-874706.pddl": [
+        39,
+        0.28971290588378906
+    ],
+    "visitall_ipcc_val_id/pfile_x-6_y-3_r-50_s-357045.pddl": [
+        8,
+        0.27615880966186523
+    ],
+    "visitall_ipcc_val_id/pfile_x-7_y-5_r-50_s-442549.pddl": [
+        25,
+        0.2764902114868164
+    ],
+    "visitall_ipcc_val_id/pfile_x-7_y-5_r-50_s-450425.pddl": [
+        24,
+        0.279618501663208
+    ],
+    "visitall_ipcc_val_id/pfile_x-7_y-7_r-50_s-1730.pddl": [
+        41,
+        0.2851221561431885
+    ],
+    "visitall_ipcc_val_id/pfile_x-7_y-7_r-50_s-374613.pddl": [
+        34,
+        0.2783203125
+    ],
+    "visitall_ipcc_val_id/pfile_x-8_y-5_r-50_s-212896.pddl": [
+        29,
+        0.2829270362854004
     ]
 }

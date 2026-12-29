@@ -1,0 +1,6 @@
+description: plan/cache fill for transport_ipc23 (no training)
+base: _protocol.yaml
+expid: p3_collect_transport
+domains: transport_ipc23
+featurization: per_domain
+test_domains: transport_ipc23@val_ood

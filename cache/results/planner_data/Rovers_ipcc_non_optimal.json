@@ -1414,5 +1414,2253 @@
     "rovers_ipcc_test/pfile_r-7_w-70_c-3_o-5.pddl": [
         16,
         0.7127923965454102
+    ],
+    "rovers_ipcc/pfile_r-2_w-10_c-1_o-3.pddl": [
+        5,
+        0.6854097843170166
+    ],
+    "rovers_ipcc/pfile_r-2_w-10_c-1_o-5.pddl": [
+        7,
+        0.30774688720703125
+    ],
+    "rovers_ipcc/pfile_r-2_w-10_c-1_o-7.pddl": [
+        7,
+        0.315657377243042
+    ],
+    "rovers_ipcc/pfile_r-2_w-10_c-2_o-3.pddl": [
+        8,
+        0.3116278648376465
+    ],
+    "rovers_ipcc/pfile_r-2_w-10_c-2_o-5.pddl": [
+        9,
+        0.3121311664581299
+    ],
+    "rovers_ipcc/pfile_r-2_w-10_c-2_o-7.pddl": [
+        7,
+        0.3257875442504883
+    ],
+    "rovers_ipcc/pfile_r-2_w-10_c-3_o-3.pddl": [
+        7,
+        0.310636043548584
+    ],
+    "rovers_ipcc/pfile_r-2_w-10_c-3_o-5.pddl": [
+        8,
+        0.3399806022644043
+    ],
+    "rovers_ipcc/pfile_r-2_w-10_c-3_o-7.pddl": [
+        8,
+        0.31421756744384766
+    ],
+    "rovers_ipcc/pfile_r-2_w-10_c-4_o-3.pddl": [
+        7,
+        0.31002283096313477
+    ],
+    "rovers_ipcc/pfile_r-2_w-10_c-4_o-5.pddl": [
+        8,
+        0.3439335823059082
+    ],
+    "rovers_ipcc/pfile_r-2_w-10_c-4_o-7.pddl": [
+        7,
+        0.32376742362976074
+    ],
+    "rovers_ipcc/pfile_r-2_w-11_c-1_o-3.pddl": [
+        8,
+        0.31172609329223633
+    ],
+    "rovers_ipcc/pfile_r-2_w-11_c-1_o-5.pddl": [
+        9,
+        0.31017136573791504
+    ],
+    "rovers_ipcc/pfile_r-2_w-11_c-1_o-7.pddl": [
+        12,
+        0.31325244903564453
+    ],
+    "rovers_ipcc/pfile_r-2_w-11_c-2_o-3.pddl": [
+        7,
+        0.3089728355407715
+    ],
+    "rovers_ipcc/pfile_r-2_w-11_c-2_o-5.pddl": [
+        10,
+        0.31168198585510254
+    ],
+    "rovers_ipcc/pfile_r-2_w-11_c-2_o-7.pddl": [
+        8,
+        0.3161747455596924
+    ],
+    "rovers_ipcc/pfile_r-2_w-11_c-3_o-3.pddl": [
+        11,
+        0.31351733207702637
+    ],
+    "rovers_ipcc/pfile_r-2_w-11_c-3_o-5.pddl": [
+        7,
+        0.3435173034667969
+    ],
+    "rovers_ipcc/pfile_r-2_w-11_c-3_o-7.pddl": [
+        7,
+        0.46623826026916504
+    ],
+    "rovers_ipcc/pfile_r-2_w-11_c-4_o-3.pddl": [
+        9,
+        0.30718564987182617
+    ],
+    "rovers_ipcc/pfile_r-2_w-11_c-4_o-5.pddl": [
+        10,
+        0.3015096187591553
+    ],
+    "rovers_ipcc/pfile_r-2_w-11_c-4_o-7.pddl": [
+        7,
+        0.3102293014526367
+    ],
+    "rovers_ipcc/pfile_r-2_w-12_c-1_o-3.pddl": [
+        9,
+        0.31026148796081543
+    ],
+    "rovers_ipcc/pfile_r-2_w-12_c-1_o-5.pddl": [
+        5,
+        0.30338454246520996
+    ],
+    "rovers_ipcc/pfile_r-2_w-12_c-1_o-7.pddl": [
+        7,
+        0.30254507064819336
+    ],
+    "rovers_ipcc/pfile_r-2_w-12_c-2_o-3.pddl": [
+        7,
+        0.30205655097961426
+    ],
+    "rovers_ipcc/pfile_r-2_w-12_c-2_o-5.pddl": [
+        9,
+        0.30941200256347656
+    ],
+    "rovers_ipcc/pfile_r-2_w-12_c-2_o-7.pddl": [
+        7,
+        0.3211045265197754
+    ],
+    "rovers_ipcc/pfile_r-2_w-12_c-3_o-3.pddl": [
+        9,
+        0.30733656883239746
+    ],
+    "rovers_ipcc/pfile_r-2_w-12_c-3_o-5.pddl": [
+        7,
+        0.31928038597106934
+    ],
+    "rovers_ipcc/pfile_r-2_w-12_c-3_o-7.pddl": [
+        6,
+        0.3169984817504883
+    ],
+    "rovers_ipcc/pfile_r-2_w-12_c-4_o-3.pddl": [
+        6,
+        0.30951833724975586
+    ],
+    "rovers_ipcc/pfile_r-2_w-12_c-4_o-5.pddl": [
+        6,
+        0.3179309368133545
+    ],
+    "rovers_ipcc/pfile_r-2_w-12_c-4_o-7.pddl": [
+        7,
+        0.31928420066833496
+    ],
+    "rovers_ipcc/pfile_r-2_w-3_c-1_o-3.pddl": [
+        12,
+        0.2874166965484619
+    ],
+    "rovers_ipcc/pfile_r-2_w-3_c-1_o-5.pddl": [
+        12,
+        0.28354573249816895
+    ],
+    "rovers_ipcc/pfile_r-2_w-3_c-1_o-7.pddl": [
+        12,
+        0.28188395500183105
+    ],
+    "rovers_ipcc/pfile_r-2_w-3_c-2_o-3.pddl": [
+        12,
+        0.301149845123291
+    ],
+    "rovers_ipcc/pfile_r-2_w-3_c-2_o-5.pddl": [
+        10,
+        0.286144495010376
+    ],
+    "rovers_ipcc/pfile_r-2_w-3_c-2_o-7.pddl": [
+        10,
+        0.2855360507965088
+    ],
+    "rovers_ipcc/pfile_r-2_w-3_c-3_o-3.pddl": [
+        10,
+        0.28801608085632324
+    ],
+    "rovers_ipcc/pfile_r-2_w-3_c-3_o-5.pddl": [
+        14,
+        0.29071855545043945
+    ],
+    "rovers_ipcc/pfile_r-2_w-3_c-3_o-7.pddl": [
+        9,
+        0.28660130500793457
+    ],
+    "rovers_ipcc/pfile_r-2_w-3_c-4_o-3.pddl": [
+        12,
+        0.2858603000640869
+    ],
+    "rovers_ipcc/pfile_r-2_w-3_c-4_o-5.pddl": [
+        10,
+        0.28678202629089355
+    ],
+    "rovers_ipcc/pfile_r-2_w-3_c-4_o-7.pddl": [
+        10,
+        0.2911713123321533
+    ],
+    "rovers_ipcc/pfile_r-2_w-4_c-1_o-3.pddl": [
+        3,
+        0.2820594310760498
+    ],
+    "rovers_ipcc/pfile_r-2_w-4_c-1_o-5.pddl": [
+        8,
+        0.2852354049682617
+    ],
+    "rovers_ipcc/pfile_r-2_w-4_c-1_o-7.pddl": [
+        5,
+        0.2840132713317871
+    ],
+    "rovers_ipcc/pfile_r-2_w-4_c-2_o-3.pddl": [
+        6,
+        0.27967023849487305
+    ],
+    "rovers_ipcc/pfile_r-2_w-4_c-2_o-5.pddl": [
+        5,
+        0.28546643257141113
+    ],
+    "rovers_ipcc/pfile_r-2_w-4_c-2_o-7.pddl": [
+        3,
+        0.29302072525024414
+    ],
+    "rovers_ipcc/pfile_r-2_w-4_c-3_o-3.pddl": [
+        8,
+        0.28890156745910645
+    ],
+    "rovers_ipcc/pfile_r-2_w-4_c-3_o-5.pddl": [
+        8,
+        0.2881472110748291
+    ],
+    "rovers_ipcc/pfile_r-2_w-4_c-3_o-7.pddl": [
+        4,
+        0.2888345718383789
+    ],
+    "rovers_ipcc/pfile_r-2_w-4_c-4_o-3.pddl": [
+        5,
+        0.2917659282684326
+    ],
+    "rovers_ipcc/pfile_r-2_w-4_c-4_o-5.pddl": [
+        10,
+        0.29279446601867676
+    ],
+    "rovers_ipcc/pfile_r-2_w-4_c-4_o-7.pddl": [
+        8,
+        0.29292917251586914
+    ],
+    "rovers_ipcc/pfile_r-2_w-5_c-1_o-3.pddl": [
+        10,
+        0.2909424304962158
+    ],
+    "rovers_ipcc/pfile_r-2_w-5_c-1_o-5.pddl": [
+        9,
+        0.31948328018188477
+    ],
+    "rovers_ipcc/pfile_r-2_w-5_c-1_o-7.pddl": [
+        9,
+        0.3153088092803955
+    ],
+    "rovers_ipcc/pfile_r-2_w-5_c-2_o-3.pddl": [
+        11,
+        0.3628377914428711
+    ],
+    "rovers_ipcc/pfile_r-2_w-5_c-2_o-5.pddl": [
+        10,
+        0.3741278648376465
+    ],
+    "rovers_ipcc/pfile_r-2_w-5_c-2_o-7.pddl": [
+        10,
+        0.32057762145996094
+    ],
+    "rovers_ipcc/pfile_r-2_w-5_c-3_o-3.pddl": [
+        8,
+        0.29776716232299805
+    ],
+    "rovers_ipcc/pfile_r-2_w-5_c-3_o-5.pddl": [
+        9,
+        0.295149564743042
+    ],
+    "rovers_ipcc/pfile_r-2_w-5_c-3_o-7.pddl": [
+        8,
+        0.3539614677429199
+    ],
+    "rovers_ipcc/pfile_r-2_w-5_c-4_o-3.pddl": [
+        12,
+        0.29401636123657227
+    ],
+    "rovers_ipcc/pfile_r-2_w-5_c-4_o-5.pddl": [
+        10,
+        0.2914130687713623
+    ],
+    "rovers_ipcc/pfile_r-2_w-5_c-4_o-7.pddl": [
+        9,
+        0.2953519821166992
+    ],
+    "rovers_ipcc/pfile_r-2_w-6_c-1_o-3.pddl": [
+        10,
+        0.28518199920654297
+    ],
+    "rovers_ipcc/pfile_r-2_w-6_c-1_o-5.pddl": [
+        10,
+        0.28709959983825684
+    ],
+    "rovers_ipcc/pfile_r-2_w-6_c-1_o-7.pddl": [
+        9,
+        0.29959607124328613
+    ],
+    "rovers_ipcc/pfile_r-2_w-6_c-2_o-3.pddl": [
+        9,
+        0.294996976852417
+    ],
+    "rovers_ipcc/pfile_r-2_w-6_c-2_o-5.pddl": [
+        10,
+        0.2973165512084961
+    ],
+    "rovers_ipcc/pfile_r-2_w-6_c-2_o-7.pddl": [
+        8,
+        0.2968099117279053
+    ],
+    "rovers_ipcc/pfile_r-2_w-6_c-3_o-3.pddl": [
+        10,
+        0.29400110244750977
+    ],
+    "rovers_ipcc/pfile_r-2_w-6_c-3_o-5.pddl": [
+        10,
+        0.28984498977661133
+    ],
+    "rovers_ipcc/pfile_r-2_w-6_c-3_o-7.pddl": [
+        10,
+        0.30337953567504883
+    ],
+    "rovers_ipcc/pfile_r-2_w-6_c-4_o-3.pddl": [
+        9,
+        0.29308247566223145
+    ],
+    "rovers_ipcc/pfile_r-2_w-6_c-4_o-5.pddl": [
+        9,
+        0.3046607971191406
+    ],
+    "rovers_ipcc/pfile_r-2_w-6_c-4_o-7.pddl": [
+        10,
+        0.3003413677215576
+    ],
+    "rovers_ipcc/pfile_r-2_w-7_c-1_o-3.pddl": [
+        5,
+        0.2911717891693115
+    ],
+    "rovers_ipcc/pfile_r-2_w-7_c-1_o-5.pddl": [
+        7,
+        0.29738521575927734
+    ],
+    "rovers_ipcc/pfile_r-2_w-7_c-1_o-7.pddl": [
+        6,
+        0.3018980026245117
+    ],
+    "rovers_ipcc/pfile_r-2_w-7_c-2_o-3.pddl": [
+        6,
+        0.3008542060852051
+    ],
+    "rovers_ipcc/pfile_r-2_w-7_c-2_o-5.pddl": [
+        6,
+        0.2963738441467285
+    ],
+    "rovers_ipcc/pfile_r-2_w-7_c-2_o-7.pddl": [
+        7,
+        0.30571866035461426
+    ],
+    "rovers_ipcc/pfile_r-2_w-7_c-3_o-3.pddl": [
+        8,
+        0.30907297134399414
+    ],
+    "rovers_ipcc/pfile_r-2_w-7_c-3_o-5.pddl": [
+        7,
+        0.3095850944519043
+    ],
+    "rovers_ipcc/pfile_r-2_w-7_c-3_o-7.pddl": [
+        9,
+        0.316692590713501
+    ],
+    "rovers_ipcc/pfile_r-2_w-7_c-4_o-3.pddl": [
+        7,
+        0.3689258098602295
+    ],
+    "rovers_ipcc/pfile_r-2_w-7_c-4_o-5.pddl": [
+        7,
+        0.34529662132263184
+    ],
+    "rovers_ipcc/pfile_r-2_w-7_c-4_o-7.pddl": [
+        8,
+        0.4976818561553955
+    ],
+    "rovers_ipcc/pfile_r-2_w-8_c-1_o-3.pddl": [
+        9,
+        0.32435083389282227
+    ],
+    "rovers_ipcc/pfile_r-2_w-8_c-1_o-5.pddl": [
+        9,
+        0.2929844856262207
+    ],
+    "rovers_ipcc/pfile_r-2_w-8_c-1_o-7.pddl": [
+        12,
+        0.29349684715270996
+    ],
+    "rovers_ipcc/pfile_r-2_w-8_c-2_o-3.pddl": [
+        9,
+        0.2959413528442383
+    ],
+    "rovers_ipcc/pfile_r-2_w-8_c-2_o-5.pddl": [
+        8,
+        0.2981448173522949
+    ],
+    "rovers_ipcc/pfile_r-2_w-8_c-2_o-7.pddl": [
+        10,
+        0.31838274002075195
+    ],
+    "rovers_ipcc/pfile_r-2_w-8_c-3_o-3.pddl": [
+        12,
+        0.30030131340026855
+    ],
+    "rovers_ipcc/pfile_r-2_w-8_c-3_o-5.pddl": [
+        10,
+        0.30495572090148926
+    ],
+    "rovers_ipcc/pfile_r-2_w-8_c-3_o-7.pddl": [
+        12,
+        0.3105483055114746
+    ],
+    "rovers_ipcc/pfile_r-2_w-8_c-4_o-3.pddl": [
+        10,
+        0.31717801094055176
+    ],
+    "rovers_ipcc/pfile_r-2_w-8_c-4_o-5.pddl": [
+        10,
+        0.3173503875732422
+    ],
+    "rovers_ipcc/pfile_r-2_w-8_c-4_o-7.pddl": [
+        9,
+        0.3174264430999756
+    ],
+    "rovers_ipcc/pfile_r-2_w-9_c-1_o-3.pddl": [
+        13,
+        0.3007237911224365
+    ],
+    "rovers_ipcc/pfile_r-2_w-9_c-1_o-5.pddl": [
+        13,
+        0.3095207214355469
+    ],
+    "rovers_ipcc/pfile_r-2_w-9_c-1_o-7.pddl": [
+        13,
+        0.38834071159362793
+    ],
+    "rovers_ipcc/pfile_r-2_w-9_c-2_o-3.pddl": [
+        11,
+        0.31476593017578125
+    ],
+    "rovers_ipcc/pfile_r-2_w-9_c-2_o-5.pddl": [
+        14,
+        0.4328138828277588
+    ],
+    "rovers_ipcc/pfile_r-2_w-9_c-2_o-7.pddl": [
+        15,
+        0.31609439849853516
+    ],
+    "rovers_ipcc/pfile_r-2_w-9_c-3_o-3.pddl": [
+        14,
+        0.3093271255493164
+    ],
+    "rovers_ipcc/pfile_r-2_w-9_c-3_o-5.pddl": [
+        15,
+        0.31652045249938965
+    ],
+    "rovers_ipcc/pfile_r-2_w-9_c-3_o-7.pddl": [
+        13,
+        0.31632161140441895
+    ],
+    "rovers_ipcc/pfile_r-2_w-9_c-4_o-3.pddl": [
+        17,
+        0.3103313446044922
+    ],
+    "rovers_ipcc/pfile_r-2_w-9_c-4_o-5.pddl": [
+        15,
+        0.3169686794281006
+    ],
+    "rovers_ipcc/pfile_r-2_w-9_c-4_o-7.pddl": [
+        15,
+        0.3176250457763672
+    ],
+    "rovers_ipcc/pfile_r-4_w-10_c-1_o-3.pddl": [
+        9,
+        0.3243997097015381
+    ],
+    "rovers_ipcc/pfile_r-4_w-10_c-1_o-5.pddl": [
+        11,
+        0.3314089775085449
+    ],
+    "rovers_ipcc/pfile_r-4_w-10_c-1_o-7.pddl": [
+        10,
+        0.3326427936553955
+    ],
+    "rovers_ipcc/pfile_r-4_w-10_c-2_o-3.pddl": [
+        11,
+        0.32801103591918945
+    ],
+    "rovers_ipcc/pfile_r-4_w-10_c-2_o-5.pddl": [
+        12,
+        0.3384582996368408
+    ],
+    "rovers_ipcc/pfile_r-4_w-10_c-2_o-7.pddl": [
+        11,
+        0.36189866065979004
+    ],
+    "rovers_ipcc/pfile_r-4_w-10_c-3_o-3.pddl": [
+        8,
+        0.33957839012145996
+    ],
+    "rovers_ipcc/pfile_r-4_w-10_c-3_o-5.pddl": [
+        9,
+        0.3610715866088867
+    ],
+    "rovers_ipcc/pfile_r-4_w-10_c-3_o-7.pddl": [
+        13,
+        0.5234928131103516
+    ],
+    "rovers_ipcc/pfile_r-4_w-10_c-4_o-3.pddl": [
+        9,
+        0.3348665237426758
+    ],
+    "rovers_ipcc/pfile_r-4_w-10_c-4_o-5.pddl": [
+        10,
+        0.32321786880493164
+    ],
+    "rovers_ipcc/pfile_r-4_w-10_c-4_o-7.pddl": [
+        11,
+        0.3286151885986328
+    ],
+    "rovers_ipcc/pfile_r-4_w-11_c-1_o-3.pddl": [
+        12,
+        0.31808972358703613
+    ],
+    "rovers_ipcc/pfile_r-4_w-11_c-1_o-5.pddl": [
+        14,
+        0.32387781143188477
+    ],
+    "rovers_ipcc/pfile_r-4_w-11_c-1_o-7.pddl": [
+        11,
+        0.3426058292388916
+    ],
+    "rovers_ipcc/pfile_r-4_w-11_c-2_o-3.pddl": [
+        12,
+        0.3361809253692627
+    ],
+    "rovers_ipcc/pfile_r-4_w-11_c-2_o-5.pddl": [
+        9,
+        0.3530433177947998
+    ],
+    "rovers_ipcc/pfile_r-4_w-11_c-2_o-7.pddl": [
+        11,
+        0.4047834873199463
+    ],
+    "rovers_ipcc/pfile_r-4_w-11_c-3_o-3.pddl": [
+        11,
+        0.4550783634185791
+    ],
+    "rovers_ipcc/pfile_r-4_w-11_c-3_o-5.pddl": [
+        9,
+        0.32805919647216797
+    ],
+    "rovers_ipcc/pfile_r-4_w-11_c-3_o-7.pddl": [
+        10,
+        0.33756375312805176
+    ],
+    "rovers_ipcc/pfile_r-4_w-11_c-4_o-3.pddl": [
+        10,
+        0.3365139961242676
+    ],
+    "rovers_ipcc/pfile_r-4_w-11_c-4_o-5.pddl": [
+        10,
+        0.3397691249847412
+    ],
+    "rovers_ipcc/pfile_r-4_w-11_c-4_o-7.pddl": [
+        10,
+        0.3408217430114746
+    ],
+    "rovers_ipcc/pfile_r-4_w-12_c-1_o-3.pddl": [
+        10,
+        0.3768482208251953
+    ],
+    "rovers_ipcc/pfile_r-4_w-12_c-1_o-5.pddl": [
+        10,
+        0.3768308162689209
+    ],
+    "rovers_ipcc/pfile_r-4_w-12_c-1_o-7.pddl": [
+        10,
+        0.4916646480560303
+    ],
+    "rovers_ipcc/pfile_r-4_w-12_c-2_o-3.pddl": [
+        10,
+        0.33214545249938965
+    ],
+    "rovers_ipcc/pfile_r-4_w-12_c-2_o-5.pddl": [
+        10,
+        0.3350684642791748
+    ],
+    "rovers_ipcc/pfile_r-4_w-12_c-2_o-7.pddl": [
+        10,
+        0.33198118209838867
+    ],
+    "rovers_ipcc/pfile_r-4_w-12_c-3_o-3.pddl": [
+        11,
+        0.33481884002685547
+    ],
+    "rovers_ipcc/pfile_r-4_w-12_c-3_o-5.pddl": [
+        11,
+        0.36342453956604004
+    ],
+    "rovers_ipcc/pfile_r-4_w-12_c-3_o-7.pddl": [
+        12,
+        0.3376955986022949
+    ],
+    "rovers_ipcc/pfile_r-4_w-12_c-4_o-3.pddl": [
+        12,
+        0.3550114631652832
+    ],
+    "rovers_ipcc/pfile_r-4_w-12_c-4_o-5.pddl": [
+        12,
+        0.3453993797302246
+    ],
+    "rovers_ipcc/pfile_r-4_w-12_c-4_o-7.pddl": [
+        10,
+        0.3409907817840576
+    ],
+    "rovers_ipcc/pfile_r-4_w-4_c-1_o-3.pddl": [
+        8,
+        0.300823450088501
+    ],
+    "rovers_ipcc/pfile_r-4_w-4_c-1_o-5.pddl": [
+        6,
+        0.35420966148376465
+    ],
+    "rovers_ipcc/pfile_r-4_w-4_c-1_o-7.pddl": [
+        8,
+        0.3751065731048584
+    ],
+    "rovers_ipcc/pfile_r-4_w-4_c-2_o-3.pddl": [
+        10,
+        0.3023505210876465
+    ],
+    "rovers_ipcc/pfile_r-4_w-4_c-2_o-5.pddl": [
+        9,
+        0.3018763065338135
+    ],
+    "rovers_ipcc/pfile_r-4_w-4_c-2_o-7.pddl": [
+        9,
+        0.30614328384399414
+    ],
+    "rovers_ipcc/pfile_r-4_w-4_c-3_o-3.pddl": [
+        6,
+        0.3495602607727051
+    ],
+    "rovers_ipcc/pfile_r-4_w-4_c-3_o-5.pddl": [
+        9,
+        0.476055383682251
+    ],
+    "rovers_ipcc/pfile_r-4_w-4_c-3_o-7.pddl": [
+        8,
+        0.4401848316192627
+    ],
+    "rovers_ipcc/pfile_r-4_w-4_c-4_o-3.pddl": [
+        10,
+        0.4689900875091553
+    ],
+    "rovers_ipcc/pfile_r-4_w-4_c-4_o-5.pddl": [
+        11,
+        0.4858207702636719
+    ],
+    "rovers_ipcc/pfile_r-4_w-4_c-4_o-7.pddl": [
+        10,
+        0.49039244651794434
+    ],
+    "rovers_ipcc/pfile_r-4_w-5_c-1_o-3.pddl": [
+        9,
+        0.4588196277618408
+    ],
+    "rovers_ipcc/pfile_r-4_w-5_c-1_o-5.pddl": [
+        10,
+        0.4669466018676758
+    ],
+    "rovers_ipcc/pfile_r-4_w-5_c-1_o-7.pddl": [
+        9,
+        0.4395105838775635
+    ],
+    "rovers_ipcc/pfile_r-4_w-5_c-2_o-3.pddl": [
+        9,
+        0.3057689666748047
+    ],
+    "rovers_ipcc/pfile_r-4_w-5_c-2_o-5.pddl": [
+        8,
+        0.36187219619750977
+    ],
+    "rovers_ipcc/pfile_r-4_w-5_c-2_o-7.pddl": [
+        10,
+        0.3121914863586426
+    ],
+    "rovers_ipcc/pfile_r-4_w-5_c-3_o-3.pddl": [
+        8,
+        0.2980046272277832
+    ],
+    "rovers_ipcc/pfile_r-4_w-5_c-3_o-5.pddl": [
+        10,
+        0.4280693531036377
+    ],
+    "rovers_ipcc/pfile_r-4_w-5_c-3_o-7.pddl": [
+        10,
+        0.2989637851715088
+    ],
+    "rovers_ipcc/pfile_r-4_w-5_c-4_o-3.pddl": [
+        10,
+        0.42061924934387207
+    ],
+    "rovers_ipcc/pfile_r-4_w-5_c-4_o-5.pddl": [
+        10,
+        0.3499033451080322
+    ],
+    "rovers_ipcc/pfile_r-4_w-5_c-4_o-7.pddl": [
+        9,
+        0.3084380626678467
+    ],
+    "rovers_ipcc/pfile_r-4_w-6_c-1_o-3.pddl": [
+        11,
+        0.31621623039245605
+    ],
+    "rovers_ipcc/pfile_r-4_w-6_c-1_o-5.pddl": [
+        9,
+        0.42413949966430664
+    ],
+    "rovers_ipcc/pfile_r-4_w-6_c-1_o-7.pddl": [
+        9,
+        0.35469746589660645
+    ],
+    "rovers_ipcc/pfile_r-4_w-6_c-2_o-3.pddl": [
+        10,
+        0.3007621765136719
+    ],
+    "rovers_ipcc/pfile_r-4_w-6_c-2_o-5.pddl": [
+        8,
+        0.4358522891998291
+    ],
+    "rovers_ipcc/pfile_r-4_w-6_c-2_o-7.pddl": [
+        8,
+        0.30329036712646484
+    ],
+    "rovers_ipcc/pfile_r-4_w-6_c-3_o-3.pddl": [
+        10,
+        0.3052525520324707
+    ],
+    "rovers_ipcc/pfile_r-4_w-6_c-3_o-5.pddl": [
+        9,
+        0.41855359077453613
+    ],
+    "rovers_ipcc/pfile_r-4_w-6_c-3_o-7.pddl": [
+        9,
+        0.4228835105895996
+    ],
+    "rovers_ipcc/pfile_r-4_w-6_c-4_o-3.pddl": [
+        9,
+        0.30761289596557617
+    ],
+    "rovers_ipcc/pfile_r-4_w-6_c-4_o-5.pddl": [
+        10,
+        0.41599273681640625
+    ],
+    "rovers_ipcc/pfile_r-4_w-6_c-4_o-7.pddl": [
+        9,
+        0.43732261657714844
+    ],
+    "rovers_ipcc/pfile_r-4_w-7_c-1_o-3.pddl": [
+        11,
+        0.29333019256591797
+    ],
+    "rovers_ipcc/pfile_r-4_w-7_c-1_o-5.pddl": [
+        10,
+        0.36457276344299316
+    ],
+    "rovers_ipcc/pfile_r-4_w-7_c-1_o-7.pddl": [
+        9,
+        0.3204021453857422
+    ],
+    "rovers_ipcc/pfile_r-4_w-7_c-2_o-3.pddl": [
+        8,
+        0.46983766555786133
+    ],
+    "rovers_ipcc/pfile_r-4_w-7_c-2_o-5.pddl": [
+        10,
+        0.4040217399597168
+    ],
+    "rovers_ipcc/pfile_r-4_w-7_c-2_o-7.pddl": [
+        8,
+        0.3295142650604248
+    ],
+    "rovers_ipcc/pfile_r-4_w-7_c-3_o-3.pddl": [
+        10,
+        0.3625319004058838
+    ],
+    "rovers_ipcc/pfile_r-4_w-7_c-3_o-5.pddl": [
+        10,
+        0.3541116714477539
+    ],
+    "rovers_ipcc/pfile_r-4_w-7_c-3_o-7.pddl": [
+        10,
+        0.5359106063842773
+    ],
+    "rovers_ipcc/pfile_r-4_w-7_c-4_o-3.pddl": [
+        7,
+        0.3670985698699951
+    ],
+    "rovers_ipcc/pfile_r-4_w-7_c-4_o-5.pddl": [
+        11,
+        0.3276643753051758
+    ],
+    "rovers_ipcc/pfile_r-4_w-7_c-4_o-7.pddl": [
+        9,
+        0.3262958526611328
+    ],
+    "rovers_ipcc/pfile_r-4_w-8_c-1_o-3.pddl": [
+        12,
+        0.30888843536376953
+    ],
+    "rovers_ipcc/pfile_r-4_w-8_c-1_o-5.pddl": [
+        10,
+        0.42218732833862305
+    ],
+    "rovers_ipcc/pfile_r-4_w-8_c-1_o-7.pddl": [
+        9,
+        0.336301326751709
+    ],
+    "rovers_ipcc/pfile_r-4_w-8_c-2_o-3.pddl": [
+        10,
+        0.4253377914428711
+    ],
+    "rovers_ipcc/pfile_r-4_w-8_c-2_o-5.pddl": [
+        10,
+        0.4093892574310303
+    ],
+    "rovers_ipcc/pfile_r-4_w-8_c-2_o-7.pddl": [
+        10,
+        0.3761775493621826
+    ],
+    "rovers_ipcc/pfile_r-4_w-8_c-3_o-3.pddl": [
+        9,
+        0.3140852451324463
+    ],
+    "rovers_ipcc/pfile_r-4_w-8_c-3_o-5.pddl": [
+        8,
+        0.3276965618133545
+    ],
+    "rovers_ipcc/pfile_r-4_w-8_c-3_o-7.pddl": [
+        12,
+        0.356978178024292
+    ],
+    "rovers_ipcc/pfile_r-4_w-8_c-4_o-3.pddl": [
+        10,
+        0.42124104499816895
+    ],
+    "rovers_ipcc/pfile_r-4_w-8_c-4_o-5.pddl": [
+        11,
+        0.4498634338378906
+    ],
+    "rovers_ipcc/pfile_r-4_w-8_c-4_o-7.pddl": [
+        11,
+        0.34105348587036133
+    ],
+    "rovers_ipcc/pfile_r-4_w-9_c-1_o-3.pddl": [
+        11,
+        0.344468355178833
+    ],
+    "rovers_ipcc/pfile_r-4_w-9_c-1_o-5.pddl": [
+        14,
+        0.3804903030395508
+    ],
+    "rovers_ipcc/pfile_r-4_w-9_c-1_o-7.pddl": [
+        13,
+        0.3617832660675049
+    ],
+    "rovers_ipcc/pfile_r-4_w-9_c-2_o-3.pddl": [
+        12,
+        0.3190774917602539
+    ],
+    "rovers_ipcc/pfile_r-4_w-9_c-2_o-5.pddl": [
+        12,
+        0.31743478775024414
+    ],
+    "rovers_ipcc/pfile_r-4_w-9_c-2_o-7.pddl": [
+        9,
+        0.3308119773864746
+    ],
+    "rovers_ipcc/pfile_r-4_w-9_c-3_o-3.pddl": [
+        13,
+        0.32724618911743164
+    ],
+    "rovers_ipcc/pfile_r-4_w-9_c-3_o-5.pddl": [
+        13,
+        0.3265411853790283
+    ],
+    "rovers_ipcc/pfile_r-4_w-9_c-3_o-7.pddl": [
+        9,
+        0.3614022731781006
+    ],
+    "rovers_ipcc/pfile_r-4_w-9_c-4_o-3.pddl": [
+        12,
+        0.546579122543335
+    ],
+    "rovers_ipcc/pfile_r-4_w-9_c-4_o-5.pddl": [
+        12,
+        0.5746355056762695
+    ],
+    "rovers_ipcc/pfile_r-4_w-9_c-4_o-7.pddl": [
+        9,
+        0.5024144649505615
+    ],
+    "rovers_ipcc/pfile_r-6_w-10_c-1_o-3.pddl": [
+        8,
+        0.3585934638977051
+    ],
+    "rovers_ipcc/pfile_r-6_w-10_c-1_o-5.pddl": [
+        9,
+        0.33845019340515137
+    ],
+    "rovers_ipcc/pfile_r-6_w-10_c-1_o-7.pddl": [
+        8,
+        0.3433828353881836
+    ],
+    "rovers_ipcc/pfile_r-6_w-10_c-2_o-3.pddl": [
+        10,
+        0.49995899200439453
+    ],
+    "rovers_ipcc/pfile_r-6_w-10_c-2_o-5.pddl": [
+        11,
+        0.3537719249725342
+    ],
+    "rovers_ipcc/pfile_r-6_w-10_c-2_o-7.pddl": [
+        10,
+        0.38201236724853516
+    ],
+    "rovers_ipcc/pfile_r-6_w-10_c-3_o-3.pddl": [
+        10,
+        0.5607140064239502
+    ],
+    "rovers_ipcc/pfile_r-6_w-10_c-3_o-5.pddl": [
+        8,
+        0.6703493595123291
+    ],
+    "rovers_ipcc/pfile_r-6_w-10_c-3_o-7.pddl": [
+        10,
+        0.6452131271362305
+    ],
+    "rovers_ipcc/pfile_r-6_w-10_c-4_o-3.pddl": [
+        10,
+        0.6401963233947754
+    ],
+    "rovers_ipcc/pfile_r-6_w-10_c-4_o-5.pddl": [
+        8,
+        0.6686320304870605
+    ],
+    "rovers_ipcc/pfile_r-6_w-10_c-4_o-7.pddl": [
+        11,
+        0.6644113063812256
+    ],
+    "rovers_ipcc/pfile_r-6_w-11_c-1_o-3.pddl": [
+        10,
+        0.4303150177001953
+    ],
+    "rovers_ipcc/pfile_r-6_w-11_c-1_o-5.pddl": [
+        12,
+        0.5623862743377686
+    ],
+    "rovers_ipcc/pfile_r-6_w-11_c-1_o-7.pddl": [
+        13,
+        0.5876147747039795
+    ],
+    "rovers_ipcc/pfile_r-6_w-11_c-2_o-3.pddl": [
+        8,
+        0.6119885444641113
+    ],
+    "rovers_ipcc/pfile_r-6_w-11_c-2_o-5.pddl": [
+        15,
+        0.599384069442749
+    ],
+    "rovers_ipcc/pfile_r-6_w-11_c-2_o-7.pddl": [
+        13,
+        0.5637562274932861
+    ],
+    "rovers_ipcc/pfile_r-6_w-11_c-3_o-3.pddl": [
+        11,
+        0.6132519245147705
+    ],
+    "rovers_ipcc/pfile_r-6_w-11_c-3_o-5.pddl": [
+        11,
+        0.4129753112792969
+    ],
+    "rovers_ipcc/pfile_r-6_w-11_c-3_o-7.pddl": [
+        11,
+        0.6097230911254883
+    ],
+    "rovers_ipcc/pfile_r-6_w-11_c-4_o-3.pddl": [
+        10,
+        0.5830626487731934
+    ],
+    "rovers_ipcc/pfile_r-6_w-11_c-4_o-5.pddl": [
+        7,
+        0.3477661609649658
+    ],
+    "rovers_ipcc/pfile_r-6_w-11_c-4_o-7.pddl": [
+        11,
+        0.3443748950958252
+    ],
+    "rovers_ipcc/pfile_r-6_w-12_c-1_o-3.pddl": [
+        10,
+        0.3267824649810791
+    ],
+    "rovers_ipcc/pfile_r-6_w-12_c-1_o-5.pddl": [
+        9,
+        0.3325004577636719
+    ],
+    "rovers_ipcc/pfile_r-6_w-12_c-1_o-7.pddl": [
+        10,
+        0.3392658233642578
+    ],
+    "rovers_ipcc/pfile_r-6_w-12_c-2_o-3.pddl": [
+        9,
+        0.3515141010284424
+    ],
+    "rovers_ipcc/pfile_r-6_w-12_c-2_o-5.pddl": [
+        12,
+        0.3446156978607178
+    ],
+    "rovers_ipcc/pfile_r-6_w-12_c-2_o-7.pddl": [
+        12,
+        0.34906792640686035
+    ],
+    "rovers_ipcc/pfile_r-6_w-12_c-3_o-3.pddl": [
+        13,
+        0.5615503787994385
+    ],
+    "rovers_ipcc/pfile_r-6_w-12_c-3_o-5.pddl": [
+        14,
+        0.36235499382019043
+    ],
+    "rovers_ipcc/pfile_r-6_w-12_c-3_o-7.pddl": [
+        11,
+        0.3492763042449951
+    ],
+    "rovers_ipcc/pfile_r-6_w-12_c-4_o-3.pddl": [
+        14,
+        0.5314812660217285
+    ],
+    "rovers_ipcc/pfile_r-6_w-12_c-4_o-5.pddl": [
+        10,
+        0.3714301586151123
+    ],
+    "rovers_ipcc/pfile_r-6_w-12_c-4_o-7.pddl": [
+        9,
+        0.37581968307495117
+    ],
+    "rovers_ipcc/pfile_r-6_w-6_c-1_o-3.pddl": [
+        8,
+        0.33278536796569824
+    ],
+    "rovers_ipcc/pfile_r-6_w-6_c-1_o-5.pddl": [
+        8,
+        0.33252620697021484
+    ],
+    "rovers_ipcc/pfile_r-6_w-6_c-1_o-7.pddl": [
+        8,
+        0.32588839530944824
+    ],
+    "rovers_ipcc/pfile_r-6_w-6_c-2_o-3.pddl": [
+        9,
+        0.32862067222595215
+    ],
+    "rovers_ipcc/pfile_r-6_w-6_c-2_o-5.pddl": [
+        8,
+        0.3444850444793701
+    ],
+    "rovers_ipcc/pfile_r-6_w-6_c-2_o-7.pddl": [
+        8,
+        0.33186984062194824
+    ],
+    "rovers_ipcc/pfile_r-6_w-6_c-3_o-3.pddl": [
+        9,
+        0.3619966506958008
+    ],
+    "rovers_ipcc/pfile_r-6_w-6_c-3_o-5.pddl": [
+        9,
+        0.36710381507873535
+    ],
+    "rovers_ipcc/pfile_r-6_w-6_c-3_o-7.pddl": [
+        11,
+        0.36672043800354004
+    ],
+    "rovers_ipcc/pfile_r-6_w-6_c-4_o-3.pddl": [
+        10,
+        0.41521716117858887
+    ],
+    "rovers_ipcc/pfile_r-6_w-6_c-4_o-5.pddl": [
+        9,
+        0.4713022708892822
+    ],
+    "rovers_ipcc/pfile_r-6_w-6_c-4_o-7.pddl": [
+        10,
+        0.32300353050231934
+    ],
+    "rovers_ipcc/pfile_r-6_w-7_c-1_o-3.pddl": [
+        10,
+        0.3218247890472412
+    ],
+    "rovers_ipcc/pfile_r-6_w-7_c-1_o-5.pddl": [
+        9,
+        0.32692551612854004
+    ],
+    "rovers_ipcc/pfile_r-6_w-7_c-1_o-7.pddl": [
+        10,
+        0.3248608112335205
+    ],
+    "rovers_ipcc/pfile_r-6_w-7_c-2_o-3.pddl": [
+        10,
+        0.3241081237792969
+    ],
+    "rovers_ipcc/pfile_r-6_w-7_c-2_o-5.pddl": [
+        11,
+        0.3237342834472656
+    ],
+    "rovers_ipcc/pfile_r-6_w-7_c-2_o-7.pddl": [
+        8,
+        0.3858799934387207
+    ],
+    "rovers_ipcc/pfile_r-6_w-7_c-3_o-3.pddl": [
+        9,
+        0.3217430114746094
+    ],
+    "rovers_ipcc/pfile_r-6_w-7_c-3_o-5.pddl": [
+        10,
+        0.31647539138793945
+    ],
+    "rovers_ipcc/pfile_r-6_w-7_c-3_o-7.pddl": [
+        8,
+        0.3332080841064453
+    ],
+    "rovers_ipcc/pfile_r-6_w-7_c-4_o-3.pddl": [
+        11,
+        0.3231050968170166
+    ],
+    "rovers_ipcc/pfile_r-6_w-7_c-4_o-5.pddl": [
+        8,
+        0.3272056579589844
+    ],
+    "rovers_ipcc/pfile_r-6_w-7_c-4_o-7.pddl": [
+        10,
+        0.339277982711792
+    ],
+    "rovers_ipcc/pfile_r-6_w-8_c-1_o-3.pddl": [
+        11,
+        0.31087327003479004
+    ],
+    "rovers_ipcc/pfile_r-6_w-8_c-1_o-5.pddl": [
+        10,
+        0.3128938674926758
+    ],
+    "rovers_ipcc/pfile_r-6_w-8_c-1_o-7.pddl": [
+        8,
+        0.46859240531921387
+    ],
+    "rovers_ipcc/pfile_r-6_w-8_c-2_o-3.pddl": [
+        9,
+        0.32039451599121094
+    ],
+    "rovers_ipcc/pfile_r-6_w-8_c-2_o-5.pddl": [
+        8,
+        0.3132791519165039
+    ],
+    "rovers_ipcc/pfile_r-6_w-8_c-2_o-7.pddl": [
+        9,
+        0.3274655342102051
+    ],
+    "rovers_ipcc/pfile_r-6_w-8_c-3_o-3.pddl": [
+        9,
+        0.3239452838897705
+    ],
+    "rovers_ipcc/pfile_r-6_w-8_c-3_o-5.pddl": [
+        9,
+        0.3240504264831543
+    ],
+    "rovers_ipcc/pfile_r-6_w-8_c-3_o-7.pddl": [
+        9,
+        0.34226441383361816
+    ],
+    "rovers_ipcc/pfile_r-6_w-8_c-4_o-3.pddl": [
+        6,
+        0.32306861877441406
+    ],
+    "rovers_ipcc/pfile_r-6_w-8_c-4_o-5.pddl": [
+        9,
+        0.327894926071167
+    ],
+    "rovers_ipcc/pfile_r-6_w-8_c-4_o-7.pddl": [
+        8,
+        0.3498976230621338
+    ],
+    "rovers_ipcc/pfile_r-6_w-9_c-1_o-3.pddl": [
+        8,
+        0.32483601570129395
+    ],
+    "rovers_ipcc/pfile_r-6_w-9_c-1_o-5.pddl": [
+        9,
+        0.3224813938140869
+    ],
+    "rovers_ipcc/pfile_r-6_w-9_c-1_o-7.pddl": [
+        13,
+        0.3239152431488037
+    ],
+    "rovers_ipcc/pfile_r-6_w-9_c-2_o-3.pddl": [
+        10,
+        0.3344261646270752
+    ],
+    "rovers_ipcc/pfile_r-6_w-9_c-2_o-5.pddl": [
+        10,
+        0.32596755027770996
+    ],
+    "rovers_ipcc/pfile_r-6_w-9_c-2_o-7.pddl": [
+        10,
+        0.3397645950317383
+    ],
+    "rovers_ipcc/pfile_r-6_w-9_c-3_o-3.pddl": [
+        13,
+        0.3280949592590332
+    ],
+    "rovers_ipcc/pfile_r-6_w-9_c-3_o-5.pddl": [
+        13,
+        0.33339810371398926
+    ],
+    "rovers_ipcc/pfile_r-6_w-9_c-3_o-7.pddl": [
+        9,
+        0.33816027641296387
+    ],
+    "rovers_ipcc/pfile_r-6_w-9_c-4_o-3.pddl": [
+        13,
+        0.3362908363342285
+    ],
+    "rovers_ipcc/pfile_r-6_w-9_c-4_o-5.pddl": [
+        13,
+        0.3657345771789551
+    ],
+    "rovers_ipcc/pfile_r-6_w-9_c-4_o-7.pddl": [
+        10,
+        0.5374610424041748
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-13_c-1_o-3_s271643.pddl": [
+        29,
+        0.5884315967559814
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-13_c-1_o-3_s666942.pddl": [
+        12,
+        0.30322980880737305
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-13_c-2_o-3_s345577.pddl": [
+        17,
+        0.3081636428833008
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-13_c-2_o-3_s677092.pddl": [
+        21,
+        0.3098025321960449
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-13_c-2_o-3_s791729.pddl": [
+        25,
+        0.30764269828796387
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-13_c-2_o-3_s88049.pddl": [
+        38,
+        0.3060016632080078
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-13_c-2_o-3_s907223.pddl": [
+        37,
+        0.3137376308441162
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-13_c-2_o-3_s911680.pddl": [
+        26,
+        0.3083832263946533
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-13_c-3_o-3_s553259.pddl": [
+        48,
+        0.32709598541259766
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-13_c-3_o-3_s605431.pddl": [
+        32,
+        0.3268742561340332
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-13_c-3_o-3_s63422.pddl": [
+        40,
+        0.3161756992340088
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-13_c-3_o-3_s745725.pddl": [
+        31,
+        0.31739258766174316
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-13_c-3_o-3_s873560.pddl": [
+        32,
+        0.3197011947631836
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-14_c-1_o-3_s584925.pddl": [
+        40,
+        0.3008263111114502
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-14_c-1_o-3_s70718.pddl": [
+        29,
+        0.3110969066619873
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-14_c-1_o-3_s750278.pddl": [
+        40,
+        0.31441569328308105
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-14_c-1_o-3_s946071.pddl": [
+        43,
+        0.3119781017303467
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-14_c-2_o-3_s289810.pddl": [
+        30,
+        0.31510162353515625
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-14_c-2_o-3_s611718.pddl": [
+        38,
+        0.31178927421569824
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-14_c-2_o-3_s619616.pddl": [
+        45,
+        0.30941271781921387
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-14_c-2_o-3_s93298.pddl": [
+        30,
+        0.3227875232696533
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-14_c-3_o-3_s117976.pddl": [
+        38,
+        0.31429576873779297
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-14_c-3_o-3_s214086.pddl": [
+        22,
+        0.32612061500549316
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-15_c-1_o-3_s32268.pddl": [
+        48,
+        0.3251957893371582
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-15_c-1_o-3_s418660.pddl": [
+        41,
+        0.32135629653930664
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-15_c-1_o-3_s871088.pddl": [
+        33,
+        0.3254261016845703
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-15_c-2_o-3_s153193.pddl": [
+        29,
+        0.3171122074127197
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-15_c-2_o-3_s256674.pddl": [
+        39,
+        0.3244359493255615
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-15_c-2_o-3_s416946.pddl": [
+        49,
+        0.3162806034088135
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-15_c-2_o-3_s818003.pddl": [
+        46,
+        0.32759904861450195
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-15_c-3_o-3_s24132.pddl": [
+        33,
+        0.33182334899902344
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-15_c-3_o-3_s330050.pddl": [
+        35,
+        0.33045005798339844
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-15_c-3_o-3_s459698.pddl": [
+        39,
+        0.32107019424438477
+    ],
+    "rovers_ipcc_val_ood/pfile_r-4_w-15_c-3_o-3_s561001.pddl": [
+        37,
+        0.3381936550140381
+    ],
+    "rovers_ipcc_val_ood/pfile_r-6_w-13_c-1_o-3_s130156.pddl": [
+        39,
+        0.31925129890441895
+    ],
+    "rovers_ipcc_val_ood/pfile_r-6_w-13_c-1_o-3_s143294.pddl": [
+        30,
+        0.33331775665283203
+    ],
+    "rovers_ipcc_val_ood/pfile_r-6_w-13_c-1_o-3_s421636.pddl": [
+        17,
+        0.3414175510406494
+    ],
+    "rovers_ipcc_val_ood/pfile_r-6_w-13_c-2_o-3_s10571.pddl": [
+        34,
+        0.33326125144958496
+    ],
+    "rovers_ipcc_val_ood/pfile_r-6_w-14_c-1_o-3_s774166.pddl": [
+        34,
+        0.32422804832458496
+    ],
+    "rovers_ipcc_val_ood/pfile_r-6_w-14_c-1_o-3_s895510.pddl": [
+        30,
+        0.32980966567993164
+    ],
+    "rovers_ipcc_val_ood/pfile_r-6_w-14_c-2_o-3_s595125.pddl": [
+        15,
+        0.3181946277618408
+    ],
+    "rovers_ipcc_val_ood/pfile_r-6_w-14_c-2_o-3_s826519.pddl": [
+        25,
+        0.3368868827819824
+    ],
+    "rovers_ipcc_val_ood/pfile_r-6_w-14_c-2_o-3_s851632.pddl": [
+        31,
+        0.33863401412963867
+    ],
+    "rovers_ipcc_val_ood/pfile_r-6_w-14_c-2_o-3_s905055.pddl": [
+        33,
+        0.34029078483581543
+    ],
+    "rovers_ipcc_val_ood/pfile_r-6_w-14_c-2_o-3_s925179.pddl": [
+        34,
+        0.3350350856781006
+    ],
+    "rovers_ipcc_val_ood/pfile_r-6_w-15_c-1_o-3_s288230.pddl": [
+        25,
+        0.3436260223388672
+    ],
+    "rovers_ipcc_val_ood/pfile_r-6_w-15_c-1_o-3_s346541.pddl": [
+        34,
+        0.35740208625793457
+    ],
+    "rovers_ipcc_val_ood/pfile_r-6_w-15_c-1_o-3_s551806.pddl": [
+        25,
+        0.33579063415527344
+    ],
+    "rovers_ipcc_val_ood/pfile_r-6_w-15_c-1_o-3_s664706.pddl": [
+        28,
+        0.3567485809326172
+    ],
+    "rovers_ipcc_val_ood/pfile_r-6_w-15_c-2_o-3_s183102.pddl": [
+        44,
+        0.333160400390625
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-17_c-2_o-3_s195948.pddl": [
+        38,
+        0.6121194362640381
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-17_c-2_o-3_s530844.pddl": [
+        29,
+        0.3222026824951172
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-17_c-2_o-3_s821362.pddl": [
+        46,
+        0.33679986000061035
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-18_c-1_o-3.pddl": [
+        11,
+        0.3114173412322998
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-18_c-2_o-3_s637152.pddl": [
+        37,
+        0.3288438320159912
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-18_c-3_o-3.pddl": [
+        17,
+        0.31505465507507324
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-18_c-3_o-3_s455912.pddl": [
+        30,
+        0.33442211151123047
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-19_c-1_o-3_s255089.pddl": [
+        32,
+        0.3244900703430176
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-19_c-1_o-3_s648861.pddl": [
+        44,
+        0.3489992618560791
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-19_c-3_o-3_s532138.pddl": [
+        42,
+        0.33405280113220215
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-19_c-3_o-3_s797063.pddl": [
+        27,
+        0.3718559741973877
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-20_c-1_o-3_s133693.pddl": [
+        26,
+        0.32941508293151855
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-20_c-2_o-3_s263964.pddl": [
+        31,
+        0.34228014945983887
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-21_c-1_o-3_s332473.pddl": [
+        29,
+        0.38232994079589844
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-21_c-2_o-3_s195086.pddl": [
+        32,
+        0.36863255500793457
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-21_c-2_o-3_s208339.pddl": [
+        57,
+        0.3599720001220703
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-22_c-1_o-3_s306789.pddl": [
+        40,
+        0.34963488578796387
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-23_c-1_o-3_s46960.pddl": [
+        30,
+        0.36622166633605957
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-23_c-3_o-3_s262658.pddl": [
+        32,
+        0.35014820098876953
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-23_c-3_o-3_s420840.pddl": [
+        35,
+        0.3543357849121094
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-24_c-1_o-3_s47626.pddl": [
+        39,
+        0.3429450988769531
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-24_c-1_o-3_s915373.pddl": [
+        57,
+        0.36588430404663086
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-25_c-1_o-3.pddl": [
+        13,
+        0.3877441883087158
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-25_c-1_o-3_s180144.pddl": [
+        71,
+        0.3567838668823242
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-25_c-3_o-3.pddl": [
+        13,
+        0.4261467456817627
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-26_c-1_o-3_s162904.pddl": [
+        43,
+        0.37265872955322266
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-26_c-3_o-3_s258344.pddl": [
+        48,
+        0.39502477645874023
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-27_c-1_o-3_s575124.pddl": [
+        37,
+        0.3638124465942383
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-28_c-2_o-3_s230706.pddl": [
+        42,
+        0.4264552593231201
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-28_c-2_o-3_s426112.pddl": [
+        44,
+        0.425400972366333
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-28_c-2_o-3_s724900.pddl": [
+        37,
+        0.3807036876678467
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-29_c-2_o-3_s457835.pddl": [
+        37,
+        0.37212252616882324
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-30_c-1_o-3_s523462.pddl": [
+        34,
+        0.417478084564209
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-30_c-1_o-3_s96297.pddl": [
+        42,
+        0.43135619163513184
+    ],
+    "rovers_ipcc_test_easy/pfile_r-4_w-30_c-2_o-3_s839710.pddl": [
+        31,
+        0.44147324562072754
+    ],
+    "rovers_ipcc_test_easy/pfile_r-6_w-16_c-2_o-3_s110483.pddl": [
+        25,
+        0.3488590717315674
+    ],
+    "rovers_ipcc_test_easy/pfile_r-6_w-16_c-2_o-3_s201377.pddl": [
+        24,
+        0.3462507724761963
+    ],
+    "rovers_ipcc_test_easy/pfile_r-6_w-16_c-3_o-3_s100997.pddl": [
+        37,
+        0.3376920223236084
+    ],
+    "rovers_ipcc_test_easy/pfile_r-6_w-17_c-3_o-3_s254641.pddl": [
+        36,
+        0.3773787021636963
+    ],
+    "rovers_ipcc_test_easy/pfile_r-6_w-20_c-1_o-3.pddl": [
+        12,
+        0.3800387382507324
+    ],
+    "rovers_ipcc_test_easy/pfile_r-6_w-20_c-3_o-3.pddl": [
+        12,
+        0.3989217281341553
+    ],
+    "rovers_ipcc_test_easy/pfile_r-6_w-24_c-2_o-3_s523177.pddl": [
+        35,
+        0.39594149589538574
+    ],
+    "rovers_ipcc_test_easy/pfile_r-6_w-26_c-2_o-3_s60911.pddl": [
+        36,
+        0.4935493469238281
+    ],
+    "rovers_ipcc_test_easy/pfile_r-6_w-27_c-1_o-3.pddl": [
+        12,
+        0.42050838470458984
+    ],
+    "rovers_ipcc_test_easy/pfile_r-6_w-27_c-3_o-3.pddl": [
+        11,
+        0.4375340938568115
+    ],
+    "rovers_ipcc_test_easy/pfile_r-8_w-16_c-2_o-3_s376156.pddl": [
+        37,
+        0.3795199394226074
+    ],
+    "rovers_ipcc_test_easy/pfile_r-8_w-22_c-1_o-3.pddl": [
+        10,
+        0.41605448722839355
+    ],
+    "rovers_ipcc_test_easy/pfile_r-8_w-22_c-3_o-3.pddl": [
+        11,
+        0.4543266296386719
+    ],
+    "rovers_ipcc_test_easy/pfile_r-8_w-29_c-1_o-3.pddl": [
+        13,
+        0.4689028263092041
+    ],
+    "rovers_ipcc_test_easy/pfile_r-8_w-29_c-3_o-3.pddl": [
+        11,
+        0.509063720703125
+    ],
+    "rovers_ipcc_test_medium/pfile_r-4_w-31_c-1_o-3_s990413.pddl": [
+        27,
+        0.8918335437774658
+    ],
+    "rovers_ipcc_test_medium/pfile_r-4_w-32_c-1_o-3.pddl": [
+        11,
+        0.4247586727142334
+    ],
+    "rovers_ipcc_test_medium/pfile_r-4_w-32_c-1_o-3_s413194.pddl": [
+        41,
+        0.3814201354980469
+    ],
+    "rovers_ipcc_test_medium/pfile_r-4_w-32_c-3_o-3.pddl": [
+        11,
+        0.42707085609436035
+    ],
+    "rovers_ipcc_test_medium/pfile_r-4_w-33_c-1_o-3_s1793.pddl": [
+        40,
+        0.4658999443054199
+    ],
+    "rovers_ipcc_test_medium/pfile_r-4_w-33_c-2_o-3_s256903.pddl": [
+        46,
+        0.4193906784057617
+    ],
+    "rovers_ipcc_test_medium/pfile_r-4_w-34_c-2_o-3_s376569.pddl": [
+        31,
+        0.5138075351715088
+    ],
+    "rovers_ipcc_test_medium/pfile_r-4_w-36_c-1_o-3_s106259.pddl": [
+        44,
+        0.4431777000427246
+    ],
+    "rovers_ipcc_test_medium/pfile_r-4_w-37_c-3_o-3_s461671.pddl": [
+        50,
+        0.4660630226135254
+    ],
+    "rovers_ipcc_test_medium/pfile_r-4_w-38_c-1_o-3_s701380.pddl": [
+        42,
+        0.43556952476501465
+    ],
+    "rovers_ipcc_test_medium/pfile_r-4_w-39_c-1_o-3.pddl": [
+        16,
+        0.4526243209838867
+    ],
+    "rovers_ipcc_test_medium/pfile_r-4_w-39_c-1_o-3_s366563.pddl": [
+        18,
+        0.3777170181274414
+    ],
+    "rovers_ipcc_test_medium/pfile_r-4_w-39_c-3_o-3.pddl": [
+        15,
+        0.5002427101135254
+    ],
+    "rovers_ipcc_test_medium/pfile_r-4_w-40_c-1_o-3_s221751.pddl": [
+        17,
+        0.4216480255126953
+    ],
+    "rovers_ipcc_test_medium/pfile_r-4_w-40_c-2_o-3_s375044.pddl": [
+        49,
+        0.45203423500061035
+    ],
+    "rovers_ipcc_test_medium/pfile_r-4_w-40_c-3_o-3_s899333.pddl": [
+        27,
+        0.44449424743652344
+    ],
+    "rovers_ipcc_test_medium/pfile_r-4_w-45_c-2_o-3_s495473.pddl": [
+        40,
+        0.49279332160949707
+    ],
+    "rovers_ipcc_test_medium/pfile_r-4_w-46_c-1_o-3.pddl": [
+        11,
+        0.5356786251068115
+    ],
+    "rovers_ipcc_test_medium/pfile_r-4_w-46_c-3_o-3.pddl": [
+        16,
+        0.5840954780578613
+    ],
+    "rovers_ipcc_test_medium/pfile_r-4_w-47_c-3_o-3_s978996.pddl": [
+        39,
+        0.5495657920837402
+    ],
+    "rovers_ipcc_test_medium/pfile_r-4_w-49_c-2_o-3_s510107.pddl": [
+        31,
+        0.5976252555847168
+    ],
+    "rovers_ipcc_test_medium/pfile_r-4_w-49_c-3_o-3_s63847.pddl": [
+        34,
+        0.6041502952575684
+    ],
+    "rovers_ipcc_test_medium/pfile_r-6_w-33_c-1_o-3_s432567.pddl": [
+        27,
+        0.49210596084594727
+    ],
+    "rovers_ipcc_test_medium/pfile_r-6_w-34_c-1_o-3.pddl": [
+        10,
+        0.4943850040435791
+    ],
+    "rovers_ipcc_test_medium/pfile_r-6_w-34_c-3_o-3.pddl": [
+        12,
+        0.5228829383850098
+    ],
+    "rovers_ipcc_test_medium/pfile_r-6_w-35_c-2_o-3_s579042.pddl": [
+        32,
+        0.5576183795928955
+    ],
+    "rovers_ipcc_test_medium/pfile_r-6_w-35_c-3_o-3_s745089.pddl": [
+        50,
+        0.5696346759796143
+    ],
+    "rovers_ipcc_test_medium/pfile_r-6_w-38_c-1_o-3_s932234.pddl": [
+        31,
+        0.5692522525787354
+    ],
+    "rovers_ipcc_test_medium/pfile_r-6_w-41_c-1_o-3.pddl": [
+        12,
+        0.5898208618164062
+    ],
+    "rovers_ipcc_test_medium/pfile_r-6_w-41_c-3_o-3.pddl": [
+        16,
+        0.6210062503814697
+    ],
+    "rovers_ipcc_test_medium/pfile_r-6_w-47_c-3_o-3_s268851.pddl": [
+        52,
+        0.6142408847808838
+    ],
+    "rovers_ipcc_test_medium/pfile_r-6_w-48_c-1_o-3.pddl": [
+        15,
+        0.6339671611785889
+    ],
+    "rovers_ipcc_test_medium/pfile_r-6_w-48_c-3_o-3.pddl": [
+        13,
+        0.679558515548706
+    ],
+    "rovers_ipcc_test_medium/pfile_r-8_w-31_c-1_o-3_s232105.pddl": [
+        36,
+        0.5504143238067627
+    ],
+    "rovers_ipcc_test_medium/pfile_r-8_w-31_c-2_o-3_s470089.pddl": [
+        23,
+        0.4900014400482178
+    ],
+    "rovers_ipcc_test_medium/pfile_r-8_w-35_c-2_o-3_s107345.pddl": [
+        52,
+        0.5767967700958252
+    ],
+    "rovers_ipcc_test_medium/pfile_r-8_w-36_c-1_o-3.pddl": [
+        14,
+        0.5559260845184326
+    ],
+    "rovers_ipcc_test_medium/pfile_r-8_w-36_c-3_o-3.pddl": [
+        13,
+        0.5859572887420654
+    ],
+    "rovers_ipcc_test_medium/pfile_r-8_w-37_c-2_o-3_s172379.pddl": [
+        24,
+        0.7193818092346191
+    ],
+    "rovers_ipcc_test_medium/pfile_r-8_w-37_c-2_o-3_s572712.pddl": [
+        34,
+        0.7313029766082764
+    ],
+    "rovers_ipcc_test_medium/pfile_r-8_w-38_c-1_o-3_s370911.pddl": [
+        36,
+        0.8555240631103516
+    ],
+    "rovers_ipcc_test_medium/pfile_r-8_w-42_c-1_o-3_s105429.pddl": [
+        39,
+        0.7643578052520752
+    ],
+    "rovers_ipcc_test_medium/pfile_r-8_w-42_c-2_o-3_s451378.pddl": [
+        33,
+        0.7787845134735107
+    ],
+    "rovers_ipcc_test_medium/pfile_r-8_w-43_c-1_o-3.pddl": [
+        17,
+        0.6088545322418213
+    ],
+    "rovers_ipcc_test_medium/pfile_r-8_w-43_c-3_o-3.pddl": [
+        17,
+        0.6174278259277344
+    ],
+    "rovers_ipcc_test_medium/pfile_r-8_w-44_c-1_o-3_s585436.pddl": [
+        41,
+        0.6672184467315674
+    ],
+    "rovers_ipcc_test_medium/pfile_r-8_w-44_c-1_o-3_s701645.pddl": [
+        43,
+        0.7290773391723633
+    ],
+    "rovers_ipcc_test_medium/pfile_r-8_w-45_c-1_o-3_s978380.pddl": [
+        39,
+        0.9865295886993408
+    ],
+    "rovers_ipcc_test_medium/pfile_r-8_w-50_c-1_o-3.pddl": [
+        11,
+        0.554619312286377
+    ],
+    "rovers_ipcc_test_medium/pfile_r-8_w-50_c-3_o-3.pddl": [
+        16,
+        0.6107890605926514
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-52_c-2_o-3_s124994.pddl": [
+        49,
+        1.0877885818481445
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-52_c-3_o-3_s237191.pddl": [
+        51,
+        0.6747090816497803
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-53_c-1_o-3.pddl": [
+        13,
+        0.616591215133667
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-53_c-1_o-3_s739364.pddl": [
+        63,
+        0.5342903137207031
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-53_c-3_o-3.pddl": [
+        13,
+        0.650446891784668
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-54_c-1_o-3_s136773.pddl": [
+        43,
+        0.5752284526824951
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-54_c-1_o-3_s878872.pddl": [
+        55,
+        0.6888024806976318
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-55_c-1_o-3_s747791.pddl": [
+        55,
+        0.6093301773071289
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-56_c-2_o-3_s706231.pddl": [
+        48,
+        0.6363265514373779
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-56_c-3_o-3_s432785.pddl": [
+        37,
+        0.893470287322998
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-56_c-3_o-3_s875846.pddl": [
+        35,
+        0.6780333518981934
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-57_c-2_o-3_s908060.pddl": [
+        52,
+        0.6840364933013916
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-58_c-2_o-3_s469450.pddl": [
+        39,
+        0.59033203125
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-58_c-3_o-3_s555003.pddl": [
+        31,
+        0.5827839374542236
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-59_c-2_o-3_s193410.pddl": [
+        18,
+        0.5427098274230957
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-60_c-1_o-3.pddl": [
+        21,
+        0.5898993015289307
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-60_c-1_o-3_s386981.pddl": [
+        41,
+        0.6761999130249023
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-60_c-3_o-3.pddl": [
+        19,
+        0.6027340888977051
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-61_c-1_o-3_s885588.pddl": [
+        42,
+        0.6872241497039795
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-63_c-3_o-3_s531650.pddl": [
+        35,
+        0.8784732818603516
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-63_c-3_o-3_s996459.pddl": [
+        41,
+        1.1054365634918213
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-65_c-2_o-3_s894502.pddl": [
+        58,
+        1.0358619689941406
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-66_c-3_o-3_s55517.pddl": [
+        49,
+        0.82962965965271
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-67_c-1_o-3.pddl": [
+        18,
+        0.6913313865661621
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-67_c-3_o-3.pddl": [
+        14,
+        0.7449800968170166
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-68_c-3_o-3_s214239.pddl": [
+        47,
+        0.7846581935882568
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-68_c-3_o-3_s597055.pddl": [
+        37,
+        0.9019818305969238
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-70_c-2_o-3_s37127.pddl": [
+        36,
+        0.7528436183929443
+    ],
+    "rovers_ipcc_test_hard/pfile_r-4_w-70_c-3_o-3_s470668.pddl": [
+        51,
+        1.1988019943237305
+    ],
+    "rovers_ipcc_test_hard/pfile_r-6_w-51_c-1_o-3_s227988.pddl": [
+        49,
+        0.803231954574585
+    ],
+    "rovers_ipcc_test_hard/pfile_r-6_w-51_c-2_o-3_s216870.pddl": [
+        52,
+        0.7070927619934082
+    ],
+    "rovers_ipcc_test_hard/pfile_r-6_w-51_c-2_o-3_s54327.pddl": [
+        51,
+        0.7026348114013672
+    ],
+    "rovers_ipcc_test_hard/pfile_r-6_w-52_c-3_o-3_s557645.pddl": [
+        41,
+        0.6910839080810547
+    ],
+    "rovers_ipcc_test_hard/pfile_r-6_w-54_c-2_o-3_s231353.pddl": [
+        41,
+        0.885861873626709
+    ],
+    "rovers_ipcc_test_hard/pfile_r-6_w-55_c-1_o-3.pddl": [
+        16,
+        0.8099229335784912
+    ],
+    "rovers_ipcc_test_hard/pfile_r-6_w-55_c-3_o-3.pddl": [
+        16,
+        0.8081619739532471
+    ],
+    "rovers_ipcc_test_hard/pfile_r-6_w-58_c-2_o-3_s631146.pddl": [
+        36,
+        1.304474115371704
+    ],
+    "rovers_ipcc_test_hard/pfile_r-6_w-59_c-1_o-3_s764461.pddl": [
+        37,
+        1.0187773704528809
+    ],
+    "rovers_ipcc_test_hard/pfile_r-6_w-61_c-2_o-3_s329347.pddl": [
+        53,
+        1.0976455211639404
+    ],
+    "rovers_ipcc_test_hard/pfile_r-6_w-62_c-1_o-3.pddl": [
+        12,
+        0.8586883544921875
+    ],
+    "rovers_ipcc_test_hard/pfile_r-6_w-62_c-3_o-3.pddl": [
+        15,
+        0.8999752998352051
+    ],
+    "rovers_ipcc_test_hard/pfile_r-6_w-65_c-2_o-3_s149449.pddl": [
+        31,
+        1.072831153869629
+    ],
+    "rovers_ipcc_test_hard/pfile_r-6_w-66_c-3_o-3_s150244.pddl": [
+        47,
+        1.233046054840088
+    ],
+    "rovers_ipcc_test_hard/pfile_r-6_w-69_c-1_o-3.pddl": [
+        19,
+        1.3133070468902588
+    ],
+    "rovers_ipcc_test_hard/pfile_r-6_w-69_c-3_o-3.pddl": [
+        19,
+        1.391706943511963
+    ],
+    "rovers_ipcc_test_hard/pfile_r-8_w-57_c-1_o-3.pddl": [
+        10,
+        1.1823337078094482
+    ],
+    "rovers_ipcc_test_hard/pfile_r-8_w-57_c-3_o-3.pddl": [
+        14,
+        1.119433879852295
+    ],
+    "rovers_ipcc_test_hard/pfile_r-8_w-59_c-1_o-3_s776894.pddl": [
+        42,
+        1.2370545864105225
+    ],
+    "rovers_ipcc_test_hard/pfile_r-8_w-64_c-1_o-3.pddl": [
+        15,
+        1.1151549816131592
+    ],
+    "rovers_ipcc_test_hard/pfile_r-8_w-64_c-3_o-3.pddl": [
+        13,
+        1.1266076564788818
+    ],
+    "rovers_ipcc_val_id/pfile_r-2_w-10_c-4_o-3_s472064.pddl": [
+        34,
+        0.29110288619995117
+    ],
+    "rovers_ipcc_val_id/pfile_r-2_w-10_c-4_o-3_s749210.pddl": [
+        29,
+        0.28699445724487305
+    ],
+    "rovers_ipcc_val_id/pfile_r-2_w-10_c-4_o-3_s963759.pddl": [
+        47,
+        0.29021501541137695
+    ],
+    "rovers_ipcc_val_id/pfile_r-2_w-11_c-4_o-3_s813875.pddl": [
+        31,
+        0.2817983627319336
+    ],
+    "rovers_ipcc_val_id/pfile_r-2_w-12_c-2_o-3_s380449.pddl": [
+        43,
+        0.29428863525390625
+    ],
+    "rovers_ipcc_val_id/pfile_r-2_w-12_c-2_o-3_s88893.pddl": [
+        33,
+        0.29080796241760254
+    ],
+    "rovers_ipcc_val_id/pfile_r-2_w-4_c-2_o-3_s105347.pddl": [
+        18,
+        0.27016353607177734
+    ],
+    "rovers_ipcc_val_id/pfile_r-2_w-5_c-2_o-3_s523844.pddl": [
+        33,
+        0.2713770866394043
+    ],
+    "rovers_ipcc_val_id/pfile_r-2_w-5_c-2_o-3_s859529.pddl": [
+        27,
+        0.2728750705718994
+    ],
+    "rovers_ipcc_val_id/pfile_r-2_w-5_c-4_o-3_s768603.pddl": [
+        29,
+        0.26797056198120117
+    ],
+    "rovers_ipcc_val_id/pfile_r-2_w-6_c-1_o-3_s955184.pddl": [
+        32,
+        0.2738940715789795
+    ],
+    "rovers_ipcc_val_id/pfile_r-2_w-6_c-2_o-3_s291817.pddl": [
+        21,
+        0.2711818218231201
+    ],
+    "rovers_ipcc_val_id/pfile_r-2_w-6_c-2_o-3_s572739.pddl": [
+        19,
+        0.2711324691772461
+    ],
+    "rovers_ipcc_val_id/pfile_r-2_w-7_c-3_o-3_s564022.pddl": [
+        43,
+        0.28218960762023926
+    ],
+    "rovers_ipcc_val_id/pfile_r-2_w-7_c-4_o-3_s200582.pddl": [
+        8,
+        0.272472620010376
+    ],
+    "rovers_ipcc_val_id/pfile_r-2_w-8_c-1_o-3_s617773.pddl": [
+        29,
+        0.27458882331848145
+    ],
+    "rovers_ipcc_val_id/pfile_r-2_w-8_c-2_o-3_s209294.pddl": [
+        29,
+        0.2780423164367676
+    ],
+    "rovers_ipcc_val_id/pfile_r-2_w-9_c-1_o-3_s511638.pddl": [
+        33,
+        0.278247594833374
+    ],
+    "rovers_ipcc_val_id/pfile_r-2_w-9_c-2_o-3_s712384.pddl": [
+        20,
+        0.278064489364624
+    ],
+    "rovers_ipcc_val_id/pfile_r-3_w-10_c-4_o-3_s445006.pddl": [
+        36,
+        0.294508695602417
+    ],
+    "rovers_ipcc_val_id/pfile_r-3_w-10_c-4_o-3_s572040.pddl": [
+        22,
+        0.2816498279571533
+    ],
+    "rovers_ipcc_val_id/pfile_r-3_w-11_c-2_o-3_s354382.pddl": [
+        34,
+        0.28526806831359863
+    ],
+    "rovers_ipcc_val_id/pfile_r-3_w-11_c-4_o-3_s716919.pddl": [
+        35,
+        0.3120689392089844
+    ],
+    "rovers_ipcc_val_id/pfile_r-3_w-12_c-1_o-3_s840128.pddl": [
+        33,
+        0.29137730598449707
+    ],
+    "rovers_ipcc_val_id/pfile_r-3_w-12_c-2_o-3_s46784.pddl": [
+        31,
+        0.3024125099182129
+    ],
+    "rovers_ipcc_val_id/pfile_r-3_w-12_c-4_o-3_s497558.pddl": [
+        37,
+        0.3026125431060791
+    ],
+    "rovers_ipcc_val_id/pfile_r-3_w-3_c-1_o-3_s974876.pddl": [
+        25,
+        0.2620563507080078
+    ],
+    "rovers_ipcc_val_id/pfile_r-3_w-3_c-4_o-3_s641972.pddl": [
+        31,
+        0.26918721199035645
+    ],
+    "rovers_ipcc_val_id/pfile_r-3_w-3_c-4_o-3_s823984.pddl": [
+        24,
+        0.2736070156097412
+    ],
+    "rovers_ipcc_val_id/pfile_r-3_w-4_c-3_o-3_s140103.pddl": [
+        17,
+        0.2687866687774658
+    ],
+    "rovers_ipcc_val_id/pfile_r-3_w-4_c-3_o-3_s544842.pddl": [
+        17,
+        0.2718384265899658
+    ],
+    "rovers_ipcc_val_id/pfile_r-3_w-4_c-3_o-3_s779830.pddl": [
+        18,
+        0.26702189445495605
+    ],
+    "rovers_ipcc_val_id/pfile_r-3_w-4_c-4_o-3_s96934.pddl": [
+        18,
+        0.2727320194244385
+    ],
+    "rovers_ipcc_val_id/pfile_r-3_w-5_c-1_o-3_s950044.pddl": [
+        9,
+        0.26440954208374023
+    ],
+    "rovers_ipcc_val_id/pfile_r-3_w-5_c-3_o-3_s89799.pddl": [
+        32,
+        0.2795083522796631
+    ],
+    "rovers_ipcc_val_id/pfile_r-3_w-6_c-1_o-3_s878901.pddl": [
+        29,
+        0.2781181335449219
+    ],
+    "rovers_ipcc_val_id/pfile_r-3_w-6_c-2_o-3_s241694.pddl": [
+        26,
+        0.2788510322570801
+    ],
+    "rovers_ipcc_val_id/pfile_r-3_w-7_c-2_o-3_s511178.pddl": [
+        27,
+        0.2710247039794922
+    ],
+    "rovers_ipcc_val_id/pfile_r-3_w-7_c-3_o-3_s681603.pddl": [
+        39,
+        0.28241705894470215
+    ],
+    "rovers_ipcc_val_id/pfile_r-3_w-8_c-1_o-3_s263205.pddl": [
+        24,
+        0.2718830108642578
+    ],
+    "rovers_ipcc_val_id/pfile_r-3_w-9_c-1_o-3_s359839.pddl": [
+        33,
+        0.281177282333374
+    ],
+    "rovers_ipcc_val_id/pfile_r-3_w-9_c-4_o-3_s582774.pddl": [
+        38,
+        0.28972840309143066
+    ],
+    "rovers_ipcc_val_id/pfile_r-4_w-11_c-3_o-3_s880866.pddl": [
+        42,
+        0.3123586177825928
+    ],
+    "rovers_ipcc_val_id/pfile_r-4_w-3_c-1_o-3_s653952.pddl": [
+        16,
+        0.2652773857116699
+    ],
+    "rovers_ipcc_val_id/pfile_r-4_w-7_c-4_o-3_s440784.pddl": [
+        33,
+        0.2843515872955322
+    ],
+    "rovers_ipcc_val_id/pfile_r-4_w-8_c-2_o-3_s298560.pddl": [
+        24,
+        0.29307031631469727
+    ],
+    "rovers_ipcc_val_id/pfile_r-4_w-9_c-3_o-3_s74112.pddl": [
+        18,
+        0.2895834445953369
+    ],
+    "rovers_ipcc_val_id/pfile_r-5_w-11_c-2_o-3_s302624.pddl": [
+        42,
+        0.30759286880493164
+    ],
+    "rovers_ipcc_val_id/pfile_r-5_w-3_c-1_o-3_s40596.pddl": [
+        19,
+        0.2684311866760254
+    ],
+    "rovers_ipcc_val_id/pfile_r-5_w-8_c-2_o-3_s880701.pddl": [
+        48,
+        0.28705358505249023
     ]
 }

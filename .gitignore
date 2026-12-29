@@ -189,3 +189,4 @@ campaign/STOP
 !campaign/settings.example.json
 
 campaign/worktrees/
+archive/

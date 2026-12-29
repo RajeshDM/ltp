@@ -73,10 +73,24 @@ class GlobalModel(nn.Module):
             edge_attr: torch.Tensor, u: torch.Tensor, 
             node_index: torch.Tensor) -> torch.Tensor:
         nodes_agg = self.aggr(x,index=node_index)
-        edges_agg =self.aggr(edge_attr,index=edge_index) 
+        edges_agg =self.aggr(edge_attr,index=edge_index)
+        # GABAR_GLOBAL_AGG_REF="<nodes>,<edges>" (analysis only): rescale the
+        # sums to a reference graph size, i.e. mean * reference count, so a
+        # larger test graph feeds the global MLP sums of training magnitude.
+        # Tests whether size-dependent sums are what breaks size transfer.
+        _ref = _GLOBAL_AGG_REF
+        if _ref is not None:
+            ng = u.shape[0]
+            cn = torch.bincount(node_index, minlength=ng).clamp(min=1).to(nodes_agg.dtype)
+            ce = torch.bincount(edge_index, minlength=ng).clamp(min=1).to(edges_agg.dtype)
+            nodes_agg = nodes_agg * (_ref[0] / cn)[:, None]
+            edges_agg = edges_agg * (_ref[1] / ce)[:, None]
 
         u = torch.cat([u, nodes_agg,edges_agg],dim=1)
         return self.global_mlp_2(u)
+
+_GLOBAL_AGG_REF = (tuple(float(v) for v in os.environ["GABAR_GLOBAL_AGG_REF"].split(","))
+                   if os.environ.get("GABAR_GLOBAL_AGG_REF") else None)
 
 class GlobalModel_v2(nn.Module):
     def __init__(self, n_global_features, n_hidden,num_mlp_layers,dropout=0.0):

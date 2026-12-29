@@ -1,0 +1,10 @@
+description: Full representation, training domains plus transport_ipc23 (the +Transport table with dive_loo_all3x_no_gripper and _no_logistics; 2026-12-11), spanner held out
+base: _protocol.yaml
+expid: dive_loo_all3t_no_spanner
+domains: manyblocks_ipcc_big,gripper_ipcc,miconic_ipcc,visitall_ipcc,grid_ipcc,logistics_ipcc,rovers_ipcc,transport_ipc23
+featurization: joint_chain_settle
+test_domains: spanner_ipcc@easy,spanner_ipcc@medium,spanner_ipcc@hard
+relaxed_plan: true
+goal_regression: true
+# 1000-step cap (2026-12-10): the first 500 steps are identical, so the 500-step result is recovered from the same run (steps <= 500)
+max_plan_length: 1000

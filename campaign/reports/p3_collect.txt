@@ -1,0 +1,19 @@
+[collect] MULTI-Childsnack_ipc23 | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] data ready: 2355 training graphs, 615 validation (+ 483 val_id); exiting before model construction
+[collect] MULTI-Ferry_ipc23 | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] data ready: 3062 training graphs, 646 validation (+ 785 val_id); exiting before model construction
+[collect] MULTI-Ferry_ipc23 | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] data ready: 3062 training graphs, 646 validation (+ 785 val_id); exiting before model construction
+[collect] MULTI-Floortile_ipc23 | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] data ready: 1429 training graphs, 488 validation (+ 332 val_id); exiting before model construction
+[collect] MULTI-Satellite_ipc23 | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] data ready: 1299 training graphs, 281 validation (+ 353 val_id); exiting before model construction
+[collect] MULTI-Satellite_ipc23 | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] data ready: 1299 training graphs, 281 validation (+ 353 val_id); exiting before model construction
+[collect] MULTI-Sokoban_ipc23 | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] MULTI-Sokoban_ipc23 | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] data ready: 3676 training graphs, 581 validation (+ 814 val_id); exiting before model construction
+[collect] MULTI-Transport_ipc23 | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] data ready: 3215 training graphs, 502 validation (+ 810 val_id); exiting before model construction
+[collect] MULTI-Transport_ipc23 | featurization=per_domain | planners: train=fd-lama-first eval=fd-lama-first
+[collect] data ready: 3215 training graphs, 502 validation (+ 810 val_id); exiting before model construction

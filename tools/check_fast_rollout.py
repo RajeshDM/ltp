@@ -50,6 +50,21 @@ def featurizations(space, states, kp, ka):
     mds = {"per_domain": own, "union_unseen": holes,
            "structural": build_structural_metadata(space, kp, ka)}
     mds.update({m: build_lifted_metadata(space, kp, ka, m) for m in LIFTED_MODES})
+    # The planning columns (ploi/relaxed_plan.py), appended to a featurization:
+    # the full GADAR representation, its variants, and GABAR with them.
+    from ploi import relaxed_plan as rp
+    add = {"rp": rp.add_rp_columns, "gr": rp.add_gr_columns, "gp": rp.add_gp_columns}
+    for base, columns in (("joint_chain_settle", ("rp", "gr")), ("joint_chain_settle", ("rp", "gr", "gp")),
+                          ("per_domain", ("rp", "gr", "gp")), ("union_unseen", ("rp", "gr", "gp"))):
+        # The columns are appended in place. A lifted table is a StructuralMap,
+        # which a plain copy breaks, so that one is built again.
+        md = (build_lifted_metadata(space, kp, ka, base) if base in LIFTED_MODES else
+              dict(mds[base], node_feature_to_index=dict(mds[base]["node_feature_to_index"]),
+                   edge_feature_to_index=dict(mds[base]["edge_feature_to_index"])))
+        for c in columns:
+            add[c](md)
+        mds["+".join((base,) + columns)] = md
+    mds["joint_chain_settle+rp+gr edges only"] = dict(mds["joint_chain_settle+rp+gr"], rp_edges_only=True)
     return mds
 
 
@@ -73,9 +88,11 @@ def compare(make_env, label, n_problems, n_steps, seed, kp=3, ka=6, builder_clas
     builder_class = builder_class or GraphBuilder
     ref, fast = make_env(), make_env()
     install(fast)
+    from ploi.relaxed_plan import register_env, state_info
+    register_env(ref)
     space = ref.action_space._action_predicate_to_operators
     n_states = n_graphs = 0
-    bad = []
+    bad, unreadable = [], None
     for p in range(min(n_problems, len(ref.problems))):
         ref.fix_problem_index(p)
         fast.fix_problem_index(p)
@@ -103,7 +120,13 @@ def compare(make_env, label, n_problems, n_steps, seed, kp=3, ka=6, builder_clas
                 bad.append(f"problem {p} step {k}: next state differs after {action}")
             state = a[0]
             history.append(state)
-        for name, md in featurizations(space, [s for s, _ in visited], kp, ka).items():
+        mds = featurizations(space, [s for s, _ in visited], kp, ka)
+        try:
+            state_info(visited[0][0], visited[0][0].goal, space)
+        except Exception as e:      # e.g. a negative precondition: pyperplan reads STRIPS only
+            unreadable = f"{type(e).__name__}: {str(e)[:80]}"
+            mds = {n: md for n, md in mds.items() if not (md.get('relaxed_plan'))}
+        for name, md in mds.items():
             builder = builder_class(visited[0][0].objects, visited[0][0].goal, space, md)
             for k, (s, groundings) in enumerate(visited):
                 want, _, table = state_to_graph_wrapper(
@@ -114,6 +137,8 @@ def compare(make_env, label, n_problems, n_steps, seed, kp=3, ka=6, builder_clas
                     bad.append(f"problem {p} step {k} {name}: {wrong}")
     print(f"{'ok  ' if not bad else 'DIFF'} {label}: {n_states} states, {n_graphs} graphs, "
           f"{len(bad)} differences", flush=True)
+    if unreadable:
+        print(f"     NOT compared here: the relaxed-plan columns, pyperplan cannot read the domain ({unreadable})")
     for line in bad[:5]:
         print("     " + line)
     return len(bad)
@@ -131,6 +156,8 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
     logging.disable(logging.INFO)
+    if os.environ.get("PYTHONHASHSEED") != "0":     # ploi/relaxed_plan.py requires it
+        os.execve(sys.executable, [sys.executable] + sys.argv, dict(os.environ, PYTHONHASHSEED="0"))
 
     if args.domain_file:
         from pddlgym.core import PDDLEnv

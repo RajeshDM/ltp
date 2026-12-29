@@ -1578,5 +1578,1917 @@
     "miconic_ipcc_test/pfile_p-98_f-27_v1.pddl": [
         280,
         0.19588732719421387
+    ],
+    "miconic_ipcc/pfile_p-10_f-10_v0.pddl": [
+        38,
+        0.44118380546569824
+    ],
+    "miconic_ipcc/pfile_p-10_f-11_v0.pddl": [
+        36,
+        0.3100607395172119
+    ],
+    "miconic_ipcc/pfile_p-10_f-12_v0.pddl": [
+        38,
+        0.3160736560821533
+    ],
+    "miconic_ipcc/pfile_p-10_f-13_v0.pddl": [
+        43,
+        0.3183608055114746
+    ],
+    "miconic_ipcc/pfile_p-10_f-14_v0.pddl": [
+        40,
+        0.31522274017333984
+    ],
+    "miconic_ipcc/pfile_p-10_f-15_v0.pddl": [
+        37,
+        0.321087121963501
+    ],
+    "miconic_ipcc/pfile_p-10_f-16_v0.pddl": [
+        41,
+        0.31748318672180176
+    ],
+    "miconic_ipcc/pfile_p-10_f-17_v0.pddl": [
+        33,
+        0.3189399242401123
+    ],
+    "miconic_ipcc/pfile_p-10_f-18_v0.pddl": [
+        44,
+        0.3188149929046631
+    ],
+    "miconic_ipcc/pfile_p-10_f-19_v0.pddl": [
+        41,
+        0.32308220863342285
+    ],
+    "miconic_ipcc/pfile_p-10_f-20_v0.pddl": [
+        43,
+        0.3215491771697998
+    ],
+    "miconic_ipcc/pfile_p-10_f-2_v0.pddl": [
+        22,
+        0.30109262466430664
+    ],
+    "miconic_ipcc/pfile_p-10_f-3_v0.pddl": [
+        25,
+        0.30582213401794434
+    ],
+    "miconic_ipcc/pfile_p-10_f-4_v0.pddl": [
+        27,
+        0.30730557441711426
+    ],
+    "miconic_ipcc/pfile_p-10_f-5_v0.pddl": [
+        32,
+        0.3065648078918457
+    ],
+    "miconic_ipcc/pfile_p-10_f-6_v0.pddl": [
+        30,
+        0.3016948699951172
+    ],
+    "miconic_ipcc/pfile_p-10_f-7_v0.pddl": [
+        32,
+        0.303180456161499
+    ],
+    "miconic_ipcc/pfile_p-10_f-8_v0.pddl": [
+        33,
+        0.30724048614501953
+    ],
+    "miconic_ipcc/pfile_p-10_f-9_v0.pddl": [
+        38,
+        0.30097317695617676
+    ],
+    "miconic_ipcc/pfile_p-11_f-10_v0.pddl": [
+        39,
+        0.30821752548217773
+    ],
+    "miconic_ipcc/pfile_p-11_f-11_v0.pddl": [
+        41,
+        0.3208448886871338
+    ],
+    "miconic_ipcc/pfile_p-11_f-12_v0.pddl": [
+        41,
+        0.30751514434814453
+    ],
+    "miconic_ipcc/pfile_p-11_f-13_v0.pddl": [
+        45,
+        0.3123767375946045
+    ],
+    "miconic_ipcc/pfile_p-11_f-14_v0.pddl": [
+        43,
+        0.3231937885284424
+    ],
+    "miconic_ipcc/pfile_p-11_f-15_v0.pddl": [
+        47,
+        0.31868553161621094
+    ],
+    "miconic_ipcc/pfile_p-11_f-16_v0.pddl": [
+        43,
+        0.3228156566619873
+    ],
+    "miconic_ipcc/pfile_p-11_f-17_v0.pddl": [
+        39,
+        0.31786394119262695
+    ],
+    "miconic_ipcc/pfile_p-11_f-18_v0.pddl": [
+        49,
+        0.33158063888549805
+    ],
+    "miconic_ipcc/pfile_p-11_f-19_v0.pddl": [
+        46,
+        0.32549262046813965
+    ],
+    "miconic_ipcc/pfile_p-11_f-20_v0.pddl": [
+        43,
+        0.33116960525512695
+    ],
+    "miconic_ipcc/pfile_p-11_f-2_v0.pddl": [
+        24,
+        0.2967798709869385
+    ],
+    "miconic_ipcc/pfile_p-11_f-3_v0.pddl": [
+        27,
+        0.30503058433532715
+    ],
+    "miconic_ipcc/pfile_p-11_f-4_v0.pddl": [
+        30,
+        0.297682523727417
+    ],
+    "miconic_ipcc/pfile_p-11_f-5_v0.pddl": [
+        30,
+        0.2975649833679199
+    ],
+    "miconic_ipcc/pfile_p-11_f-6_v0.pddl": [
+        33,
+        0.31371259689331055
+    ],
+    "miconic_ipcc/pfile_p-11_f-7_v0.pddl": [
+        33,
+        0.3041419982910156
+    ],
+    "miconic_ipcc/pfile_p-11_f-8_v0.pddl": [
+        39,
+        0.30432653427124023
+    ],
+    "miconic_ipcc/pfile_p-11_f-9_v0.pddl": [
+        39,
+        0.31543564796447754
+    ],
+    "miconic_ipcc/pfile_p-12_f-10_v0.pddl": [
+        42,
+        0.3129439353942871
+    ],
+    "miconic_ipcc/pfile_p-12_f-11_v0.pddl": [
+        41,
+        0.30928730964660645
+    ],
+    "miconic_ipcc/pfile_p-12_f-12_v0.pddl": [
+        41,
+        0.3163423538208008
+    ],
+    "miconic_ipcc/pfile_p-12_f-13_v0.pddl": [
+        44,
+        0.31366467475891113
+    ],
+    "miconic_ipcc/pfile_p-12_f-14_v0.pddl": [
+        48,
+        0.3122138977050781
+    ],
+    "miconic_ipcc/pfile_p-12_f-15_v0.pddl": [
+        44,
+        0.3157498836517334
+    ],
+    "miconic_ipcc/pfile_p-12_f-16_v0.pddl": [
+        46,
+        0.31642937660217285
+    ],
+    "miconic_ipcc/pfile_p-12_f-17_v0.pddl": [
+        48,
+        0.3184700012207031
+    ],
+    "miconic_ipcc/pfile_p-12_f-18_v0.pddl": [
+        49,
+        0.3287081718444824
+    ],
+    "miconic_ipcc/pfile_p-12_f-19_v0.pddl": [
+        50,
+        0.32383179664611816
+    ],
+    "miconic_ipcc/pfile_p-12_f-20_v0.pddl": [
+        54,
+        0.33805155754089355
+    ],
+    "miconic_ipcc/pfile_p-12_f-2_v0.pddl": [
+        26,
+        0.3025529384613037
+    ],
+    "miconic_ipcc/pfile_p-12_f-3_v0.pddl": [
+        28,
+        0.30658459663391113
+    ],
+    "miconic_ipcc/pfile_p-12_f-4_v0.pddl": [
+        32,
+        0.32779741287231445
+    ],
+    "miconic_ipcc/pfile_p-12_f-5_v0.pddl": [
+        35,
+        0.3057749271392822
+    ],
+    "miconic_ipcc/pfile_p-12_f-6_v0.pddl": [
+        34,
+        0.31250977516174316
+    ],
+    "miconic_ipcc/pfile_p-12_f-7_v0.pddl": [
+        37,
+        0.3139657974243164
+    ],
+    "miconic_ipcc/pfile_p-12_f-8_v0.pddl": [
+        39,
+        0.3090338706970215
+    ],
+    "miconic_ipcc/pfile_p-12_f-9_v0.pddl": [
+        45,
+        0.31126832962036133
+    ],
+    "miconic_ipcc/pfile_p-1_f-10_v0.pddl": [
+        3,
+        0.2983572483062744
+    ],
+    "miconic_ipcc/pfile_p-1_f-11_v0.pddl": [
+        5,
+        0.31238245964050293
+    ],
+    "miconic_ipcc/pfile_p-1_f-12_v0.pddl": [
+        3,
+        0.3018374443054199
+    ],
+    "miconic_ipcc/pfile_p-1_f-13_v0.pddl": [
+        4,
+        0.3022303581237793
+    ],
+    "miconic_ipcc/pfile_p-1_f-14_v0.pddl": [
+        5,
+        0.3124699592590332
+    ],
+    "miconic_ipcc/pfile_p-1_f-15_v0.pddl": [
+        5,
+        0.3037288188934326
+    ],
+    "miconic_ipcc/pfile_p-1_f-16_v0.pddl": [
+        5,
+        0.3102700710296631
+    ],
+    "miconic_ipcc/pfile_p-1_f-17_v0.pddl": [
+        5,
+        0.30770087242126465
+    ],
+    "miconic_ipcc/pfile_p-1_f-18_v0.pddl": [
+        3,
+        0.30937719345092773
+    ],
+    "miconic_ipcc/pfile_p-1_f-19_v0.pddl": [
+        3,
+        0.31433892250061035
+    ],
+    "miconic_ipcc/pfile_p-1_f-20_v0.pddl": [
+        5,
+        0.3149535655975342
+    ],
+    "miconic_ipcc/pfile_p-1_f-2_v0.pddl": [
+        3,
+        0.2908518314361572
+    ],
+    "miconic_ipcc/pfile_p-1_f-3_v0.pddl": [
+        4,
+        0.3073294162750244
+    ],
+    "miconic_ipcc/pfile_p-1_f-4_v0.pddl": [
+        4,
+        0.30809760093688965
+    ],
+    "miconic_ipcc/pfile_p-1_f-5_v0.pddl": [
+        4,
+        0.30632543563842773
+    ],
+    "miconic_ipcc/pfile_p-1_f-6_v0.pddl": [
+        3,
+        0.30014944076538086
+    ],
+    "miconic_ipcc/pfile_p-1_f-7_v0.pddl": [
+        3,
+        0.2996702194213867
+    ],
+    "miconic_ipcc/pfile_p-1_f-8_v0.pddl": [
+        5,
+        0.3093874454498291
+    ],
+    "miconic_ipcc/pfile_p-1_f-9_v0.pddl": [
+        4,
+        0.3035886287689209
+    ],
+    "miconic_ipcc/pfile_p-2_f-10_v0.pddl": [
+        10,
+        0.30812835693359375
+    ],
+    "miconic_ipcc/pfile_p-2_f-11_v0.pddl": [
+        9,
+        0.305222749710083
+    ],
+    "miconic_ipcc/pfile_p-2_f-12_v0.pddl": [
+        8,
+        0.3001863956451416
+    ],
+    "miconic_ipcc/pfile_p-2_f-13_v0.pddl": [
+        8,
+        0.30271100997924805
+    ],
+    "miconic_ipcc/pfile_p-2_f-14_v0.pddl": [
+        7,
+        0.30708861351013184
+    ],
+    "miconic_ipcc/pfile_p-2_f-15_v0.pddl": [
+        10,
+        0.31218433380126953
+    ],
+    "miconic_ipcc/pfile_p-2_f-16_v0.pddl": [
+        11,
+        0.3413662910461426
+    ],
+    "miconic_ipcc/pfile_p-2_f-17_v0.pddl": [
+        11,
+        0.30609893798828125
+    ],
+    "miconic_ipcc/pfile_p-2_f-18_v0.pddl": [
+        9,
+        0.3125004768371582
+    ],
+    "miconic_ipcc/pfile_p-2_f-19_v0.pddl": [
+        10,
+        0.3107442855834961
+    ],
+    "miconic_ipcc/pfile_p-2_f-20_v0.pddl": [
+        11,
+        0.3112056255340576
+    ],
+    "miconic_ipcc/pfile_p-2_f-2_v0.pddl": [
+        5,
+        0.30246734619140625
+    ],
+    "miconic_ipcc/pfile_p-2_f-3_v0.pddl": [
+        6,
+        0.2919480800628662
+    ],
+    "miconic_ipcc/pfile_p-2_f-4_v0.pddl": [
+        6,
+        0.30682992935180664
+    ],
+    "miconic_ipcc/pfile_p-2_f-5_v0.pddl": [
+        8,
+        0.30251526832580566
+    ],
+    "miconic_ipcc/pfile_p-2_f-6_v0.pddl": [
+        8,
+        0.2984166145324707
+    ],
+    "miconic_ipcc/pfile_p-2_f-7_v0.pddl": [
+        9,
+        0.3071467876434326
+    ],
+    "miconic_ipcc/pfile_p-2_f-8_v0.pddl": [
+        8,
+        0.3064851760864258
+    ],
+    "miconic_ipcc/pfile_p-2_f-9_v0.pddl": [
+        10,
+        0.30783748626708984
+    ],
+    "miconic_ipcc/pfile_p-3_f-10_v0.pddl": [
+        14,
+        0.3070385456085205
+    ],
+    "miconic_ipcc/pfile_p-3_f-11_v0.pddl": [
+        11,
+        0.30122971534729004
+    ],
+    "miconic_ipcc/pfile_p-3_f-12_v0.pddl": [
+        13,
+        0.31516337394714355
+    ],
+    "miconic_ipcc/pfile_p-3_f-13_v0.pddl": [
+        15,
+        0.31299281120300293
+    ],
+    "miconic_ipcc/pfile_p-3_f-14_v0.pddl": [
+        12,
+        0.3101353645324707
+    ],
+    "miconic_ipcc/pfile_p-3_f-15_v0.pddl": [
+        11,
+        0.30784106254577637
+    ],
+    "miconic_ipcc/pfile_p-3_f-16_v0.pddl": [
+        13,
+        0.32000041007995605
+    ],
+    "miconic_ipcc/pfile_p-3_f-17_v0.pddl": [
+        12,
+        0.31215834617614746
+    ],
+    "miconic_ipcc/pfile_p-3_f-18_v0.pddl": [
+        12,
+        0.3226461410522461
+    ],
+    "miconic_ipcc/pfile_p-3_f-19_v0.pddl": [
+        16,
+        0.31990575790405273
+    ],
+    "miconic_ipcc/pfile_p-3_f-20_v0.pddl": [
+        14,
+        0.3183863162994385
+    ],
+    "miconic_ipcc/pfile_p-3_f-2_v0.pddl": [
+        8,
+        0.303483247756958
+    ],
+    "miconic_ipcc/pfile_p-3_f-3_v0.pddl": [
+        9,
+        0.3089621067047119
+    ],
+    "miconic_ipcc/pfile_p-3_f-4_v0.pddl": [
+        10,
+        0.30536413192749023
+    ],
+    "miconic_ipcc/pfile_p-3_f-5_v0.pddl": [
+        10,
+        0.30622172355651855
+    ],
+    "miconic_ipcc/pfile_p-3_f-6_v0.pddl": [
+        12,
+        0.30661654472351074
+    ],
+    "miconic_ipcc/pfile_p-3_f-7_v0.pddl": [
+        12,
+        0.3034939765930176
+    ],
+    "miconic_ipcc/pfile_p-3_f-8_v0.pddl": [
+        11,
+        0.3026454448699951
+    ],
+    "miconic_ipcc/pfile_p-3_f-9_v0.pddl": [
+        11,
+        0.30730652809143066
+    ],
+    "miconic_ipcc/pfile_p-4_f-10_v0.pddl": [
+        14,
+        0.33561182022094727
+    ],
+    "miconic_ipcc/pfile_p-4_f-11_v0.pddl": [
+        15,
+        0.300933837890625
+    ],
+    "miconic_ipcc/pfile_p-4_f-12_v0.pddl": [
+        16,
+        0.31054067611694336
+    ],
+    "miconic_ipcc/pfile_p-4_f-13_v0.pddl": [
+        14,
+        0.30785679817199707
+    ],
+    "miconic_ipcc/pfile_p-4_f-14_v0.pddl": [
+        21,
+        0.30878210067749023
+    ],
+    "miconic_ipcc/pfile_p-4_f-15_v0.pddl": [
+        19,
+        0.3209652900695801
+    ],
+    "miconic_ipcc/pfile_p-4_f-16_v0.pddl": [
+        18,
+        0.31133317947387695
+    ],
+    "miconic_ipcc/pfile_p-4_f-17_v0.pddl": [
+        17,
+        0.3229947090148926
+    ],
+    "miconic_ipcc/pfile_p-4_f-18_v0.pddl": [
+        22,
+        0.31238532066345215
+    ],
+    "miconic_ipcc/pfile_p-4_f-19_v0.pddl": [
+        13,
+        0.32048702239990234
+    ],
+    "miconic_ipcc/pfile_p-4_f-20_v0.pddl": [
+        21,
+        0.3341541290283203
+    ],
+    "miconic_ipcc/pfile_p-4_f-2_v0.pddl": [
+        9,
+        0.30609679222106934
+    ],
+    "miconic_ipcc/pfile_p-4_f-3_v0.pddl": [
+        11,
+        0.29979467391967773
+    ],
+    "miconic_ipcc/pfile_p-4_f-4_v0.pddl": [
+        11,
+        0.3049485683441162
+    ],
+    "miconic_ipcc/pfile_p-4_f-5_v0.pddl": [
+        12,
+        0.2992069721221924
+    ],
+    "miconic_ipcc/pfile_p-4_f-6_v0.pddl": [
+        16,
+        0.3114504814147949
+    ],
+    "miconic_ipcc/pfile_p-4_f-7_v0.pddl": [
+        18,
+        0.30036330223083496
+    ],
+    "miconic_ipcc/pfile_p-4_f-8_v0.pddl": [
+        15,
+        0.29648780822753906
+    ],
+    "miconic_ipcc/pfile_p-4_f-9_v0.pddl": [
+        12,
+        0.3071475028991699
+    ],
+    "miconic_ipcc/pfile_p-5_f-10_v0.pddl": [
+        22,
+        0.3019120693206787
+    ],
+    "miconic_ipcc/pfile_p-5_f-11_v0.pddl": [
+        22,
+        0.3024599552154541
+    ],
+    "miconic_ipcc/pfile_p-5_f-12_v0.pddl": [
+        26,
+        0.31773900985717773
+    ],
+    "miconic_ipcc/pfile_p-5_f-13_v0.pddl": [
+        26,
+        0.3074307441711426
+    ],
+    "miconic_ipcc/pfile_p-5_f-14_v0.pddl": [
+        17,
+        0.3085970878601074
+    ],
+    "miconic_ipcc/pfile_p-5_f-15_v0.pddl": [
+        24,
+        0.3155243396759033
+    ],
+    "miconic_ipcc/pfile_p-5_f-16_v0.pddl": [
+        22,
+        0.31877851486206055
+    ],
+    "miconic_ipcc/pfile_p-5_f-17_v0.pddl": [
+        21,
+        0.3127620220184326
+    ],
+    "miconic_ipcc/pfile_p-5_f-18_v0.pddl": [
+        27,
+        0.31558656692504883
+    ],
+    "miconic_ipcc/pfile_p-5_f-19_v0.pddl": [
+        21,
+        0.3196907043457031
+    ],
+    "miconic_ipcc/pfile_p-5_f-20_v0.pddl": [
+        23,
+        0.31928300857543945
+    ],
+    "miconic_ipcc/pfile_p-5_f-2_v0.pddl": [
+        12,
+        0.31180381774902344
+    ],
+    "miconic_ipcc/pfile_p-5_f-3_v0.pddl": [
+        13,
+        0.30026841163635254
+    ],
+    "miconic_ipcc/pfile_p-5_f-4_v0.pddl": [
+        15,
+        0.30014538764953613
+    ],
+    "miconic_ipcc/pfile_p-5_f-5_v0.pddl": [
+        18,
+        0.31095242500305176
+    ],
+    "miconic_ipcc/pfile_p-5_f-6_v0.pddl": [
+        16,
+        0.30100512504577637
+    ],
+    "miconic_ipcc/pfile_p-5_f-7_v0.pddl": [
+        21,
+        0.2996189594268799
+    ],
+    "miconic_ipcc/pfile_p-5_f-8_v0.pddl": [
+        21,
+        0.30733585357666016
+    ],
+    "miconic_ipcc/pfile_p-5_f-9_v0.pddl": [
+        20,
+        0.30637383460998535
+    ],
+    "miconic_ipcc/pfile_p-6_f-10_v0.pddl": [
+        22,
+        0.3044605255126953
+    ],
+    "miconic_ipcc/pfile_p-6_f-11_v0.pddl": [
+        24,
+        0.30147385597229004
+    ],
+    "miconic_ipcc/pfile_p-6_f-12_v0.pddl": [
+        24,
+        0.3217642307281494
+    ],
+    "miconic_ipcc/pfile_p-6_f-13_v0.pddl": [
+        28,
+        0.3116569519042969
+    ],
+    "miconic_ipcc/pfile_p-6_f-14_v0.pddl": [
+        30,
+        0.30977725982666016
+    ],
+    "miconic_ipcc/pfile_p-6_f-15_v0.pddl": [
+        28,
+        0.3136270046234131
+    ],
+    "miconic_ipcc/pfile_p-6_f-16_v0.pddl": [
+        26,
+        0.3205142021179199
+    ],
+    "miconic_ipcc/pfile_p-6_f-17_v0.pddl": [
+        23,
+        0.3168601989746094
+    ],
+    "miconic_ipcc/pfile_p-6_f-18_v0.pddl": [
+        26,
+        0.3154463768005371
+    ],
+    "miconic_ipcc/pfile_p-6_f-19_v0.pddl": [
+        27,
+        0.3208637237548828
+    ],
+    "miconic_ipcc/pfile_p-6_f-20_v0.pddl": [
+        26,
+        0.326632022857666
+    ],
+    "miconic_ipcc/pfile_p-6_f-2_v0.pddl": [
+        14,
+        0.3047447204589844
+    ],
+    "miconic_ipcc/pfile_p-6_f-3_v0.pddl": [
+        15,
+        0.3096742630004883
+    ],
+    "miconic_ipcc/pfile_p-6_f-4_v0.pddl": [
+        20,
+        0.3082132339477539
+    ],
+    "miconic_ipcc/pfile_p-6_f-5_v0.pddl": [
+        21,
+        0.3217647075653076
+    ],
+    "miconic_ipcc/pfile_p-6_f-6_v0.pddl": [
+        22,
+        0.3014860153198242
+    ],
+    "miconic_ipcc/pfile_p-6_f-7_v0.pddl": [
+        23,
+        0.3062398433685303
+    ],
+    "miconic_ipcc/pfile_p-6_f-8_v0.pddl": [
+        21,
+        0.3064894676208496
+    ],
+    "miconic_ipcc/pfile_p-6_f-9_v0.pddl": [
+        24,
+        0.3107032775878906
+    ],
+    "miconic_ipcc/pfile_p-7_f-10_v0.pddl": [
+        27,
+        0.31605052947998047
+    ],
+    "miconic_ipcc/pfile_p-7_f-11_v0.pddl": [
+        31,
+        0.3081490993499756
+    ],
+    "miconic_ipcc/pfile_p-7_f-12_v0.pddl": [
+        27,
+        0.30566978454589844
+    ],
+    "miconic_ipcc/pfile_p-7_f-13_v0.pddl": [
+        26,
+        0.31902313232421875
+    ],
+    "miconic_ipcc/pfile_p-7_f-14_v0.pddl": [
+        33,
+        0.34255027770996094
+    ],
+    "miconic_ipcc/pfile_p-7_f-15_v0.pddl": [
+        30,
+        0.31629467010498047
+    ],
+    "miconic_ipcc/pfile_p-7_f-16_v0.pddl": [
+        29,
+        0.3290748596191406
+    ],
+    "miconic_ipcc/pfile_p-7_f-17_v0.pddl": [
+        33,
+        0.31719279289245605
+    ],
+    "miconic_ipcc/pfile_p-7_f-18_v0.pddl": [
+        32,
+        0.3264007568359375
+    ],
+    "miconic_ipcc/pfile_p-7_f-19_v0.pddl": [
+        28,
+        0.3190431594848633
+    ],
+    "miconic_ipcc/pfile_p-7_f-20_v0.pddl": [
+        37,
+        0.3247215747833252
+    ],
+    "miconic_ipcc/pfile_p-7_f-2_v0.pddl": [
+        16,
+        0.3098430633544922
+    ],
+    "miconic_ipcc/pfile_p-7_f-3_v0.pddl": [
+        18,
+        0.30754661560058594
+    ],
+    "miconic_ipcc/pfile_p-7_f-4_v0.pddl": [
+        21,
+        0.30161404609680176
+    ],
+    "miconic_ipcc/pfile_p-7_f-5_v0.pddl": [
+        21,
+        0.3111708164215088
+    ],
+    "miconic_ipcc/pfile_p-7_f-6_v0.pddl": [
+        24,
+        0.2983407974243164
+    ],
+    "miconic_ipcc/pfile_p-7_f-7_v0.pddl": [
+        24,
+        0.3049321174621582
+    ],
+    "miconic_ipcc/pfile_p-7_f-8_v0.pddl": [
+        28,
+        0.3097348213195801
+    ],
+    "miconic_ipcc/pfile_p-7_f-9_v0.pddl": [
+        28,
+        0.3033590316772461
+    ],
+    "miconic_ipcc/pfile_p-8_f-10_v0.pddl": [
+        27,
+        0.30492496490478516
+    ],
+    "miconic_ipcc/pfile_p-8_f-11_v0.pddl": [
+        28,
+        0.31119561195373535
+    ],
+    "miconic_ipcc/pfile_p-8_f-12_v0.pddl": [
+        31,
+        0.3082752227783203
+    ],
+    "miconic_ipcc/pfile_p-8_f-13_v0.pddl": [
+        30,
+        0.3115956783294678
+    ],
+    "miconic_ipcc/pfile_p-8_f-14_v0.pddl": [
+        35,
+        0.3197975158691406
+    ],
+    "miconic_ipcc/pfile_p-8_f-15_v0.pddl": [
+        29,
+        0.3162813186645508
+    ],
+    "miconic_ipcc/pfile_p-8_f-16_v0.pddl": [
+        37,
+        0.3210482597351074
+    ],
+    "miconic_ipcc/pfile_p-8_f-17_v0.pddl": [
+        36,
+        0.3155357837677002
+    ],
+    "miconic_ipcc/pfile_p-8_f-18_v0.pddl": [
+        35,
+        0.32182836532592773
+    ],
+    "miconic_ipcc/pfile_p-8_f-19_v0.pddl": [
+        35,
+        0.32089805603027344
+    ],
+    "miconic_ipcc/pfile_p-8_f-20_v0.pddl": [
+        36,
+        0.32436299324035645
+    ],
+    "miconic_ipcc/pfile_p-8_f-2_v0.pddl": [
+        18,
+        0.3071613311767578
+    ],
+    "miconic_ipcc/pfile_p-8_f-3_v0.pddl": [
+        21,
+        0.32816243171691895
+    ],
+    "miconic_ipcc/pfile_p-8_f-4_v0.pddl": [
+        23,
+        0.3270852565765381
+    ],
+    "miconic_ipcc/pfile_p-8_f-5_v0.pddl": [
+        25,
+        0.32700371742248535
+    ],
+    "miconic_ipcc/pfile_p-8_f-6_v0.pddl": [
+        26,
+        0.33285069465637207
+    ],
+    "miconic_ipcc/pfile_p-8_f-7_v0.pddl": [
+        25,
+        0.3350796699523926
+    ],
+    "miconic_ipcc/pfile_p-8_f-8_v0.pddl": [
+        25,
+        0.3270606994628906
+    ],
+    "miconic_ipcc/pfile_p-8_f-9_v0.pddl": [
+        30,
+        0.32752418518066406
+    ],
+    "miconic_ipcc/pfile_p-9_f-10_v0.pddl": [
+        30,
+        0.3339228630065918
+    ],
+    "miconic_ipcc/pfile_p-9_f-11_v0.pddl": [
+        37,
+        0.3345627784729004
+    ],
+    "miconic_ipcc/pfile_p-9_f-12_v0.pddl": [
+        34,
+        0.3301053047180176
+    ],
+    "miconic_ipcc/pfile_p-9_f-13_v0.pddl": [
+        35,
+        0.33472490310668945
+    ],
+    "miconic_ipcc/pfile_p-9_f-14_v0.pddl": [
+        39,
+        0.3331491947174072
+    ],
+    "miconic_ipcc/pfile_p-9_f-15_v0.pddl": [
+        37,
+        0.32903528213500977
+    ],
+    "miconic_ipcc/pfile_p-9_f-16_v0.pddl": [
+        45,
+        0.3363180160522461
+    ],
+    "miconic_ipcc/pfile_p-9_f-17_v0.pddl": [
+        39,
+        0.3396444320678711
+    ],
+    "miconic_ipcc/pfile_p-9_f-18_v0.pddl": [
+        32,
+        0.33661818504333496
+    ],
+    "miconic_ipcc/pfile_p-9_f-19_v0.pddl": [
+        36,
+        0.34829163551330566
+    ],
+    "miconic_ipcc/pfile_p-9_f-20_v0.pddl": [
+        38,
+        0.3542778491973877
+    ],
+    "miconic_ipcc/pfile_p-9_f-2_v0.pddl": [
+        20,
+        0.315903902053833
+    ],
+    "miconic_ipcc/pfile_p-9_f-3_v0.pddl": [
+        22,
+        0.33926868438720703
+    ],
+    "miconic_ipcc/pfile_p-9_f-4_v0.pddl": [
+        25,
+        0.32396745681762695
+    ],
+    "miconic_ipcc/pfile_p-9_f-5_v0.pddl": [
+        27,
+        0.34508204460144043
+    ],
+    "miconic_ipcc/pfile_p-9_f-6_v0.pddl": [
+        23,
+        0.3251960277557373
+    ],
+    "miconic_ipcc/pfile_p-9_f-7_v0.pddl": [
+        28,
+        0.33031296730041504
+    ],
+    "miconic_ipcc/pfile_p-9_f-8_v0.pddl": [
+        29,
+        0.32460737228393555
+    ],
+    "miconic_ipcc/pfile_p-9_f-9_v0.pddl": [
+        34,
+        0.32137203216552734
+    ],
+    "miconic_ipcc_val_ood/pfile_p-13_f-12_v252.pddl": [
+        46,
+        0.42490196228027344
+    ],
+    "miconic_ipcc_val_ood/pfile_p-13_f-13_v284335.pddl": [
+        57,
+        0.2838730812072754
+    ],
+    "miconic_ipcc_val_ood/pfile_p-13_f-15_v306568.pddl": [
+        51,
+        0.2832374572753906
+    ],
+    "miconic_ipcc_val_ood/pfile_p-13_f-15_v613526.pddl": [
+        52,
+        0.2844429016113281
+    ],
+    "miconic_ipcc_val_ood/pfile_p-13_f-16_v295818.pddl": [
+        59,
+        0.289628267288208
+    ],
+    "miconic_ipcc_val_ood/pfile_p-13_f-16_v72110.pddl": [
+        54,
+        0.2832627296447754
+    ],
+    "miconic_ipcc_val_ood/pfile_p-13_f-19_v984274.pddl": [
+        54,
+        0.29044413566589355
+    ],
+    "miconic_ipcc_val_ood/pfile_p-13_f-23_v9464.pddl": [
+        55,
+        0.29666638374328613
+    ],
+    "miconic_ipcc_val_ood/pfile_p-14_f-11_v884588.pddl": [
+        47,
+        0.2793314456939697
+    ],
+    "miconic_ipcc_val_ood/pfile_p-14_f-12_v127779.pddl": [
+        47,
+        0.27924442291259766
+    ],
+    "miconic_ipcc_val_ood/pfile_p-14_f-14_v514146.pddl": [
+        55,
+        0.2842521667480469
+    ],
+    "miconic_ipcc_val_ood/pfile_p-14_f-17_v923113.pddl": [
+        58,
+        0.28678345680236816
+    ],
+    "miconic_ipcc_val_ood/pfile_p-14_f-18_v703819.pddl": [
+        49,
+        0.28562140464782715
+    ],
+    "miconic_ipcc_val_ood/pfile_p-14_f-19_v977178.pddl": [
+        57,
+        0.28833818435668945
+    ],
+    "miconic_ipcc_val_ood/pfile_p-14_f-20_v268420.pddl": [
+        57,
+        0.289989709854126
+    ],
+    "miconic_ipcc_val_ood/pfile_p-15_f-11_v963951.pddl": [
+        51,
+        0.2779247760772705
+    ],
+    "miconic_ipcc_val_ood/pfile_p-15_f-14_v168697.pddl": [
+        54,
+        0.28197288513183594
+    ],
+    "miconic_ipcc_val_ood/pfile_p-15_f-14_v750304.pddl": [
+        54,
+        0.2807903289794922
+    ],
+    "miconic_ipcc_val_ood/pfile_p-15_f-14_v893458.pddl": [
+        57,
+        0.28502631187438965
+    ],
+    "miconic_ipcc_val_ood/pfile_p-15_f-17_v26104.pddl": [
+        64,
+        0.2926325798034668
+    ],
+    "miconic_ipcc_val_ood/pfile_p-15_f-18_v342581.pddl": [
+        63,
+        0.2887763977050781
+    ],
+    "miconic_ipcc_val_ood/pfile_p-15_f-19_v710317.pddl": [
+        62,
+        0.2959482669830322
+    ],
+    "miconic_ipcc_val_ood/pfile_p-16_f-11_v390879.pddl": [
+        57,
+        0.28122663497924805
+    ],
+    "miconic_ipcc_val_ood/pfile_p-16_f-11_v500669.pddl": [
+        56,
+        0.28147077560424805
+    ],
+    "miconic_ipcc_val_ood/pfile_p-16_f-11_v561878.pddl": [
+        54,
+        0.2811431884765625
+    ],
+    "miconic_ipcc_val_ood/pfile_p-16_f-13_v133772.pddl": [
+        56,
+        0.283435583114624
+    ],
+    "miconic_ipcc_val_ood/pfile_p-16_f-13_v603114.pddl": [
+        49,
+        0.28196191787719727
+    ],
+    "miconic_ipcc_val_ood/pfile_p-16_f-18_v232019.pddl": [
+        65,
+        0.28833818435668945
+    ],
+    "miconic_ipcc_val_ood/pfile_p-16_f-20_v677693.pddl": [
+        64,
+        0.29492712020874023
+    ],
+    "miconic_ipcc_val_ood/pfile_p-17_f-12_v982854.pddl": [
+        54,
+        0.2813866138458252
+    ],
+    "miconic_ipcc_val_ood/pfile_p-17_f-14_v318065.pddl": [
+        59,
+        0.28531575202941895
+    ],
+    "miconic_ipcc_val_ood/pfile_p-17_f-14_v605659.pddl": [
+        63,
+        0.2875101566314697
+    ],
+    "miconic_ipcc_val_ood/pfile_p-17_f-19_v612795.pddl": [
+        65,
+        0.29552793502807617
+    ],
+    "miconic_ipcc_val_ood/pfile_p-17_f-21_v416651.pddl": [
+        66,
+        0.29671645164489746
+    ],
+    "miconic_ipcc_val_ood/pfile_p-17_f-25_v260547.pddl": [
+        68,
+        0.30266523361206055
+    ],
+    "miconic_ipcc_val_ood/pfile_p-17_f-25_v469815.pddl": [
+        73,
+        0.3037867546081543
+    ],
+    "miconic_ipcc_val_ood/pfile_p-18_f-11_v277341.pddl": [
+        59,
+        0.28464365005493164
+    ],
+    "miconic_ipcc_val_ood/pfile_p-18_f-15_v487127.pddl": [
+        63,
+        0.28426051139831543
+    ],
+    "miconic_ipcc_val_ood/pfile_p-18_f-15_v744097.pddl": [
+        68,
+        0.28650569915771484
+    ],
+    "miconic_ipcc_val_ood/pfile_p-18_f-15_v825551.pddl": [
+        66,
+        0.2851076126098633
+    ],
+    "miconic_ipcc_val_ood/pfile_p-18_f-17_v870194.pddl": [
+        61,
+        0.29080677032470703
+    ],
+    "miconic_ipcc_val_ood/pfile_p-18_f-19_v514438.pddl": [
+        73,
+        0.29351377487182617
+    ],
+    "miconic_ipcc_val_ood/pfile_p-18_f-19_v941421.pddl": [
+        64,
+        0.2924628257751465
+    ],
+    "miconic_ipcc_val_ood/pfile_p-19_f-12_v958319.pddl": [
+        64,
+        0.28583788871765137
+    ],
+    "miconic_ipcc_val_ood/pfile_p-19_f-14_v635131.pddl": [
+        64,
+        0.2819201946258545
+    ],
+    "miconic_ipcc_val_ood/pfile_p-19_f-14_v840683.pddl": [
+        67,
+        0.2814919948577881
+    ],
+    "miconic_ipcc_val_ood/pfile_p-19_f-14_v934655.pddl": [
+        67,
+        0.28606748580932617
+    ],
+    "miconic_ipcc_val_ood/pfile_p-19_f-15_v446441.pddl": [
+        64,
+        0.2885091304779053
+    ],
+    "miconic_ipcc_val_ood/pfile_p-19_f-15_v658182.pddl": [
+        69,
+        0.28394150733947754
+    ],
+    "miconic_ipcc_val_ood/pfile_p-19_f-16_v709820.pddl": [
+        67,
+        0.29021525382995605
+    ],
+    "miconic_ipcc_test_easy/pfile_p-20_f-24_v749348.pddl": [
+        70,
+        0.3080775737762451
+    ],
+    "miconic_ipcc_test_easy/pfile_p-20_f-27_v543820.pddl": [
+        86,
+        0.31890034675598145
+    ],
+    "miconic_ipcc_test_easy/pfile_p-20_f-28_v197479.pddl": [
+        82,
+        0.3128697872161865
+    ],
+    "miconic_ipcc_test_easy/pfile_p-21_f-17_v700141.pddl": [
+        77,
+        0.295088529586792
+    ],
+    "miconic_ipcc_test_easy/pfile_p-21_f-25_v128570.pddl": [
+        91,
+        0.31601738929748535
+    ],
+    "miconic_ipcc_test_easy/pfile_p-21_f-26_v31589.pddl": [
+        84,
+        0.3198070526123047
+    ],
+    "miconic_ipcc_test_easy/pfile_p-22_f-11_v1.pddl": [
+        67,
+        0.2876248359680176
+    ],
+    "miconic_ipcc_test_easy/pfile_p-22_f-14_v1.pddl": [
+        73,
+        0.288226842880249
+    ],
+    "miconic_ipcc_test_easy/pfile_p-22_f-17_v1.pddl": [
+        82,
+        0.2979006767272949
+    ],
+    "miconic_ipcc_test_easy/pfile_p-23_f-18_v340118.pddl": [
+        82,
+        0.29787158966064453
+    ],
+    "miconic_ipcc_test_easy/pfile_p-23_f-18_v941957.pddl": [
+        81,
+        0.2977468967437744
+    ],
+    "miconic_ipcc_test_easy/pfile_p-23_f-20_v32886.pddl": [
+        85,
+        0.2955000400543213
+    ],
+    "miconic_ipcc_test_easy/pfile_p-24_f-14_v657986.pddl": [
+        82,
+        0.2892491817474365
+    ],
+    "miconic_ipcc_test_easy/pfile_p-24_f-15_v372965.pddl": [
+        79,
+        0.29399943351745605
+    ],
+    "miconic_ipcc_test_easy/pfile_p-24_f-22_v269906.pddl": [
+        94,
+        0.3058583736419678
+    ],
+    "miconic_ipcc_test_easy/pfile_p-25_f-19_v687946.pddl": [
+        88,
+        0.29749584197998047
+    ],
+    "miconic_ipcc_test_easy/pfile_p-25_f-21_v36787.pddl": [
+        94,
+        0.30487871170043945
+    ],
+    "miconic_ipcc_test_easy/pfile_p-25_f-28_v90365.pddl": [
+        102,
+        0.33291053771972656
+    ],
+    "miconic_ipcc_test_easy/pfile_p-26_f-13_v683068.pddl": [
+        84,
+        0.29442620277404785
+    ],
+    "miconic_ipcc_test_easy/pfile_p-26_f-19_v483548.pddl": [
+        96,
+        0.30797410011291504
+    ],
+    "miconic_ipcc_test_easy/pfile_p-26_f-20_v573649.pddl": [
+        93,
+        0.30817723274230957
+    ],
+    "miconic_ipcc_test_easy/pfile_p-27_f-11_v1.pddl": [
+        82,
+        0.2850949764251709
+    ],
+    "miconic_ipcc_test_easy/pfile_p-27_f-14_v1.pddl": [
+        88,
+        0.28946948051452637
+    ],
+    "miconic_ipcc_test_easy/pfile_p-27_f-17_v1.pddl": [
+        96,
+        0.3045933246612549
+    ],
+    "miconic_ipcc_test_easy/pfile_p-28_f-18_v385845.pddl": [
+        99,
+        0.3053169250488281
+    ],
+    "miconic_ipcc_test_easy/pfile_p-28_f-20_v956934.pddl": [
+        100,
+        0.3049347400665283
+    ],
+    "miconic_ipcc_test_easy/pfile_p-29_f-13_v939509.pddl": [
+        89,
+        0.2913978099822998
+    ],
+    "miconic_ipcc_test_easy/pfile_p-29_f-19_v36507.pddl": [
+        102,
+        0.301210880279541
+    ],
+    "miconic_ipcc_test_easy/pfile_p-30_f-13_v728846.pddl": [
+        95,
+        0.2965834140777588
+    ],
+    "miconic_ipcc_test_easy/pfile_p-30_f-22_v984429.pddl": [
+        111,
+        0.30986976623535156
+    ],
+    "miconic_ipcc_test_easy/pfile_p-31_f-20_v706461.pddl": [
+        109,
+        0.30974531173706055
+    ],
+    "miconic_ipcc_test_easy/pfile_p-31_f-24_v685263.pddl": [
+        113,
+        0.32022714614868164
+    ],
+    "miconic_ipcc_test_easy/pfile_p-32_f-11_v1.pddl": [
+        97,
+        0.29355835914611816
+    ],
+    "miconic_ipcc_test_easy/pfile_p-32_f-14_v1.pddl": [
+        103,
+        0.30003929138183594
+    ],
+    "miconic_ipcc_test_easy/pfile_p-33_f-13_v283687.pddl": [
+        100,
+        0.2973043918609619
+    ],
+    "miconic_ipcc_test_easy/pfile_p-33_f-14_v467642.pddl": [
+        106,
+        0.29854726791381836
+    ],
+    "miconic_ipcc_test_easy/pfile_p-34_f-18_v634820.pddl": [
+        112,
+        0.3132455348968506
+    ],
+    "miconic_ipcc_test_easy/pfile_p-34_f-23_v711704.pddl": [
+        122,
+        0.32126545906066895
+    ],
+    "miconic_ipcc_test_easy/pfile_p-35_f-11_v669230.pddl": [
+        102,
+        0.29813075065612793
+    ],
+    "miconic_ipcc_test_easy/pfile_p-35_f-23_v59344.pddl": [
+        121,
+        0.3171112537384033
+    ],
+    "miconic_ipcc_test_easy/pfile_p-36_f-11_v12647.pddl": [
+        104,
+        0.2949182987213135
+    ],
+    "miconic_ipcc_test_easy/pfile_p-36_f-12_v53213.pddl": [
+        108,
+        0.2967970371246338
+    ],
+    "miconic_ipcc_test_easy/pfile_p-37_f-11_v1.pddl": [
+        106,
+        0.29764366149902344
+    ],
+    "miconic_ipcc_test_easy/pfile_p-37_f-14_v1.pddl": [
+        113,
+        0.3041248321533203
+    ],
+    "miconic_ipcc_test_easy/pfile_p-38_f-13_v904517.pddl": [
+        117,
+        0.2994866371154785
+    ],
+    "miconic_ipcc_test_easy/pfile_p-38_f-21_v538317.pddl": [
+        122,
+        0.3170969486236572
+    ],
+    "miconic_ipcc_test_easy/pfile_p-39_f-12_v758959.pddl": [
+        114,
+        0.29461169242858887
+    ],
+    "miconic_ipcc_test_easy/pfile_p-39_f-26_v726746.pddl": [
+        138,
+        0.32499217987060547
+    ],
+    "miconic_ipcc_test_easy/pfile_p-40_f-14_v151807.pddl": [
+        122,
+        0.30103182792663574
+    ],
+    "miconic_ipcc_test_easy/pfile_p-40_f-22_v191671.pddl": [
+        136,
+        0.32343268394470215
+    ],
+    "miconic_ipcc_test_medium/pfile_p-41_f-16_v836593.pddl": [
+        124,
+        0.3099546432495117
+    ],
+    "miconic_ipcc_test_medium/pfile_p-41_f-18_v369744.pddl": [
+        127,
+        0.3153269290924072
+    ],
+    "miconic_ipcc_test_medium/pfile_p-41_f-21_v784109.pddl": [
+        135,
+        0.33086538314819336
+    ],
+    "miconic_ipcc_test_medium/pfile_p-42_f-11_v1.pddl": [
+        117,
+        0.3019139766693115
+    ],
+    "miconic_ipcc_test_medium/pfile_p-42_f-14_v1.pddl": [
+        126,
+        0.3121964931488037
+    ],
+    "miconic_ipcc_test_medium/pfile_p-42_f-17_v1.pddl": [
+        125,
+        0.317119836807251
+    ],
+    "miconic_ipcc_test_medium/pfile_p-43_f-11_v122063.pddl": [
+        120,
+        0.30098891258239746
+    ],
+    "miconic_ipcc_test_medium/pfile_p-43_f-14_v314636.pddl": [
+        132,
+        0.3038649559020996
+    ],
+    "miconic_ipcc_test_medium/pfile_p-43_f-15_v227612.pddl": [
+        130,
+        0.3076810836791992
+    ],
+    "miconic_ipcc_test_medium/pfile_p-44_f-15_v960430.pddl": [
+        134,
+        0.31236743927001953
+    ],
+    "miconic_ipcc_test_medium/pfile_p-44_f-17_v974224.pddl": [
+        137,
+        0.3131871223449707
+    ],
+    "miconic_ipcc_test_medium/pfile_p-44_f-22_v218803.pddl": [
+        146,
+        0.3254549503326416
+    ],
+    "miconic_ipcc_test_medium/pfile_p-45_f-13_v489034.pddl": [
+        130,
+        0.3094453811645508
+    ],
+    "miconic_ipcc_test_medium/pfile_p-45_f-15_v204267.pddl": [
+        129,
+        0.31153368949890137
+    ],
+    "miconic_ipcc_test_medium/pfile_p-45_f-17_v637647.pddl": [
+        136,
+        0.32212185859680176
+    ],
+    "miconic_ipcc_test_medium/pfile_p-46_f-14_v640811.pddl": [
+        133,
+        0.32688021659851074
+    ],
+    "miconic_ipcc_test_medium/pfile_p-46_f-24_v761561.pddl": [
+        149,
+        0.3414266109466553
+    ],
+    "miconic_ipcc_test_medium/pfile_p-46_f-28_v831083.pddl": [
+        153,
+        0.34873270988464355
+    ],
+    "miconic_ipcc_test_medium/pfile_p-47_f-11_v1.pddl": [
+        128,
+        0.3070187568664551
+    ],
+    "miconic_ipcc_test_medium/pfile_p-47_f-14_v1.pddl": [
+        137,
+        0.31735658645629883
+    ],
+    "miconic_ipcc_test_medium/pfile_p-47_f-17_v1.pddl": [
+        144,
+        0.31624507904052734
+    ],
+    "miconic_ipcc_test_medium/pfile_p-48_f-11_v767584.pddl": [
+        131,
+        0.3063323497772217
+    ],
+    "miconic_ipcc_test_medium/pfile_p-48_f-15_v17726.pddl": [
+        137,
+        0.3161890506744385
+    ],
+    "miconic_ipcc_test_medium/pfile_p-48_f-23_v257736.pddl": [
+        159,
+        0.3366100788116455
+    ],
+    "miconic_ipcc_test_medium/pfile_p-49_f-14_v118178.pddl": [
+        138,
+        0.3126983642578125
+    ],
+    "miconic_ipcc_test_medium/pfile_p-49_f-14_v872287.pddl": [
+        140,
+        0.3119776248931885
+    ],
+    "miconic_ipcc_test_medium/pfile_p-49_f-25_v103918.pddl": [
+        162,
+        0.3454015254974365
+    ],
+    "miconic_ipcc_test_medium/pfile_p-50_f-14_v288022.pddl": [
+        142,
+        0.3157672882080078
+    ],
+    "miconic_ipcc_test_medium/pfile_p-50_f-15_v632464.pddl": [
+        145,
+        0.31798219680786133
+    ],
+    "miconic_ipcc_test_medium/pfile_p-50_f-22_v425773.pddl": [
+        158,
+        0.336040735244751
+    ],
+    "miconic_ipcc_test_medium/pfile_p-51_f-16_v587655.pddl": [
+        148,
+        0.32396364212036133
+    ],
+    "miconic_ipcc_test_medium/pfile_p-51_f-20_v711267.pddl": [
+        157,
+        0.32901883125305176
+    ],
+    "miconic_ipcc_test_medium/pfile_p-52_f-11_v1.pddl": [
+        142,
+        0.3100471496582031
+    ],
+    "miconic_ipcc_test_medium/pfile_p-52_f-14_v1.pddl": [
+        152,
+        0.3160135746002197
+    ],
+    "miconic_ipcc_test_medium/pfile_p-53_f-13_v715177.pddl": [
+        149,
+        0.31653451919555664
+    ],
+    "miconic_ipcc_test_medium/pfile_p-53_f-20_v688921.pddl": [
+        164,
+        0.3331429958343506
+    ],
+    "miconic_ipcc_test_medium/pfile_p-54_f-11_v500755.pddl": [
+        141,
+        0.3089721202850342
+    ],
+    "miconic_ipcc_test_medium/pfile_p-54_f-21_v915927.pddl": [
+        172,
+        0.33841991424560547
+    ],
+    "miconic_ipcc_test_medium/pfile_p-55_f-27_v241018.pddl": [
+        184,
+        0.35858607292175293
+    ],
+    "miconic_ipcc_test_medium/pfile_p-55_f-27_v660318.pddl": [
+        175,
+        0.3547213077545166
+    ],
+    "miconic_ipcc_test_medium/pfile_p-56_f-23_v799089.pddl": [
+        167,
+        0.3436143398284912
+    ],
+    "miconic_ipcc_test_medium/pfile_p-56_f-28_v771124.pddl": [
+        175,
+        0.3594968318939209
+    ],
+    "miconic_ipcc_test_medium/pfile_p-57_f-11_v1.pddl": [
+        149,
+        0.31232690811157227
+    ],
+    "miconic_ipcc_test_medium/pfile_p-57_f-14_v1.pddl": [
+        159,
+        0.32242822647094727
+    ],
+    "miconic_ipcc_test_medium/pfile_p-58_f-12_v80652.pddl": [
+        161,
+        0.3208458423614502
+    ],
+    "miconic_ipcc_test_medium/pfile_p-58_f-28_v434666.pddl": [
+        190,
+        0.36615538597106934
+    ],
+    "miconic_ipcc_test_medium/pfile_p-59_f-25_v341596.pddl": [
+        181,
+        0.3619387149810791
+    ],
+    "miconic_ipcc_test_medium/pfile_p-59_f-26_v765061.pddl": [
+        188,
+        0.3649313449859619
+    ],
+    "miconic_ipcc_test_medium/pfile_p-60_f-15_v221189.pddl": [
+        171,
+        0.3230915069580078
+    ],
+    "miconic_ipcc_test_medium/pfile_p-60_f-22_v613880.pddl": [
+        181,
+        0.3534524440765381
+    ],
+    "miconic_ipcc_test_hard/pfile_p-100_f-15_v629887.pddl": [
+        255,
+        0.3766317367553711
+    ],
+    "miconic_ipcc_test_hard/pfile_p-61_f-25_v401299.pddl": [
+        191,
+        0.37927770614624023
+    ],
+    "miconic_ipcc_test_hard/pfile_p-62_f-11_v1.pddl": [
+        161,
+        0.31792259216308594
+    ],
+    "miconic_ipcc_test_hard/pfile_p-62_f-14_v1.pddl": [
+        173,
+        0.3255157470703125
+    ],
+    "miconic_ipcc_test_hard/pfile_p-63_f-20_v310777.pddl": [
+        182,
+        0.350841760635376
+    ],
+    "miconic_ipcc_test_hard/pfile_p-63_f-20_v833950.pddl": [
+        185,
+        0.3399503231048584
+    ],
+    "miconic_ipcc_test_hard/pfile_p-64_f-11_v946446.pddl": [
+        162,
+        0.31585144996643066
+    ],
+    "miconic_ipcc_test_hard/pfile_p-64_f-18_v724576.pddl": [
+        184,
+        0.34611010551452637
+    ],
+    "miconic_ipcc_test_hard/pfile_p-65_f-20_v393951.pddl": [
+        189,
+        0.34649109840393066
+    ],
+    "miconic_ipcc_test_hard/pfile_p-65_f-27_v863407.pddl": [
+        209,
+        0.3760495185852051
+    ],
+    "miconic_ipcc_test_hard/pfile_p-66_f-17_v527981.pddl": [
+        185,
+        0.3374652862548828
+    ],
+    "miconic_ipcc_test_hard/pfile_p-66_f-18_v699809.pddl": [
+        194,
+        0.3485572338104248
+    ],
+    "miconic_ipcc_test_hard/pfile_p-67_f-11_v1.pddl": [
+        175,
+        0.32466650009155273
+    ],
+    "miconic_ipcc_test_hard/pfile_p-67_f-14_v1.pddl": [
+        183,
+        0.33261799812316895
+    ],
+    "miconic_ipcc_test_hard/pfile_p-68_f-22_v323525.pddl": [
+        208,
+        0.36158275604248047
+    ],
+    "miconic_ipcc_test_hard/pfile_p-68_f-25_v355098.pddl": [
+        211,
+        0.38199806213378906
+    ],
+    "miconic_ipcc_test_hard/pfile_p-69_f-18_v560323.pddl": [
+        192,
+        0.34946751594543457
+    ],
+    "miconic_ipcc_test_hard/pfile_p-69_f-24_v894702.pddl": [
+        205,
+        0.36630892753601074
+    ],
+    "miconic_ipcc_test_hard/pfile_p-70_f-27_v980677.pddl": [
+        219,
+        0.372955322265625
+    ],
+    "miconic_ipcc_test_hard/pfile_p-70_f-28_v55546.pddl": [
+        216,
+        0.3942716121673584
+    ],
+    "miconic_ipcc_test_hard/pfile_p-71_f-13_v275922.pddl": [
+        186,
+        0.33556127548217773
+    ],
+    "miconic_ipcc_test_hard/pfile_p-71_f-27_v829894.pddl": [
+        215,
+        0.386035680770874
+    ],
+    "miconic_ipcc_test_hard/pfile_p-72_f-11_v1.pddl": [
+        182,
+        0.33957362174987793
+    ],
+    "miconic_ipcc_test_hard/pfile_p-73_f-28_v966726.pddl": [
+        227,
+        0.4092261791229248
+    ],
+    "miconic_ipcc_test_hard/pfile_p-74_f-29_v324104.pddl": [
+        232,
+        0.42391395568847656
+    ],
+    "miconic_ipcc_test_hard/pfile_p-75_f-19_v288871.pddl": [
+        222,
+        0.35941267013549805
+    ],
+    "miconic_ipcc_test_hard/pfile_p-76_f-24_v288511.pddl": [
+        227,
+        0.37886619567871094
+    ],
+    "miconic_ipcc_test_hard/pfile_p-77_f-11_v1.pddl": [
+        202,
+        0.33483457565307617
+    ],
+    "miconic_ipcc_test_hard/pfile_p-78_f-18_v350729.pddl": [
+        215,
+        0.35501718521118164
+    ],
+    "miconic_ipcc_test_hard/pfile_p-79_f-16_v333755.pddl": [
+        216,
+        0.3513317108154297
+    ],
+    "miconic_ipcc_test_hard/pfile_p-80_f-28_v712271.pddl": [
+        247,
+        0.41245055198669434
+    ],
+    "miconic_ipcc_test_hard/pfile_p-81_f-11_v349981.pddl": [
+        206,
+        0.3417794704437256
+    ],
+    "miconic_ipcc_test_hard/pfile_p-82_f-11_v1.pddl": [
+        201,
+        0.3487570285797119
+    ],
+    "miconic_ipcc_test_hard/pfile_p-83_f-16_v434581.pddl": [
+        222,
+        0.3569486141204834
+    ],
+    "miconic_ipcc_test_hard/pfile_p-84_f-12_v427205.pddl": [
+        214,
+        0.34558701515197754
+    ],
+    "miconic_ipcc_test_hard/pfile_p-85_f-29_v979765.pddl": [
+        252,
+        0.4206075668334961
+    ],
+    "miconic_ipcc_test_hard/pfile_p-86_f-17_v129735.pddl": [
+        233,
+        0.3661818504333496
+    ],
+    "miconic_ipcc_test_hard/pfile_p-87_f-11_v1.pddl": [
+        218,
+        0.34807324409484863
+    ],
+    "miconic_ipcc_test_hard/pfile_p-88_f-25_v987819.pddl": [
+        256,
+        0.406205415725708
+    ],
+    "miconic_ipcc_test_hard/pfile_p-89_f-23_v778218.pddl": [
+        259,
+        0.40061497688293457
+    ],
+    "miconic_ipcc_test_hard/pfile_p-90_f-26_v381849.pddl": [
+        264,
+        0.4160761833190918
+    ],
+    "miconic_ipcc_test_hard/pfile_p-91_f-29_v396820.pddl": [
+        266,
+        0.4377007484436035
+    ],
+    "miconic_ipcc_test_hard/pfile_p-92_f-11_v1.pddl": [
+        234,
+        0.3523216247558594
+    ],
+    "miconic_ipcc_test_hard/pfile_p-93_f-28_v245826.pddl": [
+        267,
+        0.4333815574645996
+    ],
+    "miconic_ipcc_test_hard/pfile_p-94_f-23_v454045.pddl": [
+        265,
+        0.4076857566833496
+    ],
+    "miconic_ipcc_test_hard/pfile_p-95_f-13_v971793.pddl": [
+        242,
+        0.36527585983276367
+    ],
+    "miconic_ipcc_test_hard/pfile_p-96_f-23_v293705.pddl": [
+        272,
+        0.40701961517333984
+    ],
+    "miconic_ipcc_test_hard/pfile_p-97_f-11_v1.pddl": [
+        237,
+        0.35846710205078125
+    ],
+    "miconic_ipcc_test_hard/pfile_p-98_f-23_v747559.pddl": [
+        274,
+        0.42180943489074707
+    ],
+    "miconic_ipcc_test_hard/pfile_p-99_f-25_v923116.pddl": [
+        284,
+        0.4295487403869629
+    ],
+    "miconic_ipcc_val_id/pfile_p-10_f-11_v365804.pddl": [
+        38,
+        0.31395959854125977
+    ],
+    "miconic_ipcc_val_id/pfile_p-10_f-14_v340619.pddl": [
+        41,
+        0.28981471061706543
+    ],
+    "miconic_ipcc_val_id/pfile_p-10_f-15_v510672.pddl": [
+        36,
+        0.2999601364135742
+    ],
+    "miconic_ipcc_val_id/pfile_p-10_f-16_v710993.pddl": [
+        42,
+        0.29125165939331055
+    ],
+    "miconic_ipcc_val_id/pfile_p-11_f-10_v994795.pddl": [
+        40,
+        0.28201889991760254
+    ],
+    "miconic_ipcc_val_id/pfile_p-11_f-13_v472987.pddl": [
+        46,
+        0.28459954261779785
+    ],
+    "miconic_ipcc_val_id/pfile_p-11_f-16_v207078.pddl": [
+        47,
+        0.2908785343170166
+    ],
+    "miconic_ipcc_val_id/pfile_p-11_f-19_v34211.pddl": [
+        55,
+        0.29570984840393066
+    ],
+    "miconic_ipcc_val_id/pfile_p-12_f-10_v820371.pddl": [
+        42,
+        0.281038761138916
+    ],
+    "miconic_ipcc_val_id/pfile_p-12_f-12_v24297.pddl": [
+        42,
+        0.2840147018432617
+    ],
+    "miconic_ipcc_val_id/pfile_p-12_f-16_v215037.pddl": [
+        48,
+        0.298525333404541
+    ],
+    "miconic_ipcc_val_id/pfile_p-12_f-17_v710065.pddl": [
+        42,
+        0.2931973934173584
+    ],
+    "miconic_ipcc_val_id/pfile_p-1_f-10_v387964.pddl": [
+        4,
+        0.2713606357574463
+    ],
+    "miconic_ipcc_val_id/pfile_p-1_f-11_v590771.pddl": [
+        4,
+        0.27309441566467285
+    ],
+    "miconic_ipcc_val_id/pfile_p-1_f-14_v172841.pddl": [
+        4,
+        0.27276134490966797
+    ],
+    "miconic_ipcc_val_id/pfile_p-1_f-14_v911826.pddl": [
+        3,
+        0.2789449691772461
+    ],
+    "miconic_ipcc_val_id/pfile_p-1_f-3_v995294.pddl": [
+        3,
+        0.27395200729370117
+    ],
+    "miconic_ipcc_val_id/pfile_p-2_f-11_v302151.pddl": [
+        7,
+        0.268479585647583
+    ],
+    "miconic_ipcc_val_id/pfile_p-2_f-13_v593706.pddl": [
+        11,
+        0.27529168128967285
+    ],
+    "miconic_ipcc_val_id/pfile_p-2_f-13_v763596.pddl": [
+        10,
+        0.2751500606536865
+    ],
+    "miconic_ipcc_val_id/pfile_p-2_f-16_v664870.pddl": [
+        11,
+        0.280059814453125
+    ],
+    "miconic_ipcc_val_id/pfile_p-2_f-3_v299864.pddl": [
+        6,
+        0.2657647132873535
+    ],
+    "miconic_ipcc_val_id/pfile_p-3_f-11_v996843.pddl": [
+        12,
+        0.27442002296447754
+    ],
+    "miconic_ipcc_val_id/pfile_p-3_f-12_v37288.pddl": [
+        12,
+        0.275409460067749
+    ],
+    "miconic_ipcc_val_id/pfile_p-3_f-14_v452784.pddl": [
+        11,
+        0.2767641544342041
+    ],
+    "miconic_ipcc_val_id/pfile_p-3_f-17_v22115.pddl": [
+        15,
+        0.2775382995605469
+    ],
+    "miconic_ipcc_val_id/pfile_p-4_f-10_v929111.pddl": [
+        17,
+        0.2740330696105957
+    ],
+    "miconic_ipcc_val_id/pfile_p-4_f-17_v879287.pddl": [
+        18,
+        0.2806830406188965
+    ],
+    "miconic_ipcc_val_id/pfile_p-4_f-20_v315083.pddl": [
+        19,
+        0.2851395606994629
+    ],
+    "miconic_ipcc_val_id/pfile_p-4_f-2_v814426.pddl": [
+        10,
+        0.27085065841674805
+    ],
+    "miconic_ipcc_val_id/pfile_p-5_f-12_v985708.pddl": [
+        27,
+        0.28114819526672363
+    ],
+    "miconic_ipcc_val_id/pfile_p-5_f-13_v188175.pddl": [
+        21,
+        0.27818989753723145
+    ],
+    "miconic_ipcc_val_id/pfile_p-5_f-14_v341681.pddl": [
+        21,
+        0.2756986618041992
+    ],
+    "miconic_ipcc_val_id/pfile_p-5_f-16_v707771.pddl": [
+        20,
+        0.2831592559814453
+    ],
+    "miconic_ipcc_val_id/pfile_p-6_f-10_v568307.pddl": [
+        21,
+        0.2751476764678955
+    ],
+    "miconic_ipcc_val_id/pfile_p-6_f-10_v591076.pddl": [
+        24,
+        0.2795560359954834
+    ],
+    "miconic_ipcc_val_id/pfile_p-6_f-12_v755853.pddl": [
+        26,
+        0.27437543869018555
+    ],
+    "miconic_ipcc_val_id/pfile_p-6_f-14_v448336.pddl": [
+        23,
+        0.2809572219848633
+    ],
+    "miconic_ipcc_val_id/pfile_p-7_f-10_v35194.pddl": [
+        24,
+        0.2771768569946289
+    ],
+    "miconic_ipcc_val_id/pfile_p-7_f-14_v438453.pddl": [
+        25,
+        0.30275535583496094
+    ],
+    "miconic_ipcc_val_id/pfile_p-7_f-14_v61989.pddl": [
+        32,
+        0.29688262939453125
+    ],
+    "miconic_ipcc_val_id/pfile_p-7_f-15_v969440.pddl": [
+        30,
+        0.28307676315307617
+    ],
+    "miconic_ipcc_val_id/pfile_p-8_f-11_v180837.pddl": [
+        31,
+        0.27569007873535156
+    ],
+    "miconic_ipcc_val_id/pfile_p-8_f-12_v362356.pddl": [
+        35,
+        0.28363585472106934
+    ],
+    "miconic_ipcc_val_id/pfile_p-8_f-18_v972441.pddl": [
+        40,
+        0.29334449768066406
+    ],
+    "miconic_ipcc_val_id/pfile_p-8_f-2_v784578.pddl": [
+        17,
+        0.27114248275756836
+    ],
+    "miconic_ipcc_val_id/pfile_p-9_f-12_v40977.pddl": [
+        36,
+        0.28367161750793457
+    ],
+    "miconic_ipcc_val_id/pfile_p-9_f-17_v303840.pddl": [
+        34,
+        0.2897012233734131
+    ],
+    "miconic_ipcc_val_id/pfile_p-9_f-19_v186879.pddl": [
+        37,
+        0.2922205924987793
+    ],
+    "miconic_ipcc_val_id/pfile_p-9_f-20_v283525.pddl": [
+        40,
+        0.29323792457580566
     ]
 }

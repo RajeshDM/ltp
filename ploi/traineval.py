@@ -466,6 +466,28 @@ def train_model_graphnetwork_ltp_batch(model, datasets,
         time_elapsed // 60, time_elapsed % 60), flush=True)
 
 
+# --rp-edges-only / --rp-dropout (main.py sets this): {'node_cols': [...],
+# 'edge_cols': [...], 'p': float}. Applied to each collated batch, whose tensors
+# are fresh copies, so the cached training graphs are never modified.
+RP_TRAIN_HOOK = None
+
+
+def _apply_rp_hook(batch_data, train):
+    h = RP_TRAIN_HOOK
+    if h.get('node_cols'):
+        batch_data['node'].x[:, h['node_cols']] = 0
+    if train and h.get('p', 0) > 0 and h.get('edge_cols'):
+        store = batch_data['node', 'sends', 'node']
+        node_graph = batch_data['node'].batch
+        n_graphs = int(node_graph.max()) + 1 if node_graph.numel() else 0
+        keep = (torch.rand(n_graphs, device=node_graph.device) >= h['p']).to(store.edge_attr.dtype)
+        keep_e = keep[node_graph[store.edge_index[0]]]
+        store.edge_attr[:, h['edge_cols']] = store.edge_attr[:, h['edge_cols']] * keep_e[:, None]
+        if h.get('drop_node_cols'):
+            x = batch_data['node'].x
+            x[:, h['drop_node_cols']] = x[:, h['drop_node_cols']] * keep[node_graph].to(x.dtype)[:, None]
+
+
 def train_model_graphnetwork_ltp_batch_allows_both(model, datasets,
                                  #dataloaders,
                                    criterion, optimizer, use_gpu, print_iter=10,
@@ -489,6 +511,12 @@ def train_model_graphnetwork_ltp_batch_allows_both(model, datasets,
     if use_gpu:
         model = model.cuda()
         device = "cuda:0"
+        # A resumed optimizer (GABAR_SPOT_RESUME) was loaded while the model was
+        # still on the CPU, so its state tensors are there: move them along.
+        for _st in optimizer.state.values():
+            for _k, _v in _st.items():
+                if torch.is_tensor(_v):
+                    _st[_k] = _v.cuda()
         if criterion is not None:
             criterion = criterion.cuda()
     else:
@@ -519,10 +547,14 @@ def train_model_graphnetwork_ltp_batch_allows_both(model, datasets,
         running_num_samples = 0
         if epoch % print_iter == 0 :
             phases = ['train','val']
+            if datasets.get('val_id') is not None:
+                phases.append('val_id')     # --val-protocol split
         else:
             phases = ['train']
 
         running_loss = {'train':0.0,'val':0.0}
+        if 'val_id' in phases:
+            running_loss['val_id'] = 0.0
         if n_domains > 0:
             domain_loss = {p: [0.0] * n_domains for p in phases}
             domain_count = {p: [0] * n_domains for p in phases}
@@ -538,6 +570,8 @@ def train_model_graphnetwork_ltp_batch_allows_both(model, datasets,
             for i,batch_data in enumerate(datasets[phase]):
                 optimizer.zero_grad()
                 batch_data = batch_data.to(device)
+                if RP_TRAIN_HOOK:
+                    _apply_rp_hook(batch_data, train=(phase == 'train'))
 
                 with torch.amp.autocast(device_type, dtype=_amp_dtype, enabled=use_amp):
                     if ablation == "main_val" :
@@ -687,6 +721,58 @@ def train_model_graphnetwork_ltp_batch_allows_both(model, datasets,
         time_elapsed // 60, time_elapsed % 60), flush=True)
 
 # Modified training function with minimal code duplication
+def eval_domain_losses(model, loader, device, domain_names):
+    """{domain: {'loss', 'acc', 'states'}} of one model on one loader (--mode
+    valloss). 'loss' is exactly the per-domain number the live trainer prints
+    on its `domain:` line (train_model_graphnetwork_ltp_batch_allows_both:
+    action CE + object CE, per-batch domain means weighted by the batch's
+    state count); 'acc' is teacher-forced top-1 over a whole action - schema
+    AND every parameter argmax equal to the expert's - per state. A ranking
+    metric beside the loss: the policy uses only the argmax."""
+    model = model.to(device)
+    model.eval()
+    n = len(domain_names)
+    loss_sum, cnt, hit = [0.0] * n, [0] * n, [0] * n
+    with torch.no_grad():
+        for batch_data in loader:
+            batch_data = batch_data.to(device)
+            action_scores, action_object_scores = model(batch_data, beam_search=False)
+            tgt_as = batch_data['target_action_scores'].x
+            tgt_aos = batch_data['target_action_object_scores'].x
+            counts = batch_data['target_n_parameters'].x.long().flatten()
+            starts = torch.arange(counts.numel(), device=counts.device) * model.max_number_action_parameters
+            within = torch.arange(int(counts.sum()), device=counts.device) - \
+                torch.repeat_interleave(torch.cumsum(counts, 0) - counts, counts)
+            rows = torch.repeat_interleave(starts, counts) + within
+            ti = tgt_as.argmax(dim=1)
+            ti2 = tgt_aos[rows].argmax(dim=1)
+            m = torch.nn.ConstantPad2d((0, tgt_aos.shape[1] - action_object_scores.shape[1], 0, 0), 0)
+            ao = m(action_object_scores)[rows].float()
+            as_ = action_scores.float()
+            dids = batch_data.domain_id
+            if not isinstance(dids, torch.Tensor):
+                dids = torch.tensor(dids, dtype=torch.long)
+            dids = dids.long().to(as_.device)
+            row_g = torch.repeat_interleave(torch.arange(counts.numel(), device=counts.device), counts)
+            row_wrong = (ao.argmax(dim=1) != ti2).long()
+            g_wrong = torch.zeros(counts.numel(), dtype=torch.long, device=counts.device)
+            g_wrong.index_add_(0, row_g, row_wrong)
+            g_ok = (as_.argmax(dim=1) == ti) & (g_wrong == 0)
+            row_dids = torch.repeat_interleave(dids, counts)
+            for d in dids.unique().tolist():
+                mask = dids == d
+                k = int(mask.sum())
+                dl = torch.nn.functional.cross_entropy(as_[mask], ti[mask]).item()
+                rmask = row_dids == d
+                if rmask.any():
+                    dl += torch.nn.functional.cross_entropy(ao[rmask], ti2[rmask]).item()
+                loss_sum[d] += dl * k
+                cnt[d] += k
+                hit[d] += int(g_ok[mask].sum())
+    return {domain_names[d]: {"loss": loss_sum[d] / max(1, cnt[d]), "acc": hit[d] / max(1, cnt[d]),
+                              "states": cnt[d]} for d in range(n)}
+
+
 def train_model_graphnetwork_ltp_batch_profiling(model, datasets,
                                 criterion, optimizer, use_gpu, print_iter=10,
                                 save_iter=100, save_folder='/tmp', starting_epoch=0, final_epoch=1000,

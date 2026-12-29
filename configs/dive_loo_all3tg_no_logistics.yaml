@@ -1,0 +1,11 @@
+description: Full representation plus transport_ipc23 plus the goal-protect bit (Gripper+Transport erodes by re-picking delivered balls, 24 to 44 percent of picks from e50 to e250; 2026-12-11), logistics held out
+base: _protocol.yaml
+expid: dive_loo_all3tg_no_logistics
+domains: manyblocks_ipcc_big,gripper_ipcc,miconic_ipcc,visitall_ipcc,grid_ipcc,spanner_ipcc,rovers_ipcc,transport_ipc23
+featurization: joint_chain_settle
+test_domains: logistics_ipcc@easy,logistics_ipcc@medium,logistics_ipcc@hard,manyblocks_ipcc_big@hard,gripper_ipcc@hard,miconic_ipcc@hard,visitall_ipcc@hard,grid_ipcc@hard,spanner_ipcc@hard,rovers_ipcc@hard
+relaxed_plan: true
+goal_regression: true
+# 1000-step cap (2026-12-10): the first 500 steps are identical, so the 500-step result is recovered from the same run (steps <= 500)
+max_plan_length: 1000
+goal_protect: true

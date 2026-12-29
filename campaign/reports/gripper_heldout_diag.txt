@@ -1,0 +1,36 @@
+Held-out Gripper, full representation (settle + relaxed plan + goal regression), 2026-12-11 (C5)
+
+Finals, 500 / 1000 steps: seed 10 e500 0/0/0 at both caps (Val-ID 52%); seed 11 e450
+0/0/0 / 20/0/0 (Val-ID 96%, Val-OOD 66% at 1000). Failed runs deliver 60-72% of the balls
+(seed 11) before the cap: progress, but slow.
+
+Where the steps go (seed 11 e450, 12 easy + 12 Val-ID rollouts with traces,
+logs/blocks_dive/gripper_moves.py on logs/blocks_dive/acct2/gripper_s11_e450_trace.jsonl):
+  89% of steps are picks and drops, 11% robot moves (of which 52% carry two balls)
+  drops: 25% in the goal room, 57% back in the room the ball was picked from, 17% elsewhere
+  16% of picks lift a ball already in its goal room (deleting an achieved goal)
+  45% of executed actions are NOT the model's top proposal: the top proposal would revisit a
+     state, so the monitor forces a lower one - a pick/drop oscillation
+  8.9 steps per delivered ball (efficient: ~3)
+Reading: the policy has the right action types (it carries two balls on half its moves) but
+no consistent preference between "pick" and "drop" in a room, so it oscillates; the revisit
+monitor breaks the exact loops at the cost of many wasted steps. Same family as Blocks
+(goals built, then undone): the zero-shot policy does not treat achieved goal atoms as
+something to keep.
+
+The settled flag IS used: in rooms holding both delivered and undelivered balls (5270
+picks), the policy picks a delivered one 19% of the time vs 49% at random. The dominant
+waste (57% of drops back where the ball was picked) involves undelivered balls, which
+neither the settled flag nor a "deletes an achieved goal" bit addresses. The goal-protect
+runs (--goal-protect, dive_loo_all3g_*) were launched 2026-12-11 08:45 and cancelled at
+09:00 for that reason; the flag stays in the code, keyed 'gp', off by default.
+
+2026-12-11 20:20 - Gripper + Transport (dive_loo_all3x_no_gripper) erodes with training:
+  e50: 11/12 easy solved, picks of an already-delivered ball 24%, 6.1 steps per delivery
+  e250: 2/12 solved, picks of an already-delivered ball 44% (2299 "deliveries" for 456 goals)
+  The settled-flag avoidance is learned early and eroded by later training: re-delivery loops.
+  So the goal-protect bit is NOT redundant once training runs long; dive_loo_all3tg_{gripper,
+  manyblocks,logistics} (+ Transport + --goal-protect) launched.
+Logistics + Transport e250: Val-ID 12/12, easy 3/12; failed runs spend 69% of actions flying
+  airplanes, executed = top proposal only 45% (revisit-guard forced): airplane shuttling; 43% of
+  goals reached.

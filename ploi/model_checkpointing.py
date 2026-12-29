@@ -200,7 +200,16 @@ class ModelManager:
         
         # Clean up any characters that might cause issues
         folder_name = "".join(c if c.isalnum() or c in "_-" else "_" for c in folder_name)
-        
+
+        # A name past the filesystem's 255-byte limit (13-domain MULTI- keys,
+        # configs/p3_*) keeps everything but the domain list, which becomes
+        # its count + hash; the full name stays in config_info.json. Names
+        # that fit are unchanged, so no existing directory moves.
+        if len(folder_name.encode()) > 255 and train_env_name.startswith("MULTI-"):
+            import hashlib
+            n = train_env_name.count("-")
+            short = f"MULTI{n}-" + hashlib.sha1(train_env_name.encode()).hexdigest()[:12]
+            folder_name = short + folder_name[len(train_env_name):]
         return folder_name
     
     def _get_model_dir(self, train_env_name: str, seed: int ) -> Path:

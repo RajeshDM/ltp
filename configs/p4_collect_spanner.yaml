@@ -1,0 +1,8 @@
+description: plan/graph fill for spanner_xl (no training)
+base: _protocol.yaml
+expid: p4_collect_spanner
+domains: spanner_xl
+featurization: joint_chain
+test_domains: spanner_xl@val_ood
+max_pred_arity: 3
+max_action_arity: 6
