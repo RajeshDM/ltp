@@ -24,6 +24,8 @@ Supported: conjunctive positive/negative preconditions, constants, literal
 effects. Anything else raises Unsupported and the caller keeps pddlgym.
 """
 
+import itertools
+
 from ploi.structural import op_literals
 
 
@@ -245,6 +247,10 @@ class ActionEngine:
             return
         gone = [self._fact(l) for l in self._literals - state.literals]
         come = [self._fact(l) for l in state.literals - self._literals]
+        if any(name not in self._fluent for name, _ in itertools.chain(gone, come)):
+            # Another problem with the same objects (the sequential evaluator
+            # keeps one env): _uses does not track static facts.
+            return self._reset(state)
         for fact in gone:
             self._set_fact(*fact, False)
         for fact in come:

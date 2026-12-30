@@ -141,6 +141,22 @@ def test_too_many_actions_is_reported_and_the_engine_recovers():
     assert set(engine.applicable(state)) == set(env.action_space.all_ground_literals(state))
 
 
+def test_a_problem_with_the_same_objects_and_other_static_facts():
+    """The sequential evaluator keeps one engine for all problems."""
+    from ploi.fast_actions import ActionEngine
+    env = _env("neg")
+    env.fix_problem_index(0)
+    state, _ = env.reset()
+    space = env.action_space._action_predicate_to_operators
+    engine = ActionEngine(space)
+    fewer = state.with_literals(frozenset(
+        l for l in state.literals
+        if (l.predicate.name, [v.name for v in l.variables]) != ("adj", ["a", "b"])))
+    assert len(fewer.literals) == len(state.literals) - 1
+    for s in (state, fewer, state):
+        assert set(engine.applicable(s)) == set(ActionEngine(space).applicable(s))
+
+
 def test_an_inapplicable_action_leaves_the_state_unchanged():
     from ploi.fast_actions import install
     env = _env("blocks")
